@@ -184,7 +184,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                     }`}
                   >
                     <Box className="w-3 h-3" />
-                    <span>Cyber Core 3D</span>
+                    <span>AI Chipset 3D</span>
                   </button>
                   <button
                     type="button"

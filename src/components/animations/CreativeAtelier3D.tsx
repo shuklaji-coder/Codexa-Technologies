@@ -3,127 +3,226 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { sounds } from "@/utils/soundEffects";
-import { Cpu, Layers, Sparkles, Terminal, Zap } from "lucide-react";
+import { Cpu, Layers, Zap } from "lucide-react";
 
-const SHADER_PRESETS = [
+const CHIP_THEMES = [
   {
-    name: "AURORA PULSE",
-    code: "GLSL // 01",
-    colorA: "#0D0826",
-    colorB: "#7C5CFF",
-    colorC: "#00F0FF",
-    accentText: "text-[#00F0FF]",
-    glowCss: "rgba(124, 92, 255, 0.35)",
+    name: "NPU-X9 // CYBER CYAN",
+    primary: "#00F0FF",
+    secondary: "#7C5CFF",
+    hexPrimary: 0x00f0ff,
+    hexSecondary: 0x7c5cff,
+    accentClass: "text-[#00F0FF]",
+    glowCss: "rgba(0, 240, 255, 0.24)",
   },
   {
-    name: "CYBER MATRIX",
-    code: "GLSL // 02",
-    colorA: "#031D1A",
-    colorB: "#10B981",
-    colorC: "#38BDF8",
-    accentText: "text-emerald-400",
-    glowCss: "rgba(16, 185, 129, 0.32)",
+    name: "TENSOR // MATRIX",
+    primary: "#10B981",
+    secondary: "#38BDF8",
+    hexPrimary: 0x10b981,
+    hexSecondary: 0x38bdf8,
+    accentClass: "text-emerald-400",
+    glowCss: "rgba(16, 185, 129, 0.24)",
   },
   {
-    name: "SOLAR CHROME",
-    code: "GLSL // 03",
-    colorA: "#240B1A",
-    colorB: "#F59E0B",
-    colorC: "#EC4899",
-    accentText: "text-amber-300",
-    glowCss: "rgba(245, 158, 11, 0.32)",
+    name: "SILICON // GOLD",
+    primary: "#FFDF73",
+    secondary: "#EC4899",
+    hexPrimary: 0xffdf73,
+    hexSecondary: 0xec4899,
+    accentClass: "text-amber-300",
+    glowCss: "rgba(255, 223, 115, 0.22)",
   },
 ];
 
-const VERTEX_SHADER = `
-  uniform float uTime;
-  uniform float uAmp;
-  uniform vec2 uMouse;
+/**
+ * Generates paired Albedo + Emissive CanvasTextures for the 3D PCB substrate
+ * so micro-traces, buses, and solder pads glow crisply without heavy geometry.
+ */
+function createPcbTextures(primaryHex: string, secondaryHex: string) {
+  const size = 1024;
+  const diffCanvas = document.createElement("canvas");
+  diffCanvas.width = size;
+  diffCanvas.height = size;
+  const dCtx = diffCanvas.getContext("2d")!;
 
-  varying vec3 vNormal;
-  varying vec3 vViewPosition;
-  varying float vDisplacement;
+  const emCanvas = document.createElement("canvas");
+  emCanvas.width = size;
+  emCanvas.height = size;
+  const eCtx = emCanvas.getContext("2d")!;
 
-  // Smooth procedural 3D organic wave displacement
-  float organicNoise(vec3 p, float t) {
-    float n = sin(p.x * 2.3 + t * 1.4) * cos(p.y * 2.1 - t * 1.1) * sin(p.z * 2.4 + t * 0.9);
-    n += 0.5 * sin(p.x * 4.5 - t * 2.0 + p.z * 3.1) * cos(p.y * 3.8 + t * 1.6);
-    n += 0.25 * cos(p.y * 6.2 + p.x * 5.0 - t * 2.5);
-    return n;
+  // Base deep obsidian-slate PCB mask
+  dCtx.fillStyle = "#0B101D";
+  dCtx.fillRect(0, 0, size, size);
+
+  eCtx.fillStyle = "#000000";
+  eCtx.fillRect(0, 0, size, size);
+
+  // Micro-grid etching
+  dCtx.strokeStyle = "rgba(255,255,255,0.04)";
+  dCtx.lineWidth = 1;
+  for (let i = 0; i <= size; i += 32) {
+    dCtx.beginPath();
+    dCtx.moveTo(i, 0);
+    dCtx.lineTo(i, size);
+    dCtx.stroke();
+    dCtx.beginPath();
+    dCtx.moveTo(0, i);
+    dCtx.lineTo(size, i);
+    dCtx.stroke();
   }
 
-  void main() {
-    vec3 pos = position;
-    float d = organicNoise(normalize(pos), uTime);
+  // Draw crisp 45-degree routed copper/neon data buses radiating from center
+  const drawBus = (
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    x3: number,
+    y3: number,
+    color: string,
+    glowAlpha: number
+  ) => {
+    [dCtx, eCtx].forEach((ctx, idx) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = idx === 1 ? glowAlpha : 0.9;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineTo(x3, y3);
+      ctx.stroke();
 
-    // Interactive mouse ripple pull
-    float mouseInfluence = (pos.x * uMouse.x + pos.y * uMouse.y) * 0.14;
-    float disp = d * uAmp + mouseInfluence;
+      // Terminal solder pad
+      ctx.fillStyle = "#F5C451";
+      ctx.beginPath();
+      ctx.arc(x3, y3, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  };
 
-    vec3 displaced = pos + normal * disp;
+  const c = size / 2;
+  const lanes = 14;
+  for (let i = -lanes; i <= lanes; i++) {
+    if (Math.abs(i) < 2) continue;
+    const offset = i * 24;
+    const isAlt = i % 2 === 0;
+    const traceColor = isAlt ? primaryHex : secondaryHex;
+    const alpha = isAlt ? 0.78 : 0.6;
 
-    vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
-    vViewPosition = -mvPosition.xyz;
-    vNormal = normalize(normalMatrix * normal);
-    vDisplacement = disp;
-
-    gl_Position = projectionMatrix * mvPosition;
+    // North traces
+    drawBus(c + offset * 0.55, c - 130, c + offset * 0.85, c - 240, c + offset * 0.95, 56, traceColor, alpha);
+    // South traces
+    drawBus(c + offset * 0.55, c + 130, c + offset * 0.85, c + 240, c + offset * 0.95, size - 56, traceColor, alpha);
+    // West traces
+    drawBus(c - 130, c + offset * 0.55, c - 240, c + offset * 0.85, 56, c + offset * 0.95, traceColor, alpha);
+    // East traces
+    drawBus(c + 130, c + offset * 0.55, c + 240, c + offset * 0.85, size - 56, c + offset * 0.95, traceColor, alpha);
   }
-`;
 
-const FRAGMENT_SHADER = `
-  uniform vec3 uColorA;
-  uniform vec3 uColorB;
-  uniform vec3 uColorC;
-  uniform float uTime;
+  // Outer perimeter silkscreen & gold contact frame
+  dCtx.strokeStyle = "rgba(245, 196, 81, 0.5)";
+  dCtx.lineWidth = 4;
+  dCtx.strokeRect(24, 24, size - 48, size - 48);
 
-  varying vec3 vNormal;
-  varying vec3 vViewPosition;
-  varying float vDisplacement;
+  // Technical silkscreen labels
+  dCtx.fillStyle = "#E2E8F0";
+  dCtx.font = "bold 22px monospace";
+  dCtx.fillText("TECHLIFA // NPU-X9", 46, 58);
+  dCtx.fillStyle = primaryHex;
+  dCtx.font = "18px monospace";
+  dCtx.fillText("QUANTUM SILICON REV 4.2", 46, size - 42);
+  dCtx.fillText("PCIe 6.0 • 128-CORE", size - 255, size - 42);
 
-  void main() {
-    vec3 normal = normalize(vNormal);
-    vec3 viewDir = normalize(vViewPosition);
+  const map = new THREE.CanvasTexture(diffCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
 
-    // Fresnel rim lighting for luxury glass/plasma silhouette
-    float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.6);
+  const emissiveMap = new THREE.CanvasTexture(emCanvas);
+  emissiveMap.colorSpace = THREE.SRGBColorSpace;
+  emissiveMap.anisotropy = 8;
 
-    // Directional studio highlights
-    vec3 lightDir1 = normalize(vec3(1.0, 1.2, 1.5));
-    vec3 lightDir2 = normalize(vec3(-1.2, -0.8, 1.0));
-
-    float diff1 = max(dot(normal, lightDir1), 0.0);
-    float diff2 = max(dot(normal, lightDir2), 0.0);
-
-    vec3 halfVec = normalize(lightDir1 + viewDir);
-    float spec = pow(max(dot(normal, halfVec), 0.0), 36.0);
-
-    // Smooth color mixing from deep core -> primary -> iridescent rim
-    float waveMix = smoothstep(-0.28, 0.32, vDisplacement);
-    vec3 baseCol = mix(uColorA, uColorB, waveMix * 0.85 + diff1 * 0.35);
-    baseCol = mix(baseCol, uColorC, clamp(fresnel * 1.15 + diff2 * 0.3, 0.0, 1.0));
-
-    // Add crisp studio specular sheen
-    vec3 finalCol = baseCol + vec3(1.0, 0.98, 1.0) * spec * 0.75 + uColorC * fresnel * 0.45;
-
-    gl_FragColor = vec4(finalCol, 0.96);
-  }
-`;
+  return { map, emissiveMap };
+}
 
 /**
- * Interactive GLSL 3D Liquid-Plasma Orb paired with 3D-perspective floating
- * Studio Engineering Telemetry Cards (Lusion / Vercel / Stripe aesthetic).
+ * Generates procedural Tensor Silicon Die etching texture with glowing compute blocks.
+ */
+function createDieTexture(primaryHex: string, secondaryHex: string) {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#060812";
+  ctx.fillRect(0, 0, size, size);
+
+  // 8x8 Tensor Core Compute Matrix
+  const pad = 44;
+  const gridSize = size - pad * 2;
+  const cells = 8;
+  const step = gridSize / cells;
+
+  for (let r = 0; r < cells; r++) {
+    for (let c = 0; c < cells; c++) {
+      // Leave center 2x2 for brand emblem
+      if (r >= 3 && r <= 4 && c >= 3 && c <= 4) continue;
+      const x = pad + c * step + 4;
+      const y = pad + r * step + 4;
+      const w = step - 8;
+      const isPrimary = (r + c) % 2 === 0;
+      ctx.fillStyle = isPrimary ? `${primaryHex}33` : `${secondaryHex}33`;
+      ctx.fillRect(x, y, w, w);
+      ctx.strokeStyle = isPrimary ? primaryHex : secondaryHex;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, y, w, w);
+
+      // Tiny ALU dot
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(x + w / 2 - 2, y + w / 2 - 2, 4, 4);
+    }
+  }
+
+  // Center Glowing AI Core Emblem
+  ctx.fillStyle = "#0B0F1F";
+  ctx.fillRect(pad + 3 * step, pad + 3 * step, step * 2, step * 2);
+  ctx.strokeStyle = primaryHex;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(pad + 3 * step, pad + 3 * step, step * 2, step * 2);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.textAlign = "center";
+  ctx.font = "bold 20px monospace";
+  ctx.fillText("TECHLIFA", size / 2, size / 2 - 2);
+  ctx.fillStyle = primaryHex;
+  ctx.font = "bold 13px monospace";
+  ctx.fillText("AI-CORE", size / 2, size / 2 + 18);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Interactive 3D Quantum AI Chipset centerpiece with procedural PCB traces,
+ * glowing Tensor silicon die, gold BGA pins, exploded cooling fins, and rising data packets.
  */
 export default function CreativeAtelier3D() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const cardLayerRef = useRef<HTMLDivElement | null>(null);
 
-  const [presetIndex, setPresetIndex] = useState(0);
-  const [pulseCount, setPulseCount] = useState(0);
+  const [themeIndex, setThemeIndex] = useState(0);
+  const [isExploded, setIsExploded] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const presetRef = useRef(0);
-  const boostRef = useRef(0);
+  const explodedRef = useRef(false);
+  const themeIndexRef = useRef(0);
+  const updateTextureRef = useRef<((idx: number) => void) | null>(null);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -134,8 +233,11 @@ export default function CreativeAtelier3D() {
     const isMobile = window.innerWidth < 640;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0, isMobile ? 5.6 : 5.0);
+
+    // Crisp Isometric 3/4 Engineering Angle
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    camera.position.set(isMobile ? 4.4 : 3.9, isMobile ? 3.5 : 3.1, isMobile ? 4.8 : 4.2);
+    camera.lookAt(0, 0.15, 0);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -150,91 +252,315 @@ export default function CreativeAtelier3D() {
 
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
     mount.appendChild(renderer.domElement);
 
-    const p0 = SHADER_PRESETS[0];
+    // Rich Multi-Directional Studio Lighting (keeps titanium/gold bright & crisp)
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0b0d18, 1.35);
+    scene.add(hemiLight);
 
-    // 1. High-Res Smooth Sphere with Custom GLSL Organic Plasma Shader
-    const orbGeo = new THREE.SphereGeometry(1.42, 96, 96);
-    const orbUniforms = {
-      uTime: { value: 0 },
-      uAmp: { value: 0.22 },
-      uMouse: { value: new THREE.Vector2(0, 0) },
-      uColorA: { value: new THREE.Color(p0.colorA) },
-      uColorB: { value: new THREE.Color(p0.colorB) },
-      uColorC: { value: new THREE.Color(p0.colorC) },
-    };
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(5, 8, 5);
+    scene.add(keyLight);
 
-    const orbMat = new THREE.ShaderMaterial({
-      vertexShader: VERTEX_SHADER,
-      fragmentShader: FRAGMENT_SHADER,
-      uniforms: orbUniforms,
-      transparent: true,
+    const cyanRimLight = new THREE.DirectionalLight(0x00f0ff, 2.0);
+    cyanRimLight.position.set(-5, 3, -4);
+    scene.add(cyanRimLight);
+
+    const coreGlowLight = new THREE.PointLight(0x00f0ff, 4.5, 8);
+    coreGlowLight.position.set(0, 0.85, 0);
+    scene.add(coreGlowLight);
+
+    const pinWarmLight = new THREE.PointLight(0xffdf73, 2.2, 9);
+    pinWarmLight.position.set(2.5, 0.4, 2.5);
+    scene.add(pinWarmLight);
+
+    const chipRoot = new THREE.Group();
+    scene.add(chipRoot);
+
+    const t0 = CHIP_THEMES[0];
+    let currentPcb = createPcbTextures(t0.primary, t0.secondary);
+    let currentDie = createDieTexture(t0.primary, t0.secondary);
+
+    // ================= LAYER 1: PCB SUBSTRATE BOARD =================
+    const pcbSideMat = new THREE.MeshStandardMaterial({
+      color: 0x151c2e,
+      metalness: 0.45,
+      roughness: 0.4,
+    });
+    const pcbTopMat = new THREE.MeshStandardMaterial({
+      map: currentPcb.map,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: currentPcb.emissiveMap,
+      emissiveIntensity: 0.95,
+      roughness: 0.35,
+      metalness: 0.35,
     });
 
-    const orbMesh = new THREE.Mesh(orbGeo, orbMat);
-    scene.add(orbMesh);
+    const pcbMaterials = [
+      pcbSideMat,
+      pcbSideMat,
+      pcbTopMat, // top face
+      pcbSideMat,
+      pcbSideMat,
+      pcbSideMat,
+    ];
+    const pcbGeo = new THREE.BoxGeometry(3.2, 0.14, 3.2);
+    const pcbMesh = new THREE.Mesh(pcbGeo, pcbMaterials);
+    chipRoot.add(pcbMesh);
 
-    // 2. Smooth Translucent Halo Ring around the Orb (Subtle Studio Rim)
-    const haloGeo = new THREE.TorusGeometry(1.92, 0.012, 16, 120);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(p0.colorC),
-      transparent: true,
-      opacity: 0.45,
-      blending: THREE.AdditiveBlending,
+    // Gold Edge Contact Pins & Corner Torx Bolts
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xf5c451,
+      metalness: 0.78,
+      roughness: 0.24,
     });
-    const haloRing = new THREE.Mesh(haloGeo, haloMat);
-    haloRing.rotation.x = Math.PI / 2.4;
-    haloRing.rotation.y = 0.35;
-    scene.add(haloRing);
+    const pinGeo = new THREE.BoxGeometry(0.055, 0.04, 0.16);
+    const pinsGroup = new THREE.Group();
+    for (let i = -10; i <= 10; i++) {
+      if (i % 2 === 0) continue;
+      const offset = i * 0.135;
+      // Front/Back edge pins
+      const pFront = new THREE.Mesh(pinGeo, goldMat);
+      pFront.position.set(offset, 0.06, 1.54);
+      pinsGroup.add(pFront);
 
-    // 3. Soft Ambient Light Motes (Zero Wireframes)
-    const moteCount = isMobile ? 36 : 64;
-    const motePositions = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 1.9 + Math.random() * 0.9;
-      motePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      motePositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      motePositions[i * 3 + 2] = r * Math.cos(phi);
+      const pBack = new THREE.Mesh(pinGeo, goldMat);
+      pBack.position.set(offset, 0.06, -1.54);
+      pinsGroup.add(pBack);
+
+      // Left/Right edge pins
+      const pLeft = new THREE.Mesh(pinGeo, goldMat);
+      pLeft.rotation.y = Math.PI / 2;
+      pLeft.position.set(-1.54, 0.06, offset);
+      pinsGroup.add(pLeft);
+
+      const pRight = new THREE.Mesh(pinGeo, goldMat);
+      pRight.rotation.y = Math.PI / 2;
+      pRight.position.set(1.54, 0.06, offset);
+      pinsGroup.add(pRight);
     }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
-    const moteMat = new THREE.PointsMaterial({
-      color: 0xffffff,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    chipRoot.add(pinsGroup);
+
+    // 4 Corner Brushed Steel Mounting Bolts
+    const boltGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.19, 12);
+    const boltMat = new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      metalness: 0.72,
+      roughness: 0.25,
     });
-    const motes = new THREE.Points(moteGeo, moteMat);
-    scene.add(motes);
+    [
+      [-1.38, -1.38],
+      [1.38, -1.38],
+      [-1.38, 1.38],
+      [1.38, 1.38],
+    ].forEach(([bx, bz]) => {
+      const bolt = new THREE.Mesh(boltGeo, boltMat);
+      bolt.position.set(bx, 0.04, bz);
+      chipRoot.add(bolt);
+    });
 
-    // 4. Interactive Mouse Tracking for Both Shader & 3D Floating Glass Cards
-    let targetMouseX = 0;
-    let targetMouseY = 0;
-    let smoothMouseX = 0;
-    let smoothMouseY = 0;
+    // ================= LAYER 2: TITANIUM SOCKET & SILICON TENSOR DIE =================
+    const dieLayer = new THREE.Group();
+    chipRoot.add(dieLayer);
 
-    const handlePointerMove = (e: PointerEvent) => {
-      const box = containerRef.current?.getBoundingClientRect();
-      if (!box) return;
-      const nx = ((e.clientX - box.left) / box.width - 0.5) * 2;
-      const ny = ((e.clientY - box.top) / box.height - 0.5) * 2;
-      targetMouseX = Math.max(-1.2, Math.min(1.2, nx));
-      targetMouseY = Math.max(-1.2, Math.min(1.2, ny));
+    // Socket Rim Bracket
+    const bracketMat = new THREE.MeshStandardMaterial({
+      color: 0x334155,
+      metalness: 0.68,
+      roughness: 0.28,
+    });
+    const bracketGeo = new THREE.BoxGeometry(1.68, 0.1, 1.68);
+    const bracketMesh = new THREE.Mesh(bracketGeo, bracketMat);
+    bracketMesh.position.y = 0.11;
+    dieLayer.add(bracketMesh);
+
+    // Central Etched Silicon Die
+    const dieMat = new THREE.MeshStandardMaterial({
+      map: currentDie,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: currentDie,
+      emissiveIntensity: 0.9,
+      roughness: 0.2,
+      metalness: 0.4,
+    });
+    const dieGeo = new THREE.BoxGeometry(1.36, 0.12, 1.36);
+    const dieMesh = new THREE.Mesh(dieGeo, dieMat);
+    dieMesh.position.y = 0.16;
+    dieLayer.add(dieMesh);
+
+    // ================= LAYER 3: GLOWING NEURAL ENERGY MATRIX (INNER LAYER) =================
+    const energyLayer = new THREE.Group();
+    chipRoot.add(energyLayer);
+
+    const energyRingGeo = new THREE.RingGeometry(0.62, 0.72, 48);
+    const energyRingMat = new THREE.MeshBasicMaterial({
+      color: t0.hexPrimary,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
+    });
+    const energyRing = new THREE.Mesh(energyRingGeo, energyRingMat);
+    energyRing.rotation.x = Math.PI / 2;
+    energyRing.position.y = 0.26;
+    energyLayer.add(energyRing);
+
+    // ================= LAYER 4: SAPPHIRE VAPOR CHAMBER & PRECISION COOLING FINS =================
+    const heatsinkLayer = new THREE.Group();
+    chipRoot.add(heatsinkLayer);
+
+    const glassCoverGeo = new THREE.BoxGeometry(1.52, 0.05, 1.52);
+    const glassCoverMat = new THREE.MeshPhysicalMaterial({
+      color: 0x94a3b8,
+      metalness: 0.1,
+      roughness: 0.08,
+      transmission: 0.72,
+      transparent: true,
+      opacity: 0.7,
+      clearcoat: 1.0,
+    });
+    const glassCover = new THREE.Mesh(glassCoverGeo, glassCoverMat);
+    glassCover.position.y = 0.28;
+    heatsinkLayer.add(glassCover);
+
+    // 9 Brushed Aluminum / Anodized Precision Cooling Fins
+    const finGeo = new THREE.BoxGeometry(1.34, 0.22, 0.045);
+    const finMat = new THREE.MeshStandardMaterial({
+      color: 0x475569,
+      metalness: 0.65,
+      roughness: 0.28,
+    });
+    const finGlowStripGeo = new THREE.BoxGeometry(1.36, 0.02, 0.05);
+    const finGlowStripMat = new THREE.MeshBasicMaterial({
+      color: t0.hexPrimary,
+      transparent: true,
+      opacity: 0.85,
+    });
+
+    for (let i = -4; i <= 4; i++) {
+      const zPos = i * 0.145;
+      const fin = new THREE.Mesh(finGeo, finMat);
+      fin.position.set(0, 0.42, zPos);
+      heatsinkLayer.add(fin);
+
+      // Glowing neon top edge on alternating fins
+      if (i % 2 === 0) {
+        const strip = new THREE.Mesh(finGlowStripGeo, finGlowStripMat);
+        strip.position.set(0, 0.535, zPos);
+        heatsinkLayer.add(strip);
+      }
+    }
+
+    // ================= LAYER 5: FLOATING HOLOGRAPHIC BOUNDING FRAME & RISING DATA PACKETS =================
+    const hudFrameLayer = new THREE.Group();
+    chipRoot.add(hudFrameLayer);
+
+    const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.95, 0.08, 1.95));
+    const frameMat = new THREE.LineBasicMaterial({
+      color: t0.hexPrimary,
+      transparent: true,
+      opacity: 0.6,
+    });
+    const hudFrame = new THREE.LineSegments(frameGeo, frameMat);
+    hudFrame.position.y = 0.78;
+    hudFrameLayer.add(hudFrame);
+
+    // 28 Rising Neon Data Packets streaming above the chip
+    const packetGeo = new THREE.BoxGeometry(0.05, 0.14, 0.05);
+    const packetMat = new THREE.MeshBasicMaterial({
+      color: t0.hexPrimary,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+    });
+    const packets: {
+      mesh: THREE.Mesh;
+      x: number;
+      z: number;
+      speed: number;
+      phase: number;
+    }[] = [];
+
+    for (let i = 0; i < 28; i++) {
+      const mesh = new THREE.Mesh(packetGeo, packetMat);
+      const x = (Math.random() - 0.5) * 2.5;
+      const z = (Math.random() - 0.5) * 2.5;
+      chipRoot.add(mesh);
+      packets.push({
+        mesh,
+        x,
+        z,
+        speed: 0.55 + Math.random() * 0.85,
+        phase: Math.random() * 2.2,
+      });
+    }
+
+    // Dynamic Theme Texture Updater
+    updateTextureRef.current = (idx: number) => {
+      const th = CHIP_THEMES[idx];
+      const nextPcb = createPcbTextures(th.primary, th.secondary);
+      const nextDie = createDieTexture(th.primary, th.secondary);
+
+      pcbTopMat.map?.dispose();
+      pcbTopMat.emissiveMap?.dispose();
+      pcbTopMat.map = nextPcb.map;
+      pcbTopMat.emissiveMap = nextPcb.emissiveMap;
+      pcbTopMat.needsUpdate = true;
+
+      dieMat.map?.dispose();
+      dieMat.emissiveMap?.dispose();
+      dieMat.map = nextDie;
+      dieMat.emissiveMap = nextDie;
+      dieMat.needsUpdate = true;
+
+      currentPcb = nextPcb;
+      currentDie = nextDie;
     };
 
-    const handlePointerLeave = () => {
-      targetMouseX = 0;
-      targetMouseY = 0;
+    // ================= POINTER DRAG & TILT PHYSICS =================
+    let pointerDown = false;
+    let lastX = 0;
+    let lastY = 0;
+    let dragRotY = 0;
+    let dragRotX = 0;
+    let hoverX = 0;
+    let hoverY = 0;
+
+    const el = mount;
+
+    const onPointerDown = (e: PointerEvent) => {
+      pointerDown = true;
+      setIsDragging(true);
+      lastX = e.clientX;
+      lastY = e.clientY;
     };
 
-    const el = containerRef.current;
-    el?.addEventListener("pointermove", handlePointerMove, { passive: true });
-    el?.addEventListener("pointerleave", handlePointerLeave);
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (rect) {
+        hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.4;
+        hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.3;
+      }
+      if (pointerDown) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        dragRotY += dx * 0.01;
+        dragRotX = Math.max(-0.45, Math.min(0.45, dragRotX + dy * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+    };
+
+    const onPointerUp = () => {
+      pointerDown = false;
+      setIsDragging(false);
+    };
+
+    el.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp);
 
     const handleResize = () => {
       if (!mount) return;
@@ -246,47 +572,56 @@ export default function CreativeAtelier3D() {
     };
     window.addEventListener("resize", handleResize);
 
-    // 5. Render Loop
+    // ================= 60 FPS RENDER LOOP =================
     const clock = new THREE.Clock();
     let frameId = 0;
+    let explodeLerp = 0;
 
     const animate = () => {
       frameId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      smoothMouseX += (targetMouseX - smoothMouseX) * 0.07;
-      smoothMouseY += (targetMouseY - smoothMouseY) * 0.07;
+      const targetTheme = CHIP_THEMES[themeIndexRef.current];
+      const pCol = new THREE.Color(targetTheme.hexPrimary);
+      const sCol = new THREE.Color(targetTheme.hexSecondary);
 
-      boostRef.current *= 0.92;
-      const boost = boostRef.current;
+      coreGlowLight.color.lerp(pCol, 0.1);
+      cyanRimLight.color.lerp(sCol, 0.1);
+      energyRingMat.color.lerp(pCol, 0.1);
+      finGlowStripMat.color.lerp(pCol, 0.1);
+      frameMat.color.lerp(pCol, 0.1);
+      packetMat.color.lerp(pCol, 0.1);
 
-      const active = SHADER_PRESETS[presetRef.current];
-      orbUniforms.uColorA.value.lerp(new THREE.Color(active.colorA), 0.07);
-      orbUniforms.uColorB.value.lerp(new THREE.Color(active.colorB), 0.07);
-      orbUniforms.uColorC.value.lerp(new THREE.Color(active.colorC), 0.07);
-      haloMat.color.lerp(new THREE.Color(active.colorC), 0.07);
+      // Exploded architecture vertical expansion
+      const targetExplode = explodedRef.current ? 1 : 0;
+      explodeLerp += (targetExplode - explodeLerp) * 0.08;
 
-      orbUniforms.uTime.value = t * (1 + boost * 1.8);
-      orbUniforms.uAmp.value = 0.21 + boost * 0.16;
-      orbUniforms.uMouse.value.set(smoothMouseX, -smoothMouseY);
+      dieLayer.position.y = explodeLerp * 0.25;
+      energyLayer.position.y = explodeLerp * 0.55;
+      heatsinkLayer.position.y = explodeLerp * 0.92;
+      hudFrameLayer.position.y = explodeLerp * 1.25;
 
-      orbMesh.rotation.y = t * 0.22 + smoothMouseX * 0.45;
-      orbMesh.rotation.x = smoothMouseY * 0.35;
-      orbMesh.scale.setScalar(1 + boost * 0.08);
+      // Smooth idle spin + drag rotation + hover lean
+      if (!pointerDown) {
+        dragRotY += 0.0032;
+        dragRotX += (hoverY * 0.5 - dragRotX) * 0.04;
+      }
 
-      haloRing.rotation.z = t * 0.35;
-      haloRing.rotation.y = 0.35 + smoothMouseX * 0.3;
+      chipRoot.rotation.y = dragRotY + hoverX * 0.5;
+      chipRoot.rotation.x = dragRotX;
+      chipRoot.position.y = Math.sin(t * 1.4) * 0.07 - explodeLerp * 0.25;
 
-      motes.rotation.y = -t * 0.08;
-      motes.rotation.x = t * 0.04;
+      // Inner pulse ring & bounding HUD animation
+      const pulseScale = 1 + Math.sin(t * 3.0) * 0.08;
+      energyRing.scale.setScalar(pulseScale);
+      energyRing.rotation.z = t * 0.6;
+      hudFrame.rotation.y = -t * 0.25;
 
-      // Apply smooth 3D perspective tilt to overlaid glass UI layer
-      if (cardLayerRef.current) {
-        const rotY = smoothMouseX * 8;
-        const rotX = -smoothMouseY * 8;
-        cardLayerRef.current.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(
-          2
-        )}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      // Rising data packets
+      for (const pk of packets) {
+        const yCycle = ((t * pk.speed + pk.phase) % 1.8);
+        pk.mesh.position.set(pk.x, 0.22 + yCycle, pk.z);
+        pk.mesh.scale.y = 0.6 + Math.sin((yCycle / 1.8) * Math.PI) * 0.9;
       }
 
       renderer.render(scene, camera);
@@ -296,16 +631,37 @@ export default function CreativeAtelier3D() {
 
     return () => {
       cancelAnimationFrame(frameId);
-      el?.removeEventListener("pointermove", handlePointerMove);
-      el?.removeEventListener("pointerleave", handlePointerLeave);
+      el.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("resize", handleResize);
 
-      orbGeo.dispose();
-      orbMat.dispose();
-      haloGeo.dispose();
-      haloMat.dispose();
-      moteGeo.dispose();
-      moteMat.dispose();
+      currentPcb.map.dispose();
+      currentPcb.emissiveMap.dispose();
+      currentDie.dispose();
+      pcbGeo.dispose();
+      pcbSideMat.dispose();
+      pcbTopMat.dispose();
+      pinGeo.dispose();
+      goldMat.dispose();
+      boltGeo.dispose();
+      boltMat.dispose();
+      bracketGeo.dispose();
+      bracketMat.dispose();
+      dieGeo.dispose();
+      dieMat.dispose();
+      energyRingGeo.dispose();
+      energyRingMat.dispose();
+      glassCoverGeo.dispose();
+      glassCoverMat.dispose();
+      finGeo.dispose();
+      finMat.dispose();
+      finGlowStripGeo.dispose();
+      finGlowStripMat.dispose();
+      frameGeo.dispose();
+      frameMat.dispose();
+      packetGeo.dispose();
+      packetMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) {
         mount.removeChild(renderer.domElement);
@@ -313,118 +669,83 @@ export default function CreativeAtelier3D() {
     };
   }, []);
 
-  const handleCycleShader = () => {
+  const handleToggleExplode = () => {
     try {
       sounds.playClick();
     } catch {}
-    const next = (presetIndex + 1) % SHADER_PRESETS.length;
-    setPresetIndex(next);
-    presetRef.current = next;
-    boostRef.current = 1.0;
-    setPulseCount((c) => c + 1);
+    const next = !isExploded;
+    setIsExploded(next);
+    explodedRef.current = next;
   };
 
-  const active = SHADER_PRESETS[presetIndex];
+  const handleCycleTheme = () => {
+    try {
+      sounds.playClick();
+    } catch {}
+    const next = (themeIndex + 1) % CHIP_THEMES.length;
+    setThemeIndex(next);
+    themeIndexRef.current = next;
+    updateTextureRef.current?.(next);
+  };
+
+  const active = CHIP_THEMES[themeIndex];
 
   return (
     <div
       ref={containerRef}
-      onClick={handleCycleShader}
-      className="relative w-full h-[380px] xs:h-[420px] sm:h-[470px] lg:h-[520px] flex items-center justify-center select-none cursor-pointer overflow-hidden rounded-2xl bg-[#04040B]/70"
+      className="relative w-full h-[380px] xs:h-[420px] sm:h-[470px] lg:h-[520px] flex flex-col items-center justify-center select-none overflow-hidden rounded-2xl bg-[#04040B]/70"
     >
-      {/* Dynamic Ambient Backlight matching active GLSL Shader */}
+      {/* Dynamic Silicon Backlight */}
       <div
         className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full blur-[95px] transition-colors duration-700 pointer-events-none"
         style={{ backgroundColor: active.glowCss }}
       />
 
-      {/* Real-Time GLSL 3D Morphing Shader Canvas */}
-      <div ref={mountRef} className="absolute inset-0 z-10 pointer-events-none" />
-
-      {/* 3D Perspective Floating Studio Engineering HUD Cards */}
-      <div
-        ref={cardLayerRef}
-        className="relative z-20 w-full h-full pointer-events-none transition-transform duration-150 ease-out"
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        {/* Top-Left Floating Live Build Card */}
-        <div
-          className="absolute top-4 left-3 sm:top-6 sm:left-5 px-3.5 py-2.5 rounded-2xl bg-[#090915]/80 border border-white/15 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.6)] max-w-[205px]"
-          style={{ transform: "translateZ(40px)" }}
-        >
-          <div className="flex items-center gap-2 text-[9px] font-mono uppercase tracking-widest text-zinc-400 mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>EDGE PIPELINE</span>
-          </div>
-          <div className="font-mono text-[11px] text-white font-semibold flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
-            <span>Next.js + WebGL 60FPS</span>
-          </div>
-          <div className="mt-1.5 flex items-center gap-2 text-[9px] font-mono text-zinc-400">
-            <span className="text-emerald-400 font-bold">99/100</span>
-            <span>Core Web Vitals</span>
-          </div>
-        </div>
-
-        {/* Top-Right Floating Shader Telemetry Pill */}
-        <div
-          className="absolute top-4 right-3 sm:top-6 sm:right-5 px-3 py-2 rounded-xl bg-[#090915]/80 border border-white/15 backdrop-blur-xl shadow-xl hidden xs:flex flex-col items-end"
-          style={{ transform: "translateZ(55px)" }}
-        >
-          <span className="text-[8.5px] font-mono uppercase tracking-widest text-zinc-400">
-            SHADER ENGINE
-          </span>
-          <span className={`text-[10.5px] font-mono font-bold ${active.accentText}`}>
+      {/* Top Architecture Telemetry Overlay */}
+      <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#090915]/85 border border-white/15 backdrop-blur-md">
+          <Cpu className={`w-3.5 h-3.5 ${active.accentClass}`} />
+          <span className="text-[10px] font-mono font-bold tracking-wider text-white">
             {active.name}
           </span>
         </div>
 
-        {/* Right Mid Floating Architecture Metric Card */}
-        <div
-          className="absolute bottom-16 right-3 sm:bottom-20 sm:right-5 px-3.5 py-2.5 rounded-2xl bg-[#090915]/80 border border-white/15 backdrop-blur-xl shadow-[0_20px_45px_rgba(0,0,0,0.65)]"
-          style={{ transform: "translateZ(65px)" }}
-        >
-          <div className="flex items-center gap-2 mb-1">
-            <Cpu className="w-3.5 h-3.5 text-[#A28BFF]" />
-            <span className="text-[9px] font-mono uppercase tracking-widest text-zinc-400">
-              GPU SHADER PASS
-            </span>
-          </div>
-          <div className="flex items-baseline gap-2 font-mono">
-            <span className="text-sm font-bold text-white">0.4ms</span>
-            <span className="text-[9px] text-emerald-400">FRAME TIME</span>
-          </div>
-        </div>
-
-        {/* Left Bottom Floating Stack Layer Card */}
-        <div
-          className="absolute bottom-16 left-3 sm:bottom-20 sm:left-5 px-3 py-2 rounded-2xl bg-[#090915]/80 border border-white/15 backdrop-blur-xl shadow-xl hidden sm:block"
-          style={{ transform: "translateZ(50px)" }}
-        >
-          <div className="flex items-center gap-1.5 text-[9.5px] font-mono text-zinc-200">
-            <Layers className="w-3.5 h-3.5 text-[#00F0FF]" />
-            <span>3D + Native + SaaS</span>
-          </div>
-        </div>
+        <span className="hidden xs:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[9px] font-mono uppercase tracking-widest text-zinc-400">
+          <span>Drag 360°</span>
+        </span>
       </div>
 
-      {/* Bottom Interactive Shader Control Pill */}
+      {/* 3D WebGL Quantum Chipset Canvas */}
       <div
-        onClick={(e) => {
-          e.stopPropagation();
-          handleCycleShader();
-        }}
-        className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#070712]/90 hover:bg-[#101024] border border-white/20 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.75)] transition-all whitespace-nowrap cursor-pointer"
-      >
-        <Sparkles className={`w-3.5 h-3.5 ${active.accentText}`} />
-        <span className="text-[10px] font-mono tracking-wider text-zinc-200 font-semibold">
-          {active.code}
-        </span>
-        <span className="text-white/20">|</span>
-        <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-white font-bold">
-          <Zap className="w-3 h-3 text-[#00F0FF]" />
-          <span>Shift Shader ({pulseCount > 0 ? `#${presetIndex + 1}` : "Tap"})</span>
-        </span>
+        ref={mountRef}
+        className={`w-full h-full relative z-10 ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+      />
+
+      {/* Bottom Interactive Engineering Controls */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 p-1.5 rounded-full bg-[#070712]/90 border border-white/15 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] whitespace-nowrap">
+        <button
+          type="button"
+          onClick={handleToggleExplode}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer ${
+            isExploded
+              ? "bg-[#00F0FF] text-black shadow-[0_0_18px_rgba(0,240,255,0.65)]"
+              : "bg-white/[0.08] text-white hover:bg-white/[0.15]"
+          }`}
+        >
+          <Layers className="w-3 h-3" />
+          <span>{isExploded ? "Assemble Chip" : "Explode Layers"}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleCycleTheme}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-[10px] font-mono uppercase tracking-wider font-bold text-zinc-200 hover:text-white transition-all cursor-pointer"
+        >
+          <Zap className={`w-3 h-3 ${active.accentClass}`} />
+          <span>Shift Core</span>
+        </button>
       </div>
     </div>
   );
