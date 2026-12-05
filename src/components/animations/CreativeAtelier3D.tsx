@@ -4,38 +4,42 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { sounds } from "@/utils/soundEffects";
 
-const MODE_THEMES = [
+const CYBER_MODES = [
   {
-    name: "IRIDESCENCE // 01",
-    primary: 0x7c5cff,
-    secondary: 0x00f0ff,
-    badge: "0x7C5CFF // KINETIC CORE",
-  },
-  {
-    name: "CYBER AURORA // 02",
+    name: "QUANTUM CORE // 01",
     primary: 0x00f0ff,
-    secondary: 0x10b981,
-    badge: "0x00F0FF // HOLOGRAM MATRIX",
+    secondary: 0x7c5cff,
+    coreColor: 0x00f0ff,
+    badge: "0x00F0FF // NEURAL CORE",
   },
   {
-    name: "ROYAL GOLD // 03",
-    primary: 0xe2c792,
-    secondary: 0xff6b9e,
-    badge: "0xE2C792 // ATELIER EDITION",
+    name: "MATRIX KERNEL // 02",
+    primary: 0x10b981,
+    secondary: 0x06b6d4,
+    coreColor: 0x34d399,
+    badge: "0x10B981 // KERNEL MESH",
+  },
+  {
+    name: "PLASMA FORGE // 03",
+    primary: 0xf59e0b,
+    secondary: 0xff3d71,
+    coreColor: 0xffdf73,
+    badge: "0xFFDF73 // HYPER REACTOR",
   },
 ];
 
 /**
- * Interactive Awwwards-grade 3D sculptural centerpiece for the Hero stage.
- * Supports drag-to-orbit, hover tilt, and click-to-pulse overdrive mode switching.
+ * Interactive 3D Holographic Quantum Neural Core & CAD Telemetry Gyroscope.
+ * Features glowing wireframe geodesic shells, 3D neural data nodes, vertical holographic
+ * scan ring, segmented tactical orbital arcs, and orbiting micro-satellites.
  */
 export default function CreativeAtelier3D() {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const [themeIndex, setThemeIndex] = useState(0);
+  const [modeIndex, setModeIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const pulseRef = useRef(0);
-  const themeIndexRef = useRef(0);
+  const modeIndexRef = useRef(0);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -48,7 +52,7 @@ export default function CreativeAtelier3D() {
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, isMobile ? 7.4 : 6.4);
+    camera.position.set(0, 0, isMobile ? 7.6 : 6.6);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -64,140 +68,181 @@ export default function CreativeAtelier3D() {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.4;
+    renderer.toneMappingExposure = 1.3;
     container.appendChild(renderer.domElement);
 
-    const sculptureGroup = new THREE.Group();
-    scene.add(sculptureGroup);
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
 
-    // 1. Liquid-Chrome Iridescent Torus-Knot Core
-    const coreGeo = new THREE.TorusKnotGeometry(1.12, 0.34, 200, 40, 2, 3);
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x141426,
-      metalness: 0.94,
-      roughness: 0.14,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      iridescence: 1.0,
-      iridescenceIOR: 1.55,
-      iridescenceThicknessRange: [120, 680],
-      reflectivity: 1.0,
+    const initialMode = CYBER_MODES[0];
+
+    // 1. Inner Radiant Plasma Crystal Core (Self-Luminous + Wireframe Facets)
+    const innerCoreGeo = new THREE.IcosahedronGeometry(0.62, 0);
+    const innerCoreMat = new THREE.MeshBasicMaterial({
+      color: initialMode.coreColor,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    sculptureGroup.add(coreMesh);
+    const innerCore = new THREE.Mesh(innerCoreGeo, innerCoreMat);
+    rootGroup.add(innerCore);
 
-    // 2. Inner Glowing Wireframe Harmonic Shell
-    const innerWireGeo = new THREE.IcosahedronGeometry(1.75, 1);
-    const innerWireEdges = new THREE.EdgesGeometry(innerWireGeo);
-    const innerWireMat = new THREE.LineBasicMaterial({
-      color: MODE_THEMES[0].secondary,
+    const innerShieldGeo = new THREE.IcosahedronGeometry(0.82, 1);
+    const innerShieldEdges = new THREE.EdgesGeometry(innerShieldGeo);
+    const innerShieldMat = new THREE.LineBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.7,
+    });
+    const innerShield = new THREE.LineSegments(innerShieldEdges, innerShieldMat);
+    rootGroup.add(innerShield);
+
+    // 2. Main Holographic Geodesic Wireframe Globe
+    const globeGeo = new THREE.IcosahedronGeometry(1.48, 2);
+    const globeEdges = new THREE.EdgesGeometry(globeGeo);
+    const globeWireMat = new THREE.LineBasicMaterial({
+      color: initialMode.secondary,
+      transparent: true,
+      opacity: 0.35,
+    });
+    const globeWire = new THREE.LineSegments(globeEdges, globeWireMat);
+    rootGroup.add(globeWire);
+
+    // 3. Glowing Neural Data Nodes around the Globe Surface (Fibonacci Sphere)
+    const nodeCount = isMobile ? 140 : 240;
+    const nodePositions = new Float32Array(nodeCount * 3);
+    const goldenRatio = (1 + Math.sqrt(5)) / 2;
+    for (let i = 0; i < nodeCount; i++) {
+      const theta = (2 * Math.PI * i) / goldenRatio;
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / nodeCount);
+      const r = 1.5 + (i % 3) * 0.04;
+      nodePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      nodePositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      nodePositions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const nodesGeo = new THREE.BufferGeometry();
+    nodesGeo.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3));
+    const nodesMat = new THREE.PointsMaterial({
+      color: initialMode.primary,
+      size: isMobile ? 0.07 : 0.055,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const neuralNodes = new THREE.Points(nodesGeo, nodesMat);
+    rootGroup.add(neuralNodes);
+
+    // 4. Vertical Holographic Laser Scanner Ring sweeping up & down
+    const scanRingGeo = new THREE.TorusGeometry(1.62, 0.014, 12, 96);
+    const scanRingMat = new THREE.MeshBasicMaterial({
+      color: initialMode.primary,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+    });
+    const scanRing = new THREE.Mesh(scanRingGeo, scanRingMat);
+    scanRing.rotation.x = Math.PI / 2;
+    rootGroup.add(scanRing);
+
+    // 5. Precision CAD Segmented Telemetry Arcs (3 Tilted Gyroscopes)
+    const arcGroup = new THREE.Group();
+    rootGroup.add(arcGroup);
+
+    const arc1Geo = new THREE.TorusGeometry(1.92, 0.022, 16, 80, Math.PI * 1.45);
+    const arc1Mat = new THREE.MeshBasicMaterial({
+      color: initialMode.primary,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const arc1 = new THREE.Mesh(arc1Geo, arc1Mat);
+    arc1.rotation.set(Math.PI / 3, 0.2, 0);
+    arcGroup.add(arc1);
+
+    const arc2Geo = new THREE.TorusGeometry(2.2, 0.018, 16, 80, Math.PI * 1.25);
+    const arc2Mat = new THREE.MeshBasicMaterial({
+      color: initialMode.secondary,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const arc2 = new THREE.Mesh(arc2Geo, arc2Mat);
+    arc2.rotation.set(-Math.PI / 4, Math.PI / 3, 0);
+    arcGroup.add(arc2);
+
+    const arc3Geo = new THREE.TorusGeometry(2.48, 0.012, 12, 100);
+    const arc3Mat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
       transparent: true,
       opacity: 0.28,
     });
-    const innerWire = new THREE.LineSegments(innerWireEdges, innerWireMat);
-    sculptureGroup.add(innerWire);
+    const arc3 = new THREE.Mesh(arc3Geo, arc3Mat);
+    arc3.rotation.set(Math.PI / 2.2, -0.35, 0);
+    arcGroup.add(arc3);
 
-    // 3. Outer Geodesic Crystal Wireframe Cage
-    const cageGeo = new THREE.IcosahedronGeometry(2.35, 1);
-    const cageEdges = new THREE.EdgesGeometry(cageGeo);
-    const cageMat = new THREE.LineBasicMaterial({
-      color: MODE_THEMES[0].primary,
+    // Technical Tick Marks on Outer Equatorial Ring
+    const tickGroup = new THREE.Group();
+    const tickGeo = new THREE.BoxGeometry(0.02, 0.09, 0.02);
+    const tickMat = new THREE.MeshBasicMaterial({
+      color: initialMode.primary,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.65,
     });
-    const cageMesh = new THREE.LineSegments(cageEdges, cageMat);
-    sculptureGroup.add(cageMesh);
+    for (let i = 0; i < 36; i++) {
+      const tick = new THREE.Mesh(tickGeo, tickMat);
+      const angle = (i / 36) * Math.PI * 2;
+      tick.position.set(Math.cos(angle) * 2.48, 0, Math.sin(angle) * 2.48);
+      tick.rotation.y = -angle;
+      tickGroup.add(tick);
+    }
+    tickGroup.rotation.set(Math.PI / 2.2 - Math.PI / 2, -0.35, 0);
+    arcGroup.add(tickGroup);
 
-    // 4. Gyroscopic Orbital Chrome & Neon Rings
-    const ring1Geo = new THREE.TorusGeometry(2.15, 0.022, 16, 120);
-    const ring1Mat = new THREE.MeshStandardMaterial({
+    // 6. Orbiting Tech Data Satellites (Glowing Micro-Cubes & Wireframes)
+    const satGroup = new THREE.Group();
+    const satGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
+    const satMat = new THREE.MeshBasicMaterial({
+      color: initialMode.primary,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const satWireGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.22, 0.22, 0.22));
+    const satWireMat = new THREE.LineBasicMaterial({
       color: 0xffffff,
-      emissive: MODE_THEMES[0].primary,
-      emissiveIntensity: 0.85,
-      metalness: 0.95,
-      roughness: 0.1,
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI / 3;
-    sculptureGroup.add(ring1);
-
-    const ring2Geo = new THREE.TorusGeometry(2.58, 0.016, 16, 120);
-    const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 0xe6e6f5,
-      emissive: MODE_THEMES[0].secondary,
-      emissiveIntensity: 0.55,
-      metalness: 0.95,
-      roughness: 0.15,
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.y = Math.PI / 4;
-    sculptureGroup.add(ring2);
-
-    // 5. Floating Glass Prism Shards
-    const shardGroup = new THREE.Group();
-    const shardGeo = new THREE.OctahedronGeometry(0.16, 0);
-    const shardMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      metalness: 0.1,
-      roughness: 0.05,
-      transmission: 0.65,
-      thickness: 0.5,
-      clearcoat: 1.0,
-      emissive: MODE_THEMES[0].secondary,
-      emissiveIntensity: 0.4,
+      transparent: true,
+      opacity: 0.6,
     });
 
-    const shardOrbitData: {
-      mesh: THREE.Mesh;
+    const satellites: {
+      group: THREE.Group;
       radius: number;
       speed: number;
       offset: number;
-      yAmp: number;
+      tilt: number;
     }[] = [];
 
-    for (let i = 0; i < 10; i++) {
-      const mesh = new THREE.Mesh(shardGeo, shardMat);
-      const radius = 2.0 + (i % 3) * 0.45;
-      const offset = (i / 10) * Math.PI * 2;
-      shardGroup.add(mesh);
-      shardOrbitData.push({
-        mesh,
-        radius,
-        speed: 0.35 + (i % 4) * 0.12,
-        offset,
-        yAmp: 0.7 + (i % 3) * 0.35,
+    for (let i = 0; i < 6; i++) {
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(satGeo, satMat));
+      g.add(new THREE.LineSegments(satWireGeo, satWireMat));
+      satGroup.add(g);
+      satellites.push({
+        group: g,
+        radius: 2.0 + (i % 3) * 0.28,
+        speed: 0.45 + (i % 3) * 0.18,
+        offset: (i / 6) * Math.PI * 2,
+        tilt: (i % 2 === 0 ? 1 : -1) * (0.4 + i * 0.12),
       });
     }
-    sculptureGroup.add(shardGroup);
+    rootGroup.add(satGroup);
 
-    // 6. Studio 3-Point & Rim Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 0.65);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
-    keyLight.position.set(4, 5, 6);
-    scene.add(keyLight);
-
-    const violetLight = new THREE.PointLight(MODE_THEMES[0].primary, 5.5, 16);
-    violetLight.position.set(-3.5, 2.2, 3.2);
-    scene.add(violetLight);
-
-    const cyanLight = new THREE.PointLight(MODE_THEMES[0].secondary, 4.8, 16);
-    cyanLight.position.set(3.5, -2.2, 2.8);
-    scene.add(cyanLight);
-
-    const rimLight = new THREE.DirectionalLight(0xe2c792, 1.4);
-    rimLight.position.set(0, 4, -5);
-    scene.add(rimLight);
-
-    // 7. Interactive Drag & Pointer Tilt Physics
+    // 7. Pointer Drag & Magnetic Hover Physics
     let pointerDown = false;
     let lastX = 0;
     let lastY = 0;
     let velX = 0;
     let velY = 0;
-    let targetHoverX = 0;
-    let targetHoverY = 0;
+    let hoverX = 0;
+    let hoverY = 0;
 
     const el = renderer.domElement;
 
@@ -210,16 +255,16 @@ export default function CreativeAtelier3D() {
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
-      targetHoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
-      targetHoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.8;
+      hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.7;
+      hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.7;
 
       if (pointerDown) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
         velY = dx * 0.012;
         velX = dy * 0.012;
-        sculptureGroup.rotation.y += velY;
-        sculptureGroup.rotation.x += velX;
+        rootGroup.rotation.y += velY;
+        rootGroup.rotation.x += velX;
         lastX = e.clientX;
         lastY = e.clientY;
       }
@@ -244,7 +289,7 @@ export default function CreativeAtelier3D() {
     };
     window.addEventListener("resize", handleResize);
 
-    // 8. Render Loop
+    // 8. 60 FPS Render Loop
     const clock = new THREE.Clock();
     let frameId = 0;
 
@@ -252,58 +297,67 @@ export default function CreativeAtelier3D() {
       frameId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Update theme accent colors smoothly
-      const activeTheme = MODE_THEMES[themeIndexRef.current];
-      violetLight.color.lerp(new THREE.Color(activeTheme.primary), 0.08);
-      cyanLight.color.lerp(new THREE.Color(activeTheme.secondary), 0.08);
-      ring1Mat.emissive.lerp(new THREE.Color(activeTheme.primary), 0.08);
-      ring2Mat.emissive.lerp(new THREE.Color(activeTheme.secondary), 0.08);
-      cageMat.color.lerp(new THREE.Color(activeTheme.primary), 0.08);
-      innerWireMat.color.lerp(new THREE.Color(activeTheme.secondary), 0.08);
-      shardMat.emissive.lerp(new THREE.Color(activeTheme.secondary), 0.08);
+      const active = CYBER_MODES[modeIndexRef.current];
+      const pColor = new THREE.Color(active.primary);
+      const sColor = new THREE.Color(active.secondary);
+      const cColor = new THREE.Color(active.coreColor);
 
-      // Pulse decay
-      pulseRef.current *= 0.93;
-      const pulseScale = 1 + pulseRef.current * 0.16;
+      innerCoreMat.color.lerp(cColor, 0.08);
+      globeWireMat.color.lerp(sColor, 0.08);
+      nodesMat.color.lerp(pColor, 0.08);
+      scanRingMat.color.lerp(pColor, 0.08);
+      arc1Mat.color.lerp(pColor, 0.08);
+      arc2Mat.color.lerp(sColor, 0.08);
+      tickMat.color.lerp(pColor, 0.08);
+      satMat.color.lerp(pColor, 0.08);
 
-      // Apply inertia when not dragging
+      pulseRef.current *= 0.92;
+      const boost = pulseRef.current;
+
       if (!pointerDown) {
-        sculptureGroup.rotation.y += velY + 0.0045 + pulseRef.current * 0.05;
-        sculptureGroup.rotation.x += velX;
+        rootGroup.rotation.y += velY + 0.004 + boost * 0.045;
+        rootGroup.rotation.x += velX;
         velX *= 0.94;
         velY *= 0.94;
-
-        // Subtle magnetic hover lean
-        sculptureGroup.rotation.x +=
-          (targetHoverY * 0.55 - sculptureGroup.rotation.x) * 0.03;
+        rootGroup.rotation.x += (hoverY * 0.45 - rootGroup.rotation.x) * 0.03;
       }
 
-      // Levitation & core twist
-      sculptureGroup.position.y = Math.sin(t * 1.4) * 0.14;
-      coreMesh.rotation.z = t * 0.18;
-      coreMesh.scale.setScalar(pulseScale);
+      // Levitation & breathing core
+      rootGroup.position.y = Math.sin(t * 1.4) * 0.12;
 
-      cageMesh.rotation.y = -t * 0.22;
-      cageMesh.rotation.x = t * 0.12;
-      cageMesh.scale.setScalar(1 + pulseRef.current * 0.24);
+      const coreBreath = 1 + Math.sin(t * 3.2) * 0.08 + boost * 0.35;
+      innerCore.scale.setScalar(coreBreath);
+      innerCore.rotation.y = t * 1.1;
+      innerCore.rotation.x = t * 0.7;
 
-      innerWire.rotation.y = t * 0.32;
-      innerWire.rotation.z = -t * 0.18;
+      innerShield.rotation.y = -t * 0.6;
+      innerShield.rotation.z = t * 0.4;
+      innerShield.scale.setScalar(1 + boost * 0.25);
 
-      ring1.rotation.z = t * 0.45;
-      ring1.rotation.y = Math.sin(t * 0.5) * 0.35;
-      ring2.rotation.x = t * 0.35;
-      ring2.rotation.z = -t * 0.25;
+      globeWire.rotation.y = t * 0.16;
+      neuralNodes.rotation.y = t * 0.16;
 
-      for (const s of shardOrbitData) {
-        const angle = t * s.speed + s.offset;
-        s.mesh.position.set(
-          Math.cos(angle) * s.radius,
-          Math.sin(angle * 1.6) * s.yAmp,
-          Math.sin(angle) * s.radius
+      // Holographic vertical laser scan wave
+      const scanY = Math.sin(t * 1.6) * 1.38;
+      scanRing.position.y = scanY;
+      const scanScale = Math.sqrt(Math.max(0.1, 1 - Math.pow(scanY / 1.55, 2)));
+      scanRing.scale.set(scanScale, scanScale, 1);
+
+      // Gyroscopic CAD rings
+      arc1.rotation.z = t * 0.55;
+      arc2.rotation.z = -t * 0.42;
+      tickGroup.rotation.y = t * 0.25;
+
+      // Orbiting data satellites
+      for (const s of satellites) {
+        const a = t * s.speed + s.offset;
+        s.group.position.set(
+          Math.cos(a) * s.radius,
+          Math.sin(a) * Math.sin(s.tilt) * s.radius,
+          Math.sin(a) * Math.cos(s.tilt) * s.radius
         );
-        s.mesh.rotation.x = t * 1.4 + s.offset;
-        s.mesh.rotation.y = t * 1.1;
+        s.group.rotation.x = t * 1.8;
+        s.group.rotation.y = t * 1.4;
       }
 
       renderer.render(scene, camera);
@@ -318,20 +372,30 @@ export default function CreativeAtelier3D() {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("resize", handleResize);
 
-      coreGeo.dispose();
-      coreMat.dispose();
-      innerWireGeo.dispose();
-      innerWireEdges.dispose();
-      innerWireMat.dispose();
-      cageGeo.dispose();
-      cageEdges.dispose();
-      cageMat.dispose();
-      ring1Geo.dispose();
-      ring1Mat.dispose();
-      ring2Geo.dispose();
-      ring2Mat.dispose();
-      shardGeo.dispose();
-      shardMat.dispose();
+      innerCoreGeo.dispose();
+      innerCoreMat.dispose();
+      innerShieldGeo.dispose();
+      innerShieldEdges.dispose();
+      innerShieldMat.dispose();
+      globeGeo.dispose();
+      globeEdges.dispose();
+      globeWireMat.dispose();
+      nodesGeo.dispose();
+      nodesMat.dispose();
+      scanRingGeo.dispose();
+      scanRingMat.dispose();
+      arc1Geo.dispose();
+      arc1Mat.dispose();
+      arc2Geo.dispose();
+      arc2Mat.dispose();
+      arc3Geo.dispose();
+      arc3Mat.dispose();
+      tickGeo.dispose();
+      tickMat.dispose();
+      satGeo.dispose();
+      satMat.dispose();
+      satWireGeo.dispose();
+      satWireMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -339,22 +403,22 @@ export default function CreativeAtelier3D() {
     };
   }, []);
 
-  const handleCycleTheme = () => {
+  const handleCycleMode = () => {
     try {
       sounds.playClick();
     } catch {}
-    const next = (themeIndex + 1) % MODE_THEMES.length;
-    setThemeIndex(next);
-    themeIndexRef.current = next;
+    const next = (modeIndex + 1) % CYBER_MODES.length;
+    setModeIndex(next);
+    modeIndexRef.current = next;
     pulseRef.current = 1.0;
   };
 
-  const active = MODE_THEMES[themeIndex];
+  const active = CYBER_MODES[modeIndex];
 
   return (
     <div className="relative w-full h-[360px] xs:h-[400px] sm:h-[460px] lg:h-[520px] flex flex-col items-center justify-center select-none">
-      {/* Radial Stage Aura */}
-      <div className="absolute inset-8 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,0.22)_0%,rgba(0,240,255,0.08)_45%,transparent_72%)] blur-2xl pointer-events-none" />
+      {/* Radial Hologram Stage Glow */}
+      <div className="absolute inset-8 rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.22)_0%,rgba(124,92,255,0.16)_45%,transparent_72%)] blur-2xl pointer-events-none" />
 
       {/* 3D WebGL Canvas Mount */}
       <div
@@ -364,25 +428,25 @@ export default function CreativeAtelier3D() {
         }`}
       />
 
-      {/* Interactive 3D HUD Pill Controls */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#090912]/80 border border-white/15 backdrop-blur-xl shadow-2xl whitespace-nowrap">
+      {/* Interactive Telemetry Pill Controls */}
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#070712]/85 border border-[#00F0FF]/30 backdrop-blur-xl shadow-[0_0_25px_rgba(0,240,255,0.2)] whitespace-nowrap">
         <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
-        <span className="text-[10px] font-mono tracking-wider text-zinc-300">
+        <span className="text-[10px] font-mono tracking-wider text-zinc-200">
           {active.badge}
         </span>
         <span className="text-white/20">|</span>
         <button
           type="button"
-          onClick={handleCycleTheme}
-          className="text-[10px] font-mono uppercase tracking-wider text-[#A28BFF] hover:text-white transition-colors cursor-pointer font-semibold"
+          onClick={handleCycleMode}
+          className="text-[10px] font-mono uppercase tracking-wider text-[#00F0FF] hover:text-white transition-colors cursor-pointer font-bold"
         >
-          Shift Shader ↻
+          Overdrive Mode ⚡
         </button>
       </div>
 
-      {/* Top Subtle Drag Instruction */}
-      <div className="absolute top-2 right-3 z-20 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[9px] font-mono uppercase tracking-widest text-zinc-400 pointer-events-none">
-        <span>Drag 3D Sculpture</span>
+      {/* Top Subtle Hologram Tag */}
+      <div className="absolute top-2 right-3 z-20 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#00F0FF]/25 text-[9px] font-mono uppercase tracking-widest text-[#00F0FF] pointer-events-none">
+        <span>Drag 360° • Neural Core</span>
       </div>
     </div>
   );

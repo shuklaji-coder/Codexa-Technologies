@@ -2,7 +2,6 @@
 
 import { Check, X, Sparkles, Zap, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import SpeedBenchmarkSlider from "./animations/SpeedBenchmarkSlider";
 
 export default function AgencyComparison() {
   const comparisonRows = [
@@ -62,9 +61,6 @@ export default function AgencyComparison() {
             See why ambitious founders choose our 3D creative engineering studio over slow, template-driven agencies.
           </p>
         </div>
-
-        {/* Interactive Before / After Speed Benchmark Slider */}
-        <SpeedBenchmarkSlider />
 
         {/* Mobile View: High-Impact Stacked Cards (< md) */}
         <div className="block md:hidden space-y-3.5">

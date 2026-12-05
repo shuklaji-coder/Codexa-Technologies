@@ -42,9 +42,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["Syne", "var(--font-heading)", "Space Grotesk", "sans-serif"],
-        heading: ["var(--font-heading)", "Space Grotesk", "sans-serif"],
-        body: ["var(--font-body)", "Inter", "sans-serif"],
+        display: ["Syne", "Space Grotesk", "sans-serif"],
+        heading: ["Space Grotesk", "sans-serif"],
+        body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       backgroundImage: {
