@@ -14,7 +14,7 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import TiltCard from "./animations/TiltCard";
 import SpotlightCard from "./animations/SpotlightCard";
 import { sounds } from "@/utils/soundEffects";
@@ -23,9 +23,77 @@ interface ServicesProps {
   onSelectService: (serviceName: string) => void;
 }
 
+const SERVICE_REEL_PREVIEWS: Record<
+  string,
+  {
+    eyebrow: string;
+    stat: string;
+    sub: string;
+    gradient: string;
+    bars: number[];
+  }
+> = {
+  "web-dev": {
+    eyebrow: "EDGE FLAGSHIP",
+    stat: "99 / 100",
+    sub: "Lighthouse Core Web Vitals",
+    gradient: "from-[#7C5CFF] via-[#5B3DF5] to-[#00F0FF]",
+    bars: [92, 98, 95, 100, 99],
+  },
+  ecommerce: {
+    eyebrow: "CONVERSION ENGINE",
+    stat: "+38% AOV",
+    sub: "1-Tap UPI & Instant Checkout",
+    gradient: "from-emerald-500 via-teal-400 to-[#00F0FF]",
+    bars: [65, 78, 84, 92, 98],
+  },
+  "web-apps": {
+    eyebrow: "CLOUD SAAS CORE",
+    stat: "<14ms API",
+    sub: "RBAC, WebSockets & Dashboards",
+    gradient: "from-[#00F0FF] via-indigo-500 to-[#7C5CFF]",
+    bars: [88, 94, 91, 97, 96],
+  },
+  "mobile-apps": {
+    eyebrow: "STORE READY",
+    stat: "60.0 FPS",
+    sub: "iOS & Android Native Experience",
+    gradient: "from-amber-400 via-rose-500 to-[#7C5CFF]",
+    bars: [90, 95, 93, 98, 100],
+  },
+  "ui-ux": {
+    eyebrow: "ATELIER MOTION",
+    stat: "3D WEBGL",
+    sub: "Figma Systems & Shaders",
+    gradient: "from-pink-500 via-[#A28BFF] to-[#00F0FF]",
+    bars: [84, 92, 96, 99, 100],
+  },
+  maintenance: {
+    eyebrow: "SLA GUARDIAN",
+    stat: "99.99%",
+    sub: "Zero-Downtime Edge Ops",
+    gradient: "from-emerald-400 via-cyan-400 to-blue-500",
+    bars: [99, 100, 99, 100, 100],
+  },
+};
+
 export default function Services({ onSelectService }: ServicesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHoveringLedger, setIsHoveringLedger] = useState(false);
   const activeService = servicesData[activeIndex] || servicesData[0];
+  const activePreview =
+    SERVICE_REEL_PREVIEWS[activeService.id] || SERVICE_REEL_PREVIEWS["web-dev"];
+
+  // Smooth spring-damped cursor tracking for Floating Holographic Preview Reel
+  const cursorX = useMotionValue(-300);
+  const cursorY = useMotionValue(-300);
+  const springX = useSpring(cursorX, { stiffness: 260, damping: 24, mass: 0.6 });
+  const springY = useSpring(cursorY, { stiffness: 260, damping: 24, mass: 0.6 });
+
+  const handleLedgerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    cursorX.set(e.clientX + 26);
+    cursorY.set(e.clientY - 95);
+  };
 
   const getIcon = (name: string, className = "w-5 h-5 text-[#00F0FF]") => {
     switch (name) {
@@ -133,7 +201,12 @@ export default function Services({ onSelectService }: ServicesProps) {
           </div>
 
           {/* Right Column: Interactive Numbered Creative Disciplines Ledger */}
-          <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          <div
+            onMouseMove={handleLedgerMouseMove}
+            onMouseEnter={() => setIsHoveringLedger(true)}
+            onMouseLeave={() => setIsHoveringLedger(false)}
+            className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08] relative"
+          >
             {servicesData.map((service: ServiceItem, index: number) => {
               const isSelected = index === activeIndex;
 
@@ -240,6 +313,51 @@ export default function Services({ onSelectService }: ServicesProps) {
           </div>
         </div>
       </div>
+
+      {/* Hover-Follow Tilted Holographic Floating Preview Reel (Desktop Fine Pointer) */}
+      <AnimatePresence>
+        {isHoveringLedger && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.86, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: -3 }}
+            exit={{ opacity: 0, scale: 0.86, rotate: -6 }}
+            transition={{ duration: 0.2 }}
+            style={{ x: springX, y: springY }}
+            className="hidden lg:block fixed top-0 left-0 z-40 pointer-events-none w-[240px]"
+          >
+            <div className="rounded-2xl bg-[#090916]/90 border border-white/20 backdrop-blur-2xl p-4 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_30px_rgba(124,92,255,0.3)] overflow-hidden relative">
+              <div
+                className={`h-1.5 w-full rounded-full bg-gradient-to-r ${activePreview.gradient} mb-3`}
+              />
+
+              <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-widest text-[#00F0FF] mb-1">
+                <span>0{activeIndex + 1} // {activePreview.eyebrow}</span>
+                <Sparkles className="w-3 h-3" />
+              </div>
+
+              <div className="font-display text-2xl font-extrabold text-white tracking-tight">
+                {activePreview.stat}
+              </div>
+              <div className="text-[10.5px] font-mono text-zinc-400 mt-0.5 mb-3">
+                {activePreview.sub}
+              </div>
+
+              {/* Mini Animated Telemetry Bars */}
+              <div className="flex items-end gap-1.5 h-8 pt-2 border-t border-white/10">
+                {activePreview.bars.map((val, idx) => (
+                  <motion.div
+                    key={`${activeService.id}-${idx}`}
+                    initial={{ height: "20%" }}
+                    animate={{ height: `${val}%` }}
+                    transition={{ duration: 0.35, delay: idx * 0.04 }}
+                    className={`flex-1 rounded-t-sm bg-gradient-to-t ${activePreview.gradient} opacity-85`}
+                  />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

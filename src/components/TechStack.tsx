@@ -15,6 +15,7 @@ import {
   Cloud,
 } from "lucide-react";
 import CyberTerminal from "./animations/CyberTerminal";
+import TechSphere3D from "./animations/TechSphere3D";
 
 export default function TechStack() {
   const getTechIcon = (category: string) => {
@@ -66,8 +67,13 @@ export default function TechStack() {
           </p>
         </div>
 
+        {/* Interactive 3D Rotating Tech Stack Globe & Architecture Inspector */}
+        <div className="mt-10 sm:mt-12">
+          <TechSphere3D />
+        </div>
+
         {/* Live Interactive Cyber Terminal */}
-        <div className="mt-10 sm:mt-12 px-2">
+        <div className="mt-10 sm:mt-14 px-2">
           <CyberTerminal />
         </div>
       </div>
