@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import SpotlightCard from "./animations/SpotlightCard";
+import TiltCard from "./animations/TiltCard";
 import BorderBeam from "./animations/BorderBeam";
 import TextScramble from "./animations/TextScramble";
 import MagneticButton from "./animations/MagneticButton";
@@ -190,17 +191,18 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
             return (
               <motion.div
                 key={app.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
+                initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.5, delay: index * 0.14, ease: [0.16, 1, 0.3, 1] }}
                 className="h-full flex"
               >
-                <SpotlightCard
-                  spotlightColor={app.spotlightColor}
-                  spotlightSize={400}
-                  className="w-full rounded-2xl sm:rounded-3xl bg-[#080814]/90 border border-white/10 hover:border-violet-500/40 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] group"
-                >
+                <TiltCard maxTilt={6} glare={true} className="w-full h-full flex">
+                  <SpotlightCard
+                    spotlightColor={app.spotlightColor}
+                    spotlightSize={400}
+                    className="w-full rounded-2xl sm:rounded-3xl bg-[#080814]/90 border border-white/10 hover:border-[#00F0FF]/45 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] group"
+                  >
                   <div>
                     {/* Top Status & Badge Row */}
                     <div className="flex items-center justify-between gap-2 mb-5">
@@ -324,7 +326,8 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                       </div>
                     )}
                   </div>
-                </SpotlightCard>
+                  </SpotlightCard>
+                </TiltCard>
               </motion.div>
             );
           })}

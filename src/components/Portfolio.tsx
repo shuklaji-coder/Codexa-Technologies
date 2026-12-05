@@ -486,9 +486,9 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
           </AnimatePresence>
         </div>
 
-        {/* Architectural Numbered Project Switcher Dock */}
-        <div className="flex items-center justify-start lg:justify-between gap-3 mb-8 sm:mb-10 overflow-x-auto no-scrollbar pb-1">
-          <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#080812]/90 border border-white/12 backdrop-blur-xl shadow-[0_15px_45px_rgba(0,0,0,0.65)] shrink-0">
+        {/* Architectural Numbered Project Switcher Dock with Spring Sliding Pill */}
+        <div className="flex items-center justify-between gap-3 mb-8 sm:mb-10 overflow-x-auto no-scrollbar pb-1">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#080812]/90 border border-white/12 backdrop-blur-xl shadow-[0_15px_45px_rgba(0,0,0,0.65)] shrink-0">
             {projects.map((project, idx) => {
               const isActive = activeProject.id === project.id;
               return (
@@ -496,17 +496,22 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                   key={project.id}
                   onClick={() => switchToProject(project.id)}
                   onMouseEnter={() => sounds.playHover()}
-                  className={`relative px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-heading text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#7C5CFF] to-[#5B3DF5] text-white shadow-[0_0_25px_rgba(124,92,255,0.5)]"
-                      : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
+                  className={`relative px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-heading text-xs sm:text-sm font-semibold transition-colors duration-200 flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive ? "text-white" : "text-zinc-400 hover:text-white"
                   }`}
                 >
-                  <span className="font-mono text-[10px] opacity-75">0{idx + 1}</span>
-                  <span className="text-sm sm:text-base">{project.icon}</span>
-                  <span className="tracking-wide font-semibold">{project.shortName}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeProjectPill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#5B3DF5] shadow-[0_0_25px_rgba(124,92,255,0.55)]"
+                    />
+                  )}
+                  <span className="relative z-10 font-mono text-[10px] opacity-80">0{idx + 1}</span>
+                  <span className="relative z-10 text-sm sm:text-base">{project.icon}</span>
+                  <span className="relative z-10 tracking-wide font-semibold">{project.shortName}</span>
                   <span
-                    className={`hidden sm:inline-block text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                    className={`relative z-10 hidden sm:inline-block text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
                       isActive
                         ? "bg-white/20 text-white border border-white/30"
                         : "bg-white/[0.05] text-zinc-400"
@@ -519,22 +524,54 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
             })}
           </div>
 
-          <span className="hidden lg:inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-zinc-500">
-            <span>INTERACTIVE 3D CINEMA STAGE</span>
-          </span>
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                const idx = projects.findIndex((p) => p.id === activeId);
+                const prev = projects[(idx - 1 + projects.length) % projects.length];
+                switchToProject(prev.id);
+              }}
+              className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-all cursor-pointer"
+              title="Previous Project"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const idx = projects.findIndex((p) => p.id === activeId);
+                const next = projects[(idx + 1) % projects.length];
+                switchToProject(next.id);
+              }}
+              className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-all cursor-pointer"
+              title="Next Project"
+            >
+              Next →
+            </button>
+          </div>
         </div>
 
-        {/* Flagship Video Showcase Container */}
+        {/* Flagship Video Showcase Container with 3D Transition */}
         <div ref={showcaseContainerRef} className="max-w-5xl mx-auto relative">
           {/* Dynamic Ambient Ambilight Glow behind card matching project accent */}
           <div
-            className={`absolute -inset-4 sm:-inset-6 rounded-3xl bg-gradient-to-r ${activeProject.glowGradient} blur-3xl opacity-60 transition-all duration-700 pointer-events-none`}
+            className={`absolute -inset-4 sm:-inset-6 rounded-3xl bg-gradient-to-r ${activeProject.glowGradient} blur-3xl opacity-65 transition-all duration-700 pointer-events-none`}
           />
 
-          <TiltCard maxTilt={3} glare={true} className="w-full relative z-10">
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0A0A16] border border-violet-500/40 shadow-[0_0_70px_rgba(108,76,245,0.35)] backdrop-blur-2xl">
-              {/* Traveling BorderBeam Laser */}
-              <BorderBeam size={260} duration={6} colorFrom="#8B6CFF" colorTo="#FFFFFF" />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeProject.id}
+              initial={{ opacity: 0, y: 18, scale: 0.975 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -14, scale: 0.98 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10"
+            >
+              <TiltCard maxTilt={3} glare={true} className="w-full relative z-10">
+                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0A0A16] border border-[#7C5CFF]/45 shadow-[0_0_75px_rgba(124,92,255,0.35)] backdrop-blur-2xl">
+                  {/* Traveling BorderBeam Laser */}
+                  <BorderBeam size={280} duration={5.5} colorFrom="#00F0FF" colorTo="#7C5CFF" />
 
               {/* Browser Window Chrome Top Bar */}
               <div className="flex items-center justify-between px-3 sm:px-6 py-2 sm:py-3.5 bg-[#0D0D1C] border-b border-white/[0.08]">
@@ -634,6 +671,31 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                   onClick={togglePlay}
                 />
 
+                {/* Top Floating Animated Metric Telemetry Pills */}
+                <motion.div
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.15 }}
+                  className="absolute top-3 left-3 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/70 border border-white/15 backdrop-blur-md pointer-events-none shadow-lg"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="text-[10px] font-mono font-bold text-white">
+                    {activeProject.metrics[0]?.value} {activeProject.metrics[0]?.label}
+                  </span>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="absolute top-3 right-3 z-20 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/70 border border-[#00F0FF]/30 backdrop-blur-md pointer-events-none shadow-lg"
+                >
+                  <Zap className="w-3 h-3 text-[#00F0FF]" />
+                  <span className="text-[10px] font-mono font-bold text-[#00F0FF]">
+                    {activeProject.metrics[1]?.value}
+                  </span>
+                </motion.div>
+
                 {/* Overlay Floating Play Button when paused */}
                 {!isPlaying && (
                   <div
@@ -709,104 +771,125 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                     {/* Interactive Sub-Tabs for Case Study Exploration */}
                     <div className="pt-2 border-t border-white/[0.08]">
                       <div className="flex items-center gap-1.5 sm:gap-2 mb-3.5 overflow-x-auto pb-1">
-                        <button
-                          onClick={() => {
-                            setActiveDetailTab("features");
-                            sounds.playClick();
-                          }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                            activeDetailTab === "features"
-                              ? "bg-violet-600 text-white shadow-[0_0_15px_rgba(108,76,245,0.4)]"
-                              : "bg-white/[0.04] text-zinc-400 hover:text-white"
-                          }`}
-                        >
-                          <Zap className="w-3.5 h-3.5 text-[#8B6CFF]" />
-                          <span>Core Features</span>
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setActiveDetailTab("architecture");
-                            sounds.playClick();
-                          }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                            activeDetailTab === "architecture"
-                              ? "bg-violet-600 text-white shadow-[0_0_15px_rgba(108,76,245,0.4)]"
-                              : "bg-white/[0.04] text-zinc-400 hover:text-white"
-                          }`}
-                        >
-                          <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Tech Architecture</span>
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setActiveDetailTab("impact");
-                            sounds.playClick();
-                          }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                            activeDetailTab === "impact"
-                              ? "bg-violet-600 text-white shadow-[0_0_15px_rgba(108,76,245,0.4)]"
-                              : "bg-white/[0.04] text-zinc-400 hover:text-white"
-                          }`}
-                        >
-                          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>Client ROI & Impact</span>
-                        </button>
+                        {[
+                          { id: "features" as const, label: "Core Features", icon: Zap, iconColor: "text-[#00F0FF]" },
+                          { id: "architecture" as const, label: "Tech Architecture", icon: Cpu, iconColor: "text-[#A28BFF]" },
+                          { id: "impact" as const, label: "Client ROI & Impact", icon: TrendingUp, iconColor: "text-emerald-400" },
+                        ].map((tab) => {
+                          const isTabActive = activeDetailTab === tab.id;
+                          const Icon = tab.icon;
+                          return (
+                            <button
+                              key={tab.id}
+                              onClick={() => {
+                                setActiveDetailTab(tab.id);
+                                sounds.playClick();
+                              }}
+                              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-heading font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                                isTabActive ? "text-white" : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                              }`}
+                            >
+                              {isTabActive && (
+                                <motion.div
+                                  layoutId="activeDetailTabPill"
+                                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                  className="absolute inset-0 rounded-lg bg-[#7C5CFF] shadow-[0_0_18px_rgba(124,92,255,0.45)]"
+                                />
+                              )}
+                              <Icon className={`relative z-10 w-3.5 h-3.5 ${isTabActive ? "text-white" : tab.iconColor}`} />
+                              <span className="relative z-10">{tab.label}</span>
+                            </button>
+                          );
+                        })}
                       </div>
 
-                      {/* Tab 1: Core Capabilities */}
-                      {activeDetailTab === "features" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 animate-fade-in">
-                          {activeProject.capabilities.map((cap, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-zinc-300">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#8B6CFF] shrink-0" />
-                              <span>{cap}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                      <AnimatePresence mode="wait">
+                        {/* Tab 1: Core Capabilities */}
+                        {activeDetailTab === "features" && (
+                          <motion.div
+                            key="tab-features"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2 }}
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                          >
+                            {activeProject.capabilities.map((cap, i) => (
+                              <motion.div
+                                key={i}
+                                initial={{ opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: i * 0.05 }}
+                                className="flex items-center gap-2 text-xs text-zinc-300"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
+                                <span>{cap}</span>
+                              </motion.div>
+                            ))}
+                          </motion.div>
+                        )}
 
-                      {/* Tab 2: Architecture Details */}
-                      {activeDetailTab === "architecture" && (
-                        <div className="space-y-2.5 animate-fade-in">
-                          {activeProject.architectureDetails.map((item, i) => (
-                            <div
-                              key={i}
-                              className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-xs"
-                            >
-                              <div className="font-semibold text-white font-heading mb-0.5">
-                                {item.title}
-                              </div>
-                              <div className="text-zinc-400 leading-relaxed text-[11px]">
-                                {item.desc}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                        {/* Tab 2: Architecture Details */}
+                        {activeDetailTab === "architecture" && (
+                          <motion.div
+                            key="tab-arch"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2 }}
+                            className="space-y-2.5"
+                          >
+                            {activeProject.architectureDetails.map((item, i) => (
+                              <motion.div
+                                key={i}
+                                initial={{ opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: i * 0.06 }}
+                                className="p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-xs"
+                              >
+                                <div className="font-semibold text-white font-heading mb-0.5">
+                                  {item.title}
+                                </div>
+                                <div className="text-zinc-400 leading-relaxed text-[11px]">
+                                  {item.desc}
+                                </div>
+                              </motion.div>
+                            ))}
+                          </motion.div>
+                        )}
 
-                      {/* Tab 3: Impact Stats */}
-                      {activeDetailTab === "impact" && (
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 animate-fade-in">
-                          {activeProject.impactStats.map((item, i) => (
-                            <div
-                              key={i}
-                              className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center"
-                            >
-                              <div className="font-heading font-bold text-lg text-silver-violet mb-0.5">
-                                {item.stat}
-                              </div>
-                              <div className="text-[11px] font-semibold text-white mb-0.5">
-                                {item.label}
-                              </div>
-                              <div className="text-[10px] text-zinc-400 leading-tight">
-                                {item.desc}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                        {/* Tab 3: Impact Stats */}
+                        {activeDetailTab === "impact" && (
+                          <motion.div
+                            key="tab-impact"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2 }}
+                            className="grid grid-cols-1 sm:grid-cols-3 gap-2"
+                          >
+                            {activeProject.impactStats.map((item, i) => (
+                              <motion.div
+                                key={i}
+                                initial={{ opacity: 0, scale: 0.94 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: i * 0.06 }}
+                                className="p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-center"
+                              >
+                                <div className="font-heading font-bold text-lg text-silver-violet mb-0.5">
+                                  {item.stat}
+                                </div>
+                                <div className="text-[11px] font-semibold text-white mb-0.5">
+                                  {item.label}
+                                </div>
+                                <div className="text-[10px] text-zinc-400 leading-tight">
+                                  {item.desc}
+                                </div>
+                              </motion.div>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     {/* App Links (for projects with Android / iOS mobile apps like ChaloJi) */}
@@ -927,107 +1010,145 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
                   </div>
                 </div>
               </div>
-            </div>
-          </TiltCard>
+                </div>
+              </TiltCard>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* All 3 Flagship Projects at a Glance Bento Grid */}
-        <div className="mt-16 sm:mt-24 max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+        {/* All 3 Flagship Projects Live Preview 3D Bento Gallery */}
+        <div className="mt-16 sm:mt-24 max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 mb-7 sm:mb-9">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8B6CFF] mb-1">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#00F0FF] mb-1">
                 <Layers className="w-3.5 h-3.5" />
-                <span>Production Portfolio Catalog</span>
+                <span>LIVE MOTION GALLERY // ALL CLIENT BUILDS</span>
               </div>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
-                All Client Builds at a Glance
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white uppercase">
+                Explore Every Build Live
               </h3>
             </div>
             <p className="text-xs text-zinc-400 font-mono max-w-xs">
-              Click any project card to jump straight into its interactive video showcase.
+              Click any live animated project card to launch its full 3D cinema case study above.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {projects.map((project) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {projects.map((project, idx) => {
               const isCurrent = activeProject.id === project.id;
               return (
-                <div
+                <motion.div
                   key={project.id}
-                  onClick={() => switchToProject(project.id)}
-                  onMouseEnter={() => sounds.playHover()}
-                  className={`group relative rounded-2xl p-5 sm:p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between ${
-                    isCurrent
-                      ? "bg-[#0E0E22] border-2 border-violet-500 shadow-[0_0_35px_rgba(108,76,245,0.4)]"
-                      : "bg-[#0A0A16]/80 hover:bg-[#0E0E22]/90 border border-white/[0.08] hover:border-violet-500/40"
-                  }`}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  className="h-full"
                 >
-                  <div>
-                    {/* Header: Icon & Badges */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                        {project.icon}
-                      </div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                        <span>{project.statusBadge}</span>
-                      </span>
-                    </div>
-
-                    <h4 className="font-heading text-lg font-bold text-white group-hover:text-silver-violet transition-colors mb-1.5">
-                      {project.name}
-                    </h4>
-
-                    <p className="text-xs text-[#A1A1B5] leading-relaxed mb-4 line-clamp-3">
-                      {project.subHeader}
-                    </p>
-
-                    {/* Tech Tags preview */}
-                    <div className="flex flex-wrap gap-1.5 mb-5">
-                      {project.techStack.slice(0, 3).map((tech, i) => (
-                        <span
-                          key={i}
-                          className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-zinc-400 border border-white/[0.06]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.techStack.length > 3 && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/[0.03] text-zinc-500">
-                          +{project.techStack.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Bottom CTA */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
-                    <span
-                      className={`font-heading font-semibold flex items-center gap-1.5 ${
-                        isCurrent ? "text-violet-300" : "text-zinc-400 group-hover:text-white"
+                  <TiltCard maxTilt={6} glare={true} className="h-full">
+                    <div
+                      onClick={() => switchToProject(project.id)}
+                      onMouseEnter={() => sounds.playHover()}
+                      className={`group relative rounded-3xl overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between h-full backdrop-blur-xl ${
+                        isCurrent
+                          ? "bg-[#0D0D20]/95 border-2 border-[#7C5CFF] shadow-[0_0_40px_rgba(124,92,255,0.4)]"
+                          : "bg-[#080814]/85 hover:bg-[#0D0D20]/95 border border-white/[0.09] hover:border-[#00F0FF]/50"
                       }`}
                     >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>{isCurrent ? "Playing in Cinema" : "Watch Demo"}</span>
-                    </span>
+                      {isCurrent && (
+                        <BorderBeam size={180} duration={4.5} colorFrom="#00F0FF" colorTo="#7C5CFF" />
+                      )}
 
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          sounds.playClick();
-                        }}
-                        className="text-[11px] font-mono text-zinc-400 hover:text-white flex items-center gap-1 hover:underline cursor-pointer"
-                      >
-                        <span>Live Site</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                      <div>
+                        {/* Live Auto-Playing Muted Preview Video Window */}
+                        <div className="relative aspect-[16/9] w-full bg-black overflow-hidden border-b border-white/[0.08]">
+                          <video
+                            src={project.videoSrc}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#080814] via-transparent to-black/35 pointer-events-none" />
+
+                          {/* Top Left Index Pill */}
+                          <span className="absolute top-3 left-3 text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-white backdrop-blur-md">
+                            0{idx + 1} // {project.shortName}
+                          </span>
+
+                          {/* Top Right Live Dot */}
+                          <span className="absolute top-3 right-3 text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 flex items-center gap-1 backdrop-blur-md">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                            <span>LIVE</span>
+                          </span>
+                        </div>
+
+                        {/* Card Body */}
+                        <div className="p-5 sm:p-6">
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <h4 className="font-display text-lg font-bold text-white group-hover:text-silver-violet transition-colors">
+                              {project.icon} {project.name}
+                            </h4>
+                            <span className="text-xs font-mono font-bold text-[#00F0FF]">
+                              {project.metrics[0]?.value}
+                            </span>
+                          </div>
+
+                          <p className="text-xs text-[#A4A6BA] leading-relaxed mb-4 line-clamp-3">
+                            {project.subHeader}
+                          </p>
+
+                          {/* Tech Tags preview */}
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.techStack.slice(0, 3).map((tech, i) => (
+                              <span
+                                key={i}
+                                className="text-[9px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-zinc-300 border border-white/[0.08]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                            {project.techStack.length > 3 && (
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white/[0.03] text-zinc-500">
+                                +{project.techStack.length - 3}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Bottom CTA */}
+                      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                        <span
+                          className={`font-heading font-semibold flex items-center gap-1.5 ${
+                            isCurrent ? "text-[#00F0FF]" : "text-zinc-300 group-hover:text-white"
+                          }`}
+                        >
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>{isCurrent ? "Playing in Cinema" : "Launch Case Study"}</span>
+                        </span>
+
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              sounds.playClick();
+                            }}
+                            className="text-[11px] font-mono text-zinc-300 hover:text-[#00F0FF] flex items-center gap-1 hover:underline cursor-pointer"
+                          >
+                            <span>Live Site</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </TiltCard>
+                </motion.div>
               );
             })}
           </div>
