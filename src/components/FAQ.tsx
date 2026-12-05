@@ -13,25 +13,25 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="relative py-28 bg-[#07070E] border-y border-white/[0.05]">
+    <section id="faq" className="relative py-24 sm:py-28 border-t border-white/[0.08]">
       {/* Background glow spot */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#7C5CFF]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-[#8B6CFF] text-xs font-mono tracking-wider uppercase mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Got Questions?</span>
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#A28BFF] mb-3.5">
+            <HelpCircle className="w-3.5 h-3.5 text-[#00F0FF]" />
+            <span>11 // FREQUENTLY ASKED QUESTIONS</span>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Frequently Asked{" "}
-            <span className="text-silver-violet">Questions.</span>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase mb-4">
+            Studio{" "}
+            <span className="text-silver-violet">Clarifications.</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-[#A1A1B5]">
-            Everything you need to know about our development timelines, milestones, tech stacks, and guarantees.
+          <p className="text-xs sm:text-sm text-[#A4A6BA]">
+            Everything about our development timelines, 3D WebGL engineering, milestone pricing, and code ownership.
           </p>
         </div>
 

@@ -43,23 +43,26 @@ export default function TechStack() {
   const marqueeItems = [...techMarquee, ...techMarquee];
 
   return (
-    <section id="tech-stack" className="relative py-24 bg-[#05050A] overflow-hidden">
+    <section id="tech-stack" className="relative py-24 sm:py-28 border-t border-white/[0.08] overflow-hidden">
       {/* Background glow spot */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-[#7C5CFF]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-12">
-        <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-[#8B6CFF] text-xs font-mono tracking-wider uppercase mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Modern Technology Foundation</span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#A28BFF] mb-3">
+              <span className="w-6 h-[1px] bg-[#A28BFF]" />
+              <span>06 // ENGINEERING STACK</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Modern Cloud &{" "}
+              <span className="text-silver-violet">WebGL Foundation.</span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
-            Powered by the World’s{" "}
-            <span className="text-silver-violet">Most Advanced Tech Stack.</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-[#A1A1B5]">
-            Battle-tested frameworks and high-performance cloud engines ensuring 99.99% uptime, microsecond response times, and limitless scalability.
+          <p className="text-xs sm:text-sm text-[#A4A6BA] max-w-md">
+            Battle-tested frameworks and GPU-accelerated rendering pipelines ensuring 99.99% uptime and sub-second responses.
           </p>
         </div>
 

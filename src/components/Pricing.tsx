@@ -14,43 +14,34 @@ interface PricingProps {
 
 export default function Pricing({ onSelectPlan }: PricingProps) {
   return (
-    <section id="pricing" className="relative py-20 sm:py-28 bg-[#07070E] border-y border-white/[0.05]">
+    <section id="pricing" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
       {/* Background Central Glow for Popular Card */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[750px] h-[400px] sm:h-[550px] bg-violet-600/15 rounded-full blur-[180px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[750px] h-[400px] sm:h-[550px] bg-[#7C5CFF]/15 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3 sm:mb-4"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Transparent Investment</span>
-          </motion.div>
+        {/* Editorial Left-Right Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#A28BFF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#A28BFF]" />
+              <span>09 // TRANSPARENT INVESTMENT</span>
+            </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 sm:mb-5"
-          >
-            <TextScramble text="Transparent Pricing." />{" "}
-            <span className="text-silver-violet">Zero Hidden Overhead.</span>
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]"
+            >
+              Fixed Milestones.{" "}
+              <span className="text-silver-violet">Zero Overhead.</span>
+            </motion.h2>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2"
-          >
-            Enterprise-grade quality at clear, milestone-backed pricing. All website packages include clean hand-off code, responsive design, and SEO optimization.
-          </motion.p>
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Agency-caliber 3D design & clean Next.js code at transparent milestone pricing—full source code handover included.
+          </p>
         </div>
 
         {/* 3 Pricing Cards Grid */}

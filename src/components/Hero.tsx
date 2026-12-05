@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, Code, ShieldCheck, Sparkles, Star, Zap } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Bot, Box, Code, ShieldCheck, Star, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import CreativeAtelier3D from "./animations/CreativeAtelier3D";
 import Robot3DCanvas from "./animations/Robot3DCanvas";
-import CyberHorizon3D from "./animations/CyberHorizon3D";
 import MagneticButton from "./animations/MagneticButton";
 import { sounds } from "@/utils/soundEffects";
 
@@ -11,144 +12,218 @@ interface HeroProps {
   onOpenQuoteModal: () => void;
 }
 
+const STUDIO_TICKER = [
+  "3D WEBGL EXPERIENCES",
+  "NEXT.JS FLAGSHIP SITES",
+  "FLUTTER & NATIVE APPS",
+  "CUSTOM SAAS PLATFORMS",
+  "ROYAL DIGITAL INVITES",
+  "HIGH-CONVERSION UI/UX",
+];
+
 export default function Hero({ onOpenQuoteModal }: HeroProps) {
+  const [stageMode, setStageMode] = useState<"sculpture" | "robot">("sculpture");
+
   return (
-    <section className="relative min-h-[90vh] pt-20 sm:pt-28 md:pt-32 pb-12 sm:pb-20 flex flex-col justify-center overflow-hidden bg-[#05050A]">
-      {/* Background Subtle Cyber Grid */}
+    <section className="relative min-h-screen pt-24 sm:pt-28 pb-0 flex flex-col justify-between overflow-hidden">
+      {/* Deep Architectural Lighting */}
+      <div className="absolute -top-40 left-1/4 w-[650px] h-[550px] bg-[#7C5CFF]/18 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[480px] h-[480px] bg-[#00F0FF]/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute inset-0 bg-cyber-grid opacity-30 pointer-events-none" />
 
-      {/* Floating Violet Glow Orbs */}
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[450px] sm:w-[750px] h-[350px] sm:h-[550px] bg-violet-600/20 rounded-full blur-[140px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute top-1/3 -left-32 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-violet-700/15 rounded-full blur-[120px] pointer-events-none animate-float-slow" />
-      <div className="absolute bottom-10 -right-32 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-violet-500/15 rounded-full blur-[130px] pointer-events-none animate-pulse-glow" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full my-auto py-8 sm:py-12">
+        {/* Top Architectural Metadata Row */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/[0.08]"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/12 backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00F0FF] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00F0FF]" />
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-white">
+                Techlifa Creative Studio
+              </span>
+            </div>
 
-      {/* 3D Horizon Tron Grid Floor */}
-      <CyberHorizon3D />
+            <span className="hidden sm:inline-block text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+              MUMBAI & PAN-INDIA REMOTE // EST. 2021
+            </span>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* Left Column: Headlines & CTA */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-            {/* Studio Badge & Status Pill */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-[11px] font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Q4 BOOKINGS OPEN • 2 SLOTS LEFT</span>
+          </div>
+        </motion.div>
+
+        {/* Main Asymmetric 12-Col Creative Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Expressive Creative Display Copy */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-4 sm:mb-6"
+              transition={{ duration: 0.6, delay: 0.08 }}
             >
-              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.04] border border-violet-500/40 backdrop-blur-md shadow-[0_0_20px_rgba(108,76,245,0.25)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8B6CFF] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#6C4CF5]"></span>
-                </span>
-                <span className="text-[10px] sm:text-xs font-mono font-medium tracking-wider uppercase text-silver">
-                  High-End Web & App Studio
-                </span>
-              </div>
+              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#A28BFF] block mb-4">
+                [ 00 // DIGITAL ARCHITECTURE & 3D MOTION ]
+              </span>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-[11px] font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Q4 Bookings Open • 2 Slots Left</span>
-              </div>
+              <h1 className="font-display text-4xl xs:text-5xl sm:text-6xl xl:text-[4.4rem] font-extrabold tracking-tight text-white leading-[0.98] uppercase">
+                WE SCULPT
+                <span className="block text-silver-violet py-1">
+                  UNSTOPPABLE
+                </span>
+                <span className="inline-flex flex-wrap items-baseline gap-x-4">
+                  <span>3D DIGITAL</span>
+                  <span className="text-outline-studio">BRANDS.</span>
+                </span>
+              </h1>
             </motion.div>
 
-            {/* Massive Punchy Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              className="font-heading text-3xl xs:text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.12] mb-4 sm:mb-6 max-w-xl lg:max-w-none"
-            >
-              We Build Digital Products That Make Brands{" "}
-              <span className="text-silver-violet inline-block">
-                Unstoppable.
-              </span>
-            </motion.h1>
-
-            {/* Subtext */}
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="text-sm sm:text-base md:text-lg text-[#A1A1B5] font-normal leading-relaxed max-w-2xl mb-6 sm:mb-8 px-1 sm:px-0"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mt-6 text-sm sm:text-base md:text-lg text-[#A4A6BA] leading-relaxed max-w-xl"
             >
-              Premium websites, web applications, and mobile apps crafted with speed, design, and code that scales.
-              Silicon Valley polish engineered with Next.js, React & Flutter.
+              A creative engineering studio crafting interactive 3D websites, high-velocity Next.js flagships, and native iOS & Android apps that make ambitious companies impossible to ignore.
             </motion.p>
 
-            {/* Action Buttons with Magnetic Cursor Physics & Sound */}
+            {/* Primary Magnetic CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-6 sm:mb-8 max-w-md sm:max-w-none"
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto"
             >
-              <MagneticButton strength={0.25} className="w-full sm:w-auto">
+              <MagneticButton strength={0.22} className="w-full sm:w-auto">
                 <button
                   onClick={() => {
                     sounds.playClick();
                     onOpenQuoteModal();
                   }}
                   onMouseEnter={() => sounds.playHover()}
-                  className="violet-glow-btn btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-heading text-xs sm:text-sm uppercase tracking-wider font-semibold text-white cursor-pointer group shadow-[0_0_25px_rgba(108,76,245,0.4)]"
+                  className="violet-glow-btn btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl font-heading text-xs sm:text-sm uppercase tracking-wider font-bold text-white cursor-pointer group"
                 >
                   <span>Start Your Project</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </MagneticButton>
 
-              <MagneticButton strength={0.25} className="w-full sm:w-auto">
+              <MagneticButton strength={0.22} className="w-full sm:w-auto">
                 <a
                   href="#work"
                   onClick={() => sounds.playClick()}
                   onMouseEnter={() => sounds.playHover()}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-heading text-xs sm:text-sm uppercase tracking-wider font-semibold text-silver hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-violet-500/50 hover:shadow-[0_0_20px_rgba(108,76,245,0.2)] transition-all duration-300 cursor-pointer text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl font-heading text-xs sm:text-sm uppercase tracking-wider font-semibold text-white bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-[#00F0FF]/50 transition-all duration-300 cursor-pointer group"
                 >
-                  <span>Explore Client Work</span>
+                  <span>Explore Selected Works</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#00F0FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </MagneticButton>
             </motion.div>
 
-            {/* Small Trust Row */}
+            {/* Studio Proof Strip */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="pt-4 sm:pt-5 border-t border-white/[0.08] w-full flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-3.5 sm:gap-x-4 text-[10px] sm:text-xs text-[#A1A1B5]"
+              className="mt-8 pt-5 border-t border-white/[0.08] w-full flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono text-zinc-300"
             >
-              <div className="flex items-center gap-1.5 text-white font-medium">
+              <div className="flex items-center gap-1.5 text-white">
                 <div className="flex text-amber-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3 h-3 fill-amber-400" />
                   ))}
                 </div>
-                <span>5.0 Top Rated</span>
+                <span>5.0 RATED STUDIO</span>
               </div>
-              <span className="text-white/20 hidden xs:inline">•</span>
+              <span className="text-white/20">/</span>
               <div className="flex items-center gap-1.5">
-                <Zap className="w-3 h-3 text-[#8B6CFF]" />
-                <span className="text-silver">50+ Shipped</span>
+                <Zap className="w-3.5 h-3.5 text-[#00F0FF]" />
+                <span>50+ PRODUCTION LAUNCHES</span>
               </div>
-              <span className="text-white/20 hidden xs:inline">•</span>
+              <span className="text-white/20">/</span>
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3 h-3 text-[#8B6CFF]" />
-                <span className="text-silver">100% Satisfaction</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-[#A28BFF]" />
+                <span>LIGHTHOUSE 99+</span>
               </div>
-              <span className="text-white/20 hidden xs:inline">•</span>
+              <span className="text-white/20">/</span>
               <div className="flex items-center gap-1.5">
-                <Code className="w-3 h-3 text-[#8B6CFF]" />
-                <span className="text-silver">2-Week Sprints</span>
+                <Code className="w-3.5 h-3.5 text-[#E2C792]" />
+                <span>60 FPS WEBGL</span>
               </div>
             </motion.div>
           </div>
 
-          {/* Unified Right Column: 3D Robot Companion (Desktop Side-by-Side & Mobile Companion) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center mt-6 lg:mt-0 relative w-full">
-            <div className="absolute inset-0 bg-violet-600/25 rounded-3xl blur-3xl transform scale-90 pointer-events-none" />
-            <div className="relative w-full flex items-center justify-center">
-              <Robot3DCanvas />
+          {/* Right Column: Interactive 3D Stage (Sculpture <-> AI Bot Mode Switcher) */}
+          <div className="lg:col-span-5 flex flex-col items-center relative w-full">
+            <div className="w-full rounded-3xl bg-white/[0.02] border border-white/[0.09] backdrop-blur-xl p-3 sm:p-4 relative overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+              {/* Top Mode Switcher Bar */}
+              <div className="flex items-center justify-between gap-2 pb-2 mb-1 border-b border-white/[0.07] relative z-20">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 pl-2">
+                  LIVE WEBGL STAGE
+                </span>
+                <div className="inline-flex items-center p-1 rounded-xl bg-black/50 border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setStageMode("sculpture");
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                      stageMode === "sculpture"
+                        ? "bg-[#7C5CFF] text-white shadow-[0_0_15px_rgba(124,92,255,0.6)]"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    <Box className="w-3 h-3" />
+                    <span>3D Artifact</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setStageMode("robot");
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                      stageMode === "robot"
+                        ? "bg-[#00F0FF] text-black font-bold shadow-[0_0_15px_rgba(0,240,255,0.6)]"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    <Bot className="w-3 h-3" />
+                    <span>AI Companion</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Active 3D Canvas */}
+              <div className="relative w-full">
+                {stageMode === "sculpture" ? <CreativeAtelier3D /> : <Robot3DCanvas />}
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Bottom Kinetic Creative Agency Marquee Strip */}
+      <div className="relative z-10 w-full border-y border-white/[0.08] bg-[#06060E]/80 backdrop-blur-md py-3.5 overflow-hidden mt-8">
+        <div className="flex w-max animate-marquee gap-10 items-center">
+          {[...STUDIO_TICKER, ...STUDIO_TICKER, ...STUDIO_TICKER].map((item, i) => (
+            <div key={i} className="flex items-center gap-10 shrink-0">
+              <span className="font-display text-xs sm:text-sm font-bold tracking-[0.22em] text-zinc-200 uppercase">
+                {item}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7C5CFF]" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

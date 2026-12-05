@@ -10,33 +10,33 @@ interface CtaBannerProps {
 
 export default function CtaBanner({ onOpenQuoteModal }: CtaBannerProps) {
   return (
-    <section className="relative py-24 sm:py-32 bg-[#05050A] overflow-hidden">
+    <section className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       {/* Background Cyber Grid */}
       <div className="absolute inset-0 bg-cyber-grid opacity-25 pointer-events-none" />
 
       {/* Massive Radiant Violet Nebula */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-gradient-to-r from-violet-600/30 via-[#8B6CFF]/20 to-purple-800/30 rounded-full blur-[170px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-gradient-to-r from-[#7C5CFF]/25 via-[#00F0FF]/15 to-purple-800/25 rounded-full blur-[170px] pointer-events-none animate-pulse-glow" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Card Box with glowing borders and traveling BorderBeam */}
-        <div className="rounded-3xl p-8 sm:p-14 md:p-16 bg-[#0B0B18]/95 border border-violet-500/40 shadow-[0_0_70px_rgba(108,76,245,0.35)] backdrop-blur-2xl relative overflow-hidden group">
+        <div className="glass-card rounded-3xl p-8 sm:p-14 md:p-16 border border-[#7C5CFF]/40 shadow-[0_0_80px_rgba(124,92,255,0.3)] relative overflow-hidden group">
           {/* Animated perimeter laser */}
-          <BorderBeam size={280} duration={7} colorFrom="#8B6CFF" colorTo="#FFFFFF" />
+          <BorderBeam size={280} duration={7} colorFrom="#00F0FF" colorTo="#7C5CFF" />
 
           {/* Subtle logo silhouette in background */}
           <div className="absolute -right-10 -bottom-10 w-64 h-64 opacity-5 pointer-events-none select-none group-hover:scale-110 transition-transform duration-700">
             <Image src="/logo.png" alt="Emblem" fill className="object-contain" />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-white text-xs font-mono tracking-wider uppercase mb-6 shadow-[0_0_15px_rgba(108,76,245,0.3)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-white text-[11px] font-mono tracking-widest uppercase mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-[#00F0FF]" />
             <span>Taking New Projects for Q4 2026</span>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-            Ready to Build Something{" "}
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white uppercase leading-[1.02] mb-6">
+            Let’s Sculpt Something{" "}
             <span className="text-silver-violet block sm:inline">
-              Extraordinary?
+              Extraordinary.
             </span>
           </h2>
 

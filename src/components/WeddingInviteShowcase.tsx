@@ -289,7 +289,7 @@ export default function WeddingInviteShowcase({
   return (
     <section
       id="weddings"
-      className="relative py-20 sm:py-32 bg-[#05050A] border-t border-white/[0.06] overflow-hidden"
+      className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/10 w-[550px] h-[550px] bg-amber-600/10 rounded-full blur-[180px] pointer-events-none" />
@@ -297,21 +297,23 @@ export default function WeddingInviteShowcase({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ================= SECTION HEADER ================= */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 to-rose-500/15 border border-amber-500/35 text-[#FFDF73] text-[11px] sm:text-xs font-mono tracking-widest uppercase mb-3.5 sm:mb-4 shadow-[0_0_25px_rgba(212,175,55,0.25)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFDF73]" />
-            <span>BESPOKE DIGITAL WEDDING SUITE</span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#FFDF73] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#FFDF73]" />
+              <span>BESPOKE DIGITAL WEDDING ATELIER</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              The ₹1,00,000 Invite Film —{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFDF73] via-[#F6C85F] to-[#E58E26] block sm:inline">
+                Reimagined in 60 FPS.
+              </span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-4 sm:mb-5">
-            The ₹1,00,000 Bespoke Invite Film —{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFDF73] via-[#F6C85F] to-[#E58E26]">
-              Reimagined as a 60 FPS Web App.
-            </span>
-          </h2>
-
-          <p className="text-sm sm:text-base md:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2">
-            Say goodbye to blurry PDFs and boring cardboard cards. Empower your guests with a cinematic, mobile-first invitation delivered on WhatsApp with 1-tap Google Maps, calendar sync & live RSVP.
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Say goodbye to blurry PDFs. Deliver an interactive, 3D wax-seal royal experience over WhatsApp with 1-tap Google Maps & live RSVP.
           </p>
         </div>
 

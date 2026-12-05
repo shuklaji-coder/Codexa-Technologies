@@ -99,25 +99,27 @@ Can we discuss this?`;
   const waUrl = `https://wa.me/919580849709?text=${encodeURIComponent(waMessage)}`;
 
   return (
-    <section id="estimator" className="relative py-20 sm:py-28 bg-[#05050A] border-t border-white/[0.06] overflow-hidden">
+    <section id="estimator" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-violet-600/10 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#7C5CFF]/10 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3.5 sm:mb-4">
-            <Calculator className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Interactive Cost Calculator</span>
+        {/* Editorial Left-Right Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>08 // PROJECT ESTIMATOR</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Estimate in{" "}
+              <span className="text-silver-violet">30 Seconds.</span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 sm:mb-5">
-            Estimate Your Project in{" "}
-            <span className="text-silver-violet">30 Seconds.</span>
-          </h2>
-
-          <p className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2">
-            No guessing games or delayed quotes. Select your project parameters below to get instant, transparent pricing and delivery timelines.
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Select your build scope, interactive 3D modules, and integrations below for instant transparent pricing and sprint duration.
           </p>
         </div>
 

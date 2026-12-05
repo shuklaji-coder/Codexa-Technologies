@@ -9,9 +9,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#05050A] text-white pt-20 pb-12 border-t border-white/[0.08] overflow-hidden">
+    <footer className="relative text-white pt-20 pb-10 border-t border-white/[0.08] overflow-hidden bg-[#020205]/90 backdrop-blur-xl">
       {/* Subtle Bottom Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[240px] bg-[#7C5CFF]/15 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
@@ -195,19 +195,26 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Monumental Creative Agency Wordmark */}
+        <div className="pt-8 pb-6 border-t border-white/[0.08] overflow-hidden select-none">
+          <div className="font-display text-[15vw] sm:text-[13vw] lg:text-[11rem] font-extrabold leading-[0.82] tracking-tighter text-center uppercase text-transparent bg-clip-text bg-gradient-to-b from-white/25 via-white/10 to-transparent">
+            TECHLIFA
+          </div>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
+        <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
           <div>
-            © 2026 Techlifa Technologies. All rights reserved.
+            © 2026 Techlifa Technologies • Mumbai & Pan-India Remote.
           </div>
 
           <div className="flex items-center gap-6">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
             >
               <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-[#8B6CFF]" />
+              <ArrowUp className="w-3.5 h-3.5 text-[#00F0FF]" />
             </button>
           </div>
         </div>

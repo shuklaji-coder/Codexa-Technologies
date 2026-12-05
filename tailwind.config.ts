@@ -42,8 +42,10 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["Syne", "var(--font-heading)", "Space Grotesk", "sans-serif"],
         heading: ["var(--font-heading)", "Space Grotesk", "sans-serif"],
         body: ["var(--font-body)", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       backgroundImage: {
         "radial-glow": "radial-gradient(circle at center, var(--tw-gradient-stops))",

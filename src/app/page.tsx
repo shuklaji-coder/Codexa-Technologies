@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Preloader from "@/components/Preloader";
 import CustomCursor from "@/components/CustomCursor";
-import ParticleCanvas from "@/components/animations/ParticleCanvas";
+import SpatialWebGLWorld from "@/components/animations/SpatialWebGLWorld";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
@@ -57,18 +57,21 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#05050A] text-white selection:bg-[#6C4CF5] selection:text-white w-full max-w-[100vw] overflow-x-hidden pb-16 md:pb-0">
+    <main className="relative min-h-screen bg-[#030307] text-white selection:bg-[#7C5CFF] selection:text-white w-full max-w-[100vw] overflow-x-hidden pb-16 md:pb-0">
+      {/* Tactile Analog Studio Grain */}
+      <div className="studio-grain" aria-hidden="true" />
+
       {/* Top Neon Scroll Progress Laser with Glowing Comet Head */}
       <ScrollProgressLaser />
 
-      {/* Cinematic Intro Preloader */}
+      {/* Cinematic Split-Curtain Studio Preloader */}
       <Preloader />
 
-      {/* Interactive Cursor Spotlight */}
+      {/* Interactive Dual-Ring Creative Agency Cursor */}
       <CustomCursor />
 
-      {/* Interactive Cyber Particle Network (60fps Canvas) */}
-      <ParticleCanvas />
+      {/* Persistent Full-Viewport 3D WebGL Spatial World */}
+      <SpatialWebGLWorld />
 
 
       {/* 1. Sticky Navbar */}

@@ -36,64 +36,58 @@ export default function WhyUs() {
   };
 
   return (
-    <section id="why-us" className="relative py-28 bg-[#07070E] border-y border-white/[0.05]">
+    <section id="why-us" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
       {/* Subtle Background Glow */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#7C5CFF]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Title */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-xs font-mono tracking-wider uppercase mb-4"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>The Techlifa Advantage</span>
-          </motion.div>
+        {/* Editorial Left-Right Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#A28BFF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#A28BFF]" />
+              <span>04 // THE TECHLIFA ADVANTAGE</span>
+            </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-5"
-          >
-            <TextScramble text="Why High-Growth Brands" />{" "}
-            <span className="text-silver-violet">Choose Us Over Other Agencies.</span>
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]"
+            >
+              Built for{" "}
+              <span className="text-silver-violet">High-Velocity Brands.</span>
+            </motion.h2>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed"
-          >
-            Most agencies deliver clunky WordPress themes with slow load times and endless delays. We engineer high-velocity digital products designed to scale seamlessly from Day 1.
-          </motion.p>
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Most agencies deliver slow WordPress templates with endless delays. We engineer bespoke 3D digital products designed to scale from Day 1.
+          </p>
         </div>
 
-        {/* Animated Rolling Counters */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20">
+        {/* Architectural Kinetic Telemetry Numbers */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
           {statsData.map((stat, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
             >
               <TiltCard maxTilt={6} glare={true}>
-                <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-md flex flex-col items-center text-center hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(108,76,245,0.25)] transition-all group">
-                  <div className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-silver-violet mb-2 group-hover:scale-110 transition-transform">
+                <div className="glass-card p-6 sm:p-8 rounded-3xl flex flex-col items-start text-left group">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-3">
+                    METRIC 0{idx + 1}
+                  </span>
+                  <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-silver-violet mb-2 group-hover:scale-105 transition-transform origin-left">
                     <CounterNumber value={stat.value} />
                   </div>
-                  <div className="font-heading text-sm sm:text-base font-semibold text-white mb-1">
+                  <div className="font-heading text-sm sm:text-base font-bold text-white mb-0.5">
                     {stat.label}
                   </div>
-                  <div className="text-xs text-[#A1A1B5] font-mono">
+                  <div className="text-[11px] text-[#A4A6BA] font-mono">
                     {stat.helper}
                   </div>
                 </div>

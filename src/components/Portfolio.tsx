@@ -447,71 +447,69 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <section id="work" className="relative py-20 sm:py-28 bg-[#05050A] overflow-hidden">
+    <section id="work" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] sm:h-[600px] bg-violet-600/15 rounded-full blur-[180px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] sm:w-[920px] h-[420px] sm:h-[600px] bg-[#7C5CFF]/14 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3 sm:mb-4 shadow-[0_0_20px_rgba(108,76,245,0.2)]"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Interactive Client Showcase</span>
-          </motion.div>
+        {/* Editorial Left-Aligned Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>02 // SELECTED PRODUCTION WORKS</span>
+            </div>
 
-          <motion.h2
-            key={activeProject.id + "-title"}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 sm:mb-5"
-          >
-            <TextScramble text="Engineered by Techlifa:" />{" "}
-            <span className="text-silver-violet">{activeProject.name}</span>
-          </motion.h2>
+            <motion.h2
+              key={activeProject.id + "-title"}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white uppercase leading-[1.02]"
+            >
+              Case Study:{" "}
+              <span className="text-silver-violet">{activeProject.name}</span>
+            </motion.h2>
+          </div>
 
           <AnimatePresence mode="wait">
             <motion.p
               key={activeProject.id + "-sub"}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md"
             >
               {activeProject.subHeader}
             </motion.p>
           </AnimatePresence>
         </div>
 
-        {/* Project Switcher Dock */}
-        <div className="flex items-center justify-center mb-8 sm:mb-12 overflow-x-auto no-scrollbar px-2">
-          <div className="inline-flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-[#0B0B18]/90 border border-white/10 backdrop-blur-xl shadow-[0_0_35px_rgba(108,76,245,0.25)] shrink-0 max-w-full">
-            {projects.map((project) => {
+        {/* Architectural Numbered Project Switcher Dock */}
+        <div className="flex items-center justify-start lg:justify-between gap-3 mb-8 sm:mb-10 overflow-x-auto no-scrollbar pb-1">
+          <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#080812]/90 border border-white/12 backdrop-blur-xl shadow-[0_15px_45px_rgba(0,0,0,0.65)] shrink-0">
+            {projects.map((project, idx) => {
               const isActive = activeProject.id === project.id;
               return (
                 <button
                   key={project.id}
                   onClick={() => switchToProject(project.id)}
                   onMouseEnter={() => sounds.playHover()}
-                  className={`relative px-3 sm:px-6 py-2 sm:py-3 rounded-xl font-heading text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 sm:gap-2.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`relative px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-heading text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? "bg-violet-600 text-white shadow-[0_0_25px_rgba(108,76,245,0.6)]"
+                      ? "bg-gradient-to-r from-[#7C5CFF] to-[#5B3DF5] text-white shadow-[0_0_25px_rgba(124,92,255,0.5)]"
                       : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
                   }`}
                 >
-                  <span className="text-sm sm:text-lg">{project.icon}</span>
-                  <span className="tracking-wide font-medium">{project.shortName}</span>
+                  <span className="font-mono text-[10px] opacity-75">0{idx + 1}</span>
+                  <span className="text-sm sm:text-base">{project.icon}</span>
+                  <span className="tracking-wide font-semibold">{project.shortName}</span>
                   <span
-                    className={`hidden xs:inline-block text-[9px] sm:text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                    className={`hidden sm:inline-block text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
                       isActive
                         ? "bg-white/20 text-white border border-white/30"
-                        : "bg-white/[0.06] text-zinc-400"
+                        : "bg-white/[0.05] text-zinc-400"
                     }`}
                   >
                     {project.pillBadge}
@@ -520,6 +518,10 @@ export default function Portfolio({ onSelectProject }: PortfolioProps) {
               );
             })}
           </div>
+
+          <span className="hidden lg:inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+            <span>INTERACTIVE 3D CINEMA STAGE</span>
+          </span>
         </div>
 
         {/* Flagship Video Showcase Container */}

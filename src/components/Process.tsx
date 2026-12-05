@@ -7,43 +7,34 @@ import TiltCard from "./animations/TiltCard";
 
 export default function Process() {
   return (
-    <section id="process" className="relative py-28 bg-[#07070E] border-y border-white/[0.05]">
+    <section id="process" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
       {/* Background Glow */}
-      <div className="absolute top-1/2 right-10 w-[550px] h-[550px] bg-violet-600/10 rounded-full blur-[160px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/2 right-10 w-[550px] h-[550px] bg-[#7C5CFF]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-xs font-mono tracking-wider uppercase mb-4"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Structured Delivery Methodology</span>
-          </motion.div>
+        {/* Editorial Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>05 // DELIVERY BLUEPRINT</span>
+            </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-5"
-          >
-            Predictable, Transparent &{" "}
-            <span className="text-silver-violet">Relentlessly Fast.</span>
-          </motion.h2>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]"
+            >
+              Predictable &{" "}
+              <span className="text-silver-violet">Relentlessly Fast.</span>
+            </motion.h2>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-[#A1A1B5] leading-relaxed"
-          >
-            From initial strategy to cloud production, our 5-phase engineering protocol guarantees on-time delivery with zero surprises.
-          </motion.p>
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            From strategy and 3D prototyping to edge deployment, our 5-phase engineering protocol guarantees on-time shipping with zero surprises.
+          </p>
         </div>
 
         {/* Horizontal Timeline Bar on Desktop with Animated Laser Beam */}

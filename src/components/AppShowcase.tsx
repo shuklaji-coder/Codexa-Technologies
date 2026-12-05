@@ -159,44 +159,29 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
   };
 
   return (
-    <section id="apps" className="relative py-20 sm:py-28 bg-[#040408] overflow-hidden border-t border-white/[0.06]">
+    <section id="apps" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.08]">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-violet-600/12 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#7C5CFF]/12 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3 sm:mb-4 shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-          >
-            <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Mobile App Engineering & Publishing</span>
-          </motion.div>
+        {/* Editorial Left-Right Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-emerald-400 mb-3.5">
+              <span className="w-6 h-[1px] bg-emerald-400" />
+              <span>03 // NATIVE MOBILE ECOSYSTEM</span>
+            </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 sm:mb-5"
-          >
-            <TextScramble text="Native Android &" />{" "}
-            <span className="text-silver-violet">Client Apps Ecosystem</span>
-          </motion.h2>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Play Store{" "}
+              <span className="text-silver-violet">Flagship Apps.</span>
+            </h2>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2"
-          >
-            Techlifa Technologies architects and ships end-to-end mobile applications to the Google Play Store—featuring real-time geolocation telemetry, automated payment gateways, and sub-second socket backends.
-          </motion.p>
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            End-to-end Android & iOS applications published to the Google Play Store—featuring live GPS telemetry, automated UPI payouts, and real-time sockets.
+          </p>
         </div>
 
         {/* 3 Mobile App Cards Grid */}

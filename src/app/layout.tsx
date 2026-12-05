@@ -6,7 +6,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#05050A",
+  themeColor: "#030307",
   colorScheme: "dark",
 };
 
@@ -88,9 +88,15 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} antialiased bg-[#05050A] text-[#A1A1B5] min-h-screen selection:bg-[#6C4CF5] selection:text-white`}
+        className={`${spaceGrotesk.variable} ${inter.variable} antialiased bg-[#030307] text-[#A4A6BA] min-h-screen selection:bg-[#7C5CFF] selection:text-white`}
       >
         {children}
       </body>

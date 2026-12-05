@@ -72,25 +72,27 @@ export default function Contact({
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28 bg-[#07070E] border-t border-white/[0.05]">
+    <section id="contact" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
       {/* Background glow spot */}
-      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-[#7C5CFF]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3 sm:mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Direct Inquiries</span>
+        {/* Editorial Left-Right Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>12 // INITIATE PROJECT</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Start Your{" "}
+              <span className="text-silver-violet">Next Flagship.</span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 sm:mb-5">
-            Let’s Build Your Next{" "}
-            <span className="text-silver-violet">Competitive Advantage.</span>
-          </h2>
-
-          <p className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2">
-            Fill out the project scope form below, or reach out directly via WhatsApp for an immediate response from our engineering lead.
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Submit your scope below or ping us directly on WhatsApp for a fast architectural breakdown from our Mumbai engineering lead.
           </p>
         </div>
 

@@ -147,38 +147,39 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
   };
 
   return (
-    <section id="testimonials" className="relative py-20 sm:py-28 bg-[#05050A] border-t border-white/[0.06] overflow-hidden">
+    <section id="testimonials" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       {/* Background ambient neon glows */}
-      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-violet-600/10 rounded-full blur-[170px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-[#7C5CFF]/10 rounded-full blur-[170px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-[#00F0FF]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3.5 sm:mb-4 shadow-[0_0_20px_rgba(108,76,245,0.2)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>Client Endorsements & Reviews</span>
+        {/* Editorial Left-Right Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>10 // CLIENT ENDORSEMENTS</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Trusted by{" "}
+              <span className="text-silver-violet">Visionary Founders.</span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4 sm:mb-5">
-            Trusted by Visionary Founders &{" "}
-            <span className="text-silver-violet">Technical Leaders.</span>
-          </h2>
-
-          <p className="text-sm sm:text-base md:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2">
-            Watch real client video feedback and explore endorsements from startups and enterprises scaled by Techlifa Technologies.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-sm">
+              Watch verified client video feedback and endorsements from companies scaled by Techlifa.
+            </p>
             <button
               type="button"
               onClick={() => {
                 sounds.playClick();
                 setIsReviewModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600/15 hover:bg-violet-600/25 border border-violet-500/40 text-violet-300 font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(108,76,245,0.25)] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7C5CFF]/15 hover:bg-[#7C5CFF]/25 border border-[#7C5CFF]/40 text-violet-200 font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(124,92,255,0.25)] cursor-pointer shrink-0"
             >
-              <Plus className="w-3.5 h-3.5 text-[#00F5FF]" />
+              <Plus className="w-3.5 h-3.5 text-[#00F0FF]" />
               <span>Add a Review</span>
             </button>
           </div>

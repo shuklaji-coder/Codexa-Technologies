@@ -39,25 +39,27 @@ export default function AgencyComparison() {
   ];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#07070E] border-t border-white/[0.06] overflow-hidden">
+    <section className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       {/* Background glow */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-violet-600/10 rounded-full blur-[170px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-[#7C5CFF]/10 rounded-full blur-[170px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[11px] sm:text-xs font-mono tracking-wider uppercase mb-3.5 sm:mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#8B6CFF]" />
-            <span>The Competitive Matrix</span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16 pb-8 border-b border-white/[0.08]">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#00F0FF] mb-3.5">
+              <span className="w-6 h-[1px] bg-[#00F0FF]" />
+              <span>COMPETITIVE BENCHMARK</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
+              Typical Agency vs{" "}
+              <span className="text-silver-violet">Techlifa Studio.</span>
+            </h2>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 sm:mb-5">
-            Typical Agency vs{" "}
-            <span className="text-silver-violet">Techlifa Technologies.</span>
-          </h2>
-
-          <p className="text-sm sm:text-lg text-[#A1A1B5] leading-relaxed max-w-2xl px-2">
-            See why ambitious startups choose our engineering studio over slow, template-driven freelancers and agencies.
+          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            See why ambitious founders choose our 3D creative engineering studio over slow, template-driven agencies.
           </p>
         </div>
 
