@@ -52,7 +52,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
     { name: "Work", href: "#work" },
     { name: "Capabilities", href: "#services" },
     { name: "Apps", href: "#apps" },
-    { name: "Weddings", href: "#weddings" },
+    { name: "Process", href: "#process" },
     { name: "Pricing", href: "#pricing" },
     { name: "Contact", href: "#contact" },
   ];
@@ -61,11 +61,10 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
     { num: "01", name: "Selected Works", sub: "ChaloJi, MITS Sadhana & Cafewala", href: "#work" },
     { num: "02", name: "Capabilities", sub: "3D WebGL, Next.js, Flutter & UI/UX", href: "#services" },
     { num: "03", name: "Play Store Apps", sub: "Live Android & iOS Production Suite", href: "#apps" },
-    { num: "04", name: "Wedding Atelier", sub: "Bespoke Royal Digital Invitations", href: "#weddings" },
-    { num: "05", name: "Engineering Lab", sub: "Process, Tech Stack & Benchmarks", href: "#process" },
-    { num: "06", name: "Founder & Vision", sub: "Meet Rohan Shukla — Lead Architect", href: "#founder" },
-    { num: "07", name: "Investment Plans", sub: "Cost Calculator & Fixed Tiers", href: "#pricing" },
-    { num: "08", name: "Start a Project", sub: "Mumbai Studio • Direct Engineer Access", href: "#contact" },
+    { num: "04", name: "Engineering Lab", sub: "Process, Tech Stack & Benchmarks", href: "#process" },
+    { num: "05", name: "Founder & Vision", sub: "Meet Rohan Shukla — Lead Architect", href: "#founder" },
+    { num: "06", name: "Investment Plans", sub: "Cost Calculator & Fixed Tiers", href: "#pricing" },
+    { num: "07", name: "Start a Project", sub: "Mumbai Studio • Direct Engineer Access", href: "#contact" },
   ];
 
   return (
