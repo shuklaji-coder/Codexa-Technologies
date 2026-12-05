@@ -1,15 +1,30 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Logo from "./Logo";
-import { ArrowUp, Github, Linkedin, Twitter, Instagram, ShieldCheck, Heart, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Twitter, Instagram, ShieldCheck, Mail } from "lucide-react";
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [65, 0]);
+  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
+  const wordmarkOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative text-white pt-20 pb-10 border-t border-white/[0.08] overflow-hidden bg-[#020205]/90 backdrop-blur-xl">
+    <footer
+      ref={footerRef}
+      className="relative text-white pt-20 pb-10 border-t border-white/[0.08] overflow-hidden bg-[#020205]/90 backdrop-blur-xl"
+    >
       {/* Subtle Bottom Glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[240px] bg-[#7C5CFF]/15 rounded-full blur-[150px] pointer-events-none" />
 
@@ -195,11 +210,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Monumental Creative Agency Wordmark */}
+        {/* Monumental Scroll-Revealed Creative Agency Wordmark */}
         <div className="pt-8 pb-6 border-t border-white/[0.08] overflow-hidden select-none">
-          <div className="font-display text-[15vw] sm:text-[13vw] lg:text-[11rem] font-extrabold leading-[0.82] tracking-tighter text-center uppercase text-transparent bg-clip-text bg-gradient-to-b from-white/25 via-white/10 to-transparent">
+          <motion.div
+            style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
+            className="font-display text-[15vw] sm:text-[13vw] lg:text-[11rem] font-extrabold leading-[0.82] tracking-tighter text-center uppercase text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/12 to-transparent origin-bottom"
+          >
             TECHLIFA
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Bar */}

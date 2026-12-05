@@ -13,7 +13,7 @@ import {
 import { motion } from "framer-motion";
 import CounterNumber from "./animations/CounterNumber";
 import TiltCard from "./animations/TiltCard";
-import TextScramble from "./animations/TextScramble";
+import { ScrollParallax } from "./animations/ScrollChoreography";
 
 export default function WhyUs() {
   const getIcon = (icon: string) => {
@@ -66,33 +66,34 @@ export default function WhyUs() {
           </p>
         </div>
 
-        {/* Architectural Kinetic Telemetry Numbers */}
+        {/* Architectural Kinetic Telemetry Numbers with Opposing Scroll Parallax */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
           {statsData.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-            >
-              <TiltCard maxTilt={6} glare={true}>
-                <div className="glass-card p-6 sm:p-8 rounded-3xl flex flex-col items-start text-left group">
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-3">
-                    METRIC 0{idx + 1}
-                  </span>
-                  <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-silver-violet mb-2 group-hover:scale-105 transition-transform origin-left">
-                    <CounterNumber value={stat.value} />
+            <ScrollParallax key={idx} offset={idx % 2 === 0 ? 18 : -18}>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
+                <TiltCard maxTilt={6} glare={true}>
+                  <div className="glass-card p-6 sm:p-8 rounded-3xl flex flex-col items-start text-left group">
+                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-3">
+                      METRIC 0{idx + 1}
+                    </span>
+                    <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-silver-violet mb-2 group-hover:scale-105 transition-transform origin-left">
+                      <CounterNumber value={stat.value} />
+                    </div>
+                    <div className="font-heading text-sm sm:text-base font-bold text-white mb-0.5">
+                      {stat.label}
+                    </div>
+                    <div className="text-[11px] text-[#A4A6BA] font-mono">
+                      {stat.helper}
+                    </div>
                   </div>
-                  <div className="font-heading text-sm sm:text-base font-bold text-white mb-0.5">
-                    {stat.label}
-                  </div>
-                  <div className="text-[11px] text-[#A4A6BA] font-mono">
-                    {stat.helper}
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
+                </TiltCard>
+              </motion.div>
+            </ScrollParallax>
           ))}
         </div>
 

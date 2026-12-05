@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import CyberTerminal from "./animations/CyberTerminal";
 import TechSphere3D from "./animations/TechSphere3D";
+import { ScrollVelocityRibbon } from "./animations/ScrollChoreography";
 
 export default function TechStack() {
   const getTechIcon = (category: string) => {
@@ -78,52 +79,56 @@ export default function TechStack() {
         </div>
       </div>
 
-      {/* Infinite Scrolling Marquee Track 1 (Leftwards) */}
+      {/* Scroll-Velocity Driven Marquee Track 1 (Accelerates & Skews on Scroll) */}
       <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-        <div className="flex w-max gap-4 animate-marquee hover:[animation-play-state:paused] py-2">
-          {marqueeItems.map((tech, idx) => (
-            <div
-              key={idx}
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-500/50 hover:bg-white/[0.06] backdrop-blur-md transition-all group shrink-0"
-            >
-              <div className="p-2 rounded-lg bg-violet-500/10 border border-violet-500/20 group-hover:scale-110 transition-transform">
-                {getTechIcon(tech.category)}
+        <ScrollVelocityRibbon baseVelocity={-2.4} className="py-2">
+          <div className="flex w-max gap-4 pr-4">
+            {marqueeItems.map((tech, idx) => (
+              <div
+                key={idx}
+                className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-[#00F0FF]/50 hover:bg-white/[0.06] backdrop-blur-md transition-all group shrink-0"
+              >
+                <div className="p-2 rounded-lg bg-[#7C5CFF]/15 border border-[#7C5CFF]/25 group-hover:scale-110 transition-transform">
+                  {getTechIcon(tech.category)}
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="font-heading text-sm font-semibold text-white group-hover:text-silver-light">
+                    {tech.name}
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {tech.category}
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col text-left">
-                <span className="font-heading text-sm font-semibold text-white group-hover:text-silver-light">
-                  {tech.name}
-                </span>
-                <span className="text-[10px] font-mono text-zinc-400">
-                  {tech.category}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ScrollVelocityRibbon>
       </div>
 
-      {/* Infinite Scrolling Marquee Track 2 (Rightwards) */}
+      {/* Scroll-Velocity Driven Marquee Track 2 (Opposite Direction) */}
       <div className="relative w-full overflow-hidden mt-4 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-        <div className="flex w-max gap-4 animate-marquee-reverse hover:[animation-play-state:paused] py-2">
-          {marqueeItems.map((tech, idx) => (
-            <div
-              key={`rev-${idx}`}
-              className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-violet-500/40 hover:bg-white/[0.05] backdrop-blur-md transition-all group shrink-0"
-            >
-              <div className="p-2 rounded-lg bg-violet-500/10 border border-violet-500/20 group-hover:scale-110 transition-transform">
-                {getTechIcon(tech.category)}
+        <ScrollVelocityRibbon baseVelocity={2.2} className="py-2">
+          <div className="flex w-max gap-4 pr-4">
+            {marqueeItems.map((tech, idx) => (
+              <div
+                key={`rev-${idx}`}
+                className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-[#7C5CFF]/45 hover:bg-white/[0.05] backdrop-blur-md transition-all group shrink-0"
+              >
+                <div className="p-2 rounded-lg bg-[#7C5CFF]/15 border border-[#7C5CFF]/25 group-hover:scale-110 transition-transform">
+                  {getTechIcon(tech.category)}
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="font-heading text-sm font-semibold text-white group-hover:text-silver-light">
+                    {tech.name}
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {tech.category}
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col text-left">
-                <span className="font-heading text-sm font-semibold text-white group-hover:text-silver-light">
-                  {tech.name}
-                </span>
-                <span className="text-[10px] font-mono text-zinc-400">
-                  {tech.category}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ScrollVelocityRibbon>
       </div>
     </section>
   );

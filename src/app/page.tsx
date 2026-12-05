@@ -24,6 +24,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import QuoteModal from "@/components/QuoteModal";
 import ScrollProgressLaser from "@/components/animations/ScrollProgressLaser";
+import { ScrollChapterHUD } from "@/components/animations/ScrollChoreography";
 import SoundToggle from "@/components/SoundToggle";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import LiveActivityToast from "@/components/animations/LiveActivityToast";
@@ -56,12 +57,15 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#030307] text-white selection:bg-[#7C5CFF] selection:text-white w-full max-w-[100vw] overflow-x-hidden pb-16 md:pb-0">
+    <main className="relative min-h-screen bg-[#030307] text-white selection:bg-[#7C5CFF] selection:text-white w-full max-w-[100vw] overflow-x-clip pb-16 md:pb-0">
       {/* Tactile Analog Studio Grain */}
       <div className="studio-grain" aria-hidden="true" />
 
       {/* Top Neon Scroll Progress Laser with Glowing Comet Head */}
       <ScrollProgressLaser />
+
+      {/* Right-Edge Floating Scroll Depth & Chapter HUD */}
+      <ScrollChapterHUD />
 
       {/* Cinematic Split-Curtain Studio Preloader */}
       <Preloader />

@@ -17,6 +17,7 @@ import {
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import TiltCard from "./animations/TiltCard";
 import SpotlightCard from "./animations/SpotlightCard";
+import { ScrollWordReveal } from "./animations/ScrollChoreography";
 import { sounds } from "@/utils/soundEffects";
 
 interface ServicesProps {
@@ -133,9 +134,10 @@ export default function Services({ onSelectService }: ServicesProps) {
                 </span>
               </h2>
 
-              <p className="mt-5 text-sm sm:text-base text-[#A4A6BA] leading-relaxed">
-                We don’t assemble cookie-cutter templates. Every experience is engineered from scratch with WebGL depth, Next.js speed, and bespoke motion design.
-              </p>
+              <ScrollWordReveal
+                text="We don’t assemble cookie-cutter templates. Every experience is engineered from scratch with WebGL depth, Next.js speed, and bespoke motion design."
+                className="mt-5 text-sm sm:text-base leading-relaxed"
+              />
             </div>
 
             {/* Active Discipline Live 3D Inspector Card */}

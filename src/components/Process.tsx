@@ -1,13 +1,28 @@
 "use client";
 
+import { useRef } from "react";
 import { processSteps } from "@/data/agencyData";
-import { CheckCircle2, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import TiltCard from "./animations/TiltCard";
 
 export default function Process() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.82", "center 0.42"],
+  });
+  const lineScaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+  });
+
   return (
-    <section id="process" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
+    <section
+      ref={sectionRef}
+      id="process"
+      className="relative py-24 sm:py-32 border-t border-white/[0.08]"
+    >
       {/* Background Glow */}
       <div className="absolute top-1/2 right-10 w-[550px] h-[550px] bg-[#7C5CFF]/10 rounded-full blur-[160px] pointer-events-none" />
 
@@ -37,13 +52,19 @@ export default function Process() {
           </p>
         </div>
 
-        {/* Horizontal Timeline Bar on Desktop with Animated Laser Beam */}
+        {/* Horizontal Timeline Bar on Desktop with Real-Time Scroll-Drawn Laser */}
         <div className="relative mb-8 hidden lg:block overflow-hidden py-4">
           {/* Track background */}
           <div className="absolute top-1/2 left-8 right-8 h-[2px] -translate-y-1/2 bg-white/10" />
 
+          {/* Real-Time Scroll-Scrubbed Progress Fill Bar */}
+          <motion.div
+            style={{ scaleX: lineScaleX }}
+            className="absolute top-1/2 left-8 right-8 h-[3px] -translate-y-1/2 origin-left bg-gradient-to-r from-[#7C5CFF] via-[#00F0FF] to-white shadow-[0_0_18px_rgba(0,240,255,0.75)]"
+          />
+
           {/* Traveling Animated Laser Beam */}
-          <div className="absolute top-1/2 left-0 w-48 h-[3px] -translate-y-1/2 bg-gradient-to-r from-transparent via-[#8B6CFF] to-white shadow-[0_0_15px_#8B6CFF] animate-laser" />
+          <div className="absolute top-1/2 left-0 w-48 h-[3px] -translate-y-1/2 bg-gradient-to-r from-transparent via-[#00F0FF] to-white shadow-[0_0_15px_#00F0FF] animate-laser" />
 
           <div className="flex justify-between items-center relative z-10 px-8">
             {processSteps.map((s, idx) => (

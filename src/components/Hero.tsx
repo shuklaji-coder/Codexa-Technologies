@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Bot, Box, Code, ShieldCheck, Star, Zap } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import CreativeAtelier3D from "./animations/CreativeAtelier3D";
 import Robot3DCanvas from "./animations/Robot3DCanvas";
 import MagneticButton from "./animations/MagneticButton";
+import { ScrollVelocityRibbon } from "./animations/ScrollChoreography";
 import { sounds } from "@/utils/soundEffects";
 
 interface HeroProps {
@@ -23,9 +24,23 @@ const STUDIO_TICKER = [
 
 export default function Hero({ onOpenQuoteModal }: HeroProps) {
   const [stageMode, setStageMode] = useState<"sculpture" | "robot">("sculpture");
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // 3D Scroll-Linked Parallax Separation as user scrolls past Hero
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const textParallaxOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
+  const stageParallaxY = useTransform(scrollYProgress, [0, 1], [0, 55]);
+  const stageParallaxScale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
 
   return (
-    <section className="relative min-h-screen pt-24 sm:pt-28 pb-0 flex flex-col justify-between overflow-hidden">
+    <section
+      ref={heroRef}
+      className="relative min-h-screen pt-24 sm:pt-28 pb-0 flex flex-col justify-between overflow-hidden"
+    >
       {/* Deep Architectural Lighting */}
       <div className="absolute -top-40 left-1/4 w-[650px] h-[550px] bg-[#7C5CFF]/18 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute top-1/3 right-0 w-[480px] h-[480px] bg-[#00F0FF]/10 rounded-full blur-[150px] pointer-events-none" />
@@ -63,25 +78,29 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
         {/* Main Asymmetric 12-Col Creative Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Expressive Creative Display Copy */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+          {/* Left Column: Expressive Creative Display Copy with Scroll Parallax */}
+          <motion.div
+            style={{ y: textParallaxY, opacity: textParallaxOpacity }}
+            className="lg:col-span-7 min-w-0 w-full flex flex-col items-start text-left"
+          >
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
+              className="w-full max-w-full"
             >
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#A28BFF] block mb-4">
+              <span className="font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#A28BFF] block mb-4">
                 [ 00 // DIGITAL ARCHITECTURE & 3D MOTION ]
               </span>
 
-              <h1 className="font-display text-4xl xs:text-5xl sm:text-6xl xl:text-[4.4rem] font-extrabold tracking-tight text-white leading-[0.98] uppercase">
-                WE SCULPT
+              <h1 className="font-display text-[2.1rem] xs:text-[2.65rem] sm:text-[3.35rem] md:text-[3.8rem] lg:text-[3.1rem] xl:text-[3.85rem] font-extrabold tracking-tight text-white leading-[1.0] uppercase">
+                WE CRAFT
                 <span className="block text-silver-violet py-1">
-                  UNSTOPPABLE
+                  NEXT-GEN
                 </span>
-                <span className="inline-flex flex-wrap items-baseline gap-x-4">
-                  <span>3D DIGITAL</span>
-                  <span className="text-outline-studio">BRANDS.</span>
+                <span className="inline-flex flex-wrap items-baseline gap-x-3 sm:gap-x-4">
+                  <span>3D WEB &amp;</span>
+                  <span className="font-heading text-outline-studio">APPS.</span>
                 </span>
               </h1>
             </motion.div>
@@ -160,10 +179,13 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 <span>60 FPS WEBGL</span>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Interactive 3D Stage (Sculpture <-> AI Bot Mode Switcher) */}
-          <div className="lg:col-span-5 flex flex-col items-center relative w-full">
+          <motion.div
+            style={{ y: stageParallaxY, scale: stageParallaxScale }}
+            className="lg:col-span-5 flex flex-col items-center relative w-full"
+          >
             <div className="w-full rounded-3xl bg-white/[0.02] border border-white/[0.09] backdrop-blur-xl p-3 sm:p-4 relative overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
               {/* Top Mode Switcher Bar */}
               <div className="flex items-center justify-between gap-2 pb-2 mb-1 border-b border-white/[0.07] relative z-20">
@@ -209,22 +231,24 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 {stageMode === "sculpture" ? <CreativeAtelier3D /> : <Robot3DCanvas />}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Bottom Kinetic Creative Agency Marquee Strip */}
+      {/* Bottom Scroll-Velocity Reactive Creative Agency Marquee Strip */}
       <div className="relative z-10 w-full border-y border-white/[0.08] bg-[#06060E]/80 backdrop-blur-md py-3.5 overflow-hidden mt-8">
-        <div className="flex w-max animate-marquee gap-10 items-center">
-          {[...STUDIO_TICKER, ...STUDIO_TICKER, ...STUDIO_TICKER].map((item, i) => (
-            <div key={i} className="flex items-center gap-10 shrink-0">
-              <span className="font-display text-xs sm:text-sm font-bold tracking-[0.22em] text-zinc-200 uppercase">
-                {item}
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7C5CFF]" />
-            </div>
-          ))}
-        </div>
+        <ScrollVelocityRibbon baseVelocity={-2.8}>
+          <div className="flex items-center gap-10 pr-10">
+            {[...STUDIO_TICKER, ...STUDIO_TICKER, ...STUDIO_TICKER, ...STUDIO_TICKER].map((item, i) => (
+              <div key={i} className="flex items-center gap-10 shrink-0">
+                <span className="font-display text-xs sm:text-sm font-bold tracking-[0.22em] text-zinc-200 uppercase">
+                  {item}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+              </div>
+            ))}
+          </div>
+        </ScrollVelocityRibbon>
       </div>
     </section>
   );
