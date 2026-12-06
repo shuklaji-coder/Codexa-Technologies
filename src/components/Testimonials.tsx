@@ -45,6 +45,7 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
 
   // Carousel navigation
   const prev = () => {
+    if (testimonials.length === 0) return;
     try {
       sounds.playClick();
     } catch {}
@@ -54,6 +55,7 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
   };
 
   const next = () => {
+    if (testimonials.length === 0) return;
     try {
       sounds.playClick();
     } catch {}
@@ -64,6 +66,7 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
 
   // Subtle auto slide every 8 seconds for text testimonials
   useEffect(() => {
+    if (testimonials.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentIndex((prevIdx) =>
         prevIdx === testimonials.length - 1 ? 0 : prevIdx + 1
@@ -72,7 +75,7 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
     return () => clearInterval(timer);
   }, [testimonials.length]);
 
-  const current = testimonials[currentIndex] || testimonials[0];
+  const current = testimonials[currentIndex] || testimonials[0] || null;
 
   // Video playback controls
   const togglePlay = () => {
@@ -357,128 +360,163 @@ export default function Testimonials({ onOpenQuoteModal }: TestimonialsProps) {
             </div>
           </div>
 
-          {/* ==================== 2. WRITTEN TESTIMONIALS CAROUSEL (7 COLS) ==================== */}
+          {/* ==================== 2. WRITTEN TESTIMONIALS CAROUSEL OR REAL REVIEW PORTAL (7 COLS) ==================== */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div className="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.8)] h-full flex flex-col justify-between">
               {/* Giant Background Quote Watermark */}
               <Quote className="absolute top-6 right-6 sm:top-8 sm:right-8 w-20 h-20 sm:w-28 sm:h-28 text-white/[0.03] pointer-events-none" />
 
-              <div>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.35 }}
-                    className="flex flex-col justify-between"
-                  >
-                    {/* Star Rating & Project Tag */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
-                      <div className="flex items-center gap-1 text-amber-400">
-                        {[...Array(current.rating)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-amber-400" />
+              {current ? (
+                <>
+                  <div>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={current.id}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -20 }}
+                        transition={{ duration: 0.35 }}
+                        className="flex flex-col justify-between"
+                      >
+                        {/* Star Rating & Project Tag */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
+                          <div className="flex items-center gap-1 text-amber-400">
+                            {[...Array(current.rating)].map((_, i) => (
+                              <Star key={i} className="w-4 h-4 fill-amber-400" />
+                            ))}
+                          </div>
+
+                          <span className="text-[11px] sm:text-xs font-mono px-3 py-1 rounded-full bg-violet-500/10 text-[#8B6CFF] border border-violet-500/20">
+                            Project: {current.projectType}
+                          </span>
+                        </div>
+
+                        {/* Testimonial Quote */}
+                        <blockquote className="font-heading text-lg sm:text-xl md:text-2xl text-white font-medium leading-relaxed mb-8 sm:mb-10">
+                          &ldquo;{current.content}&rdquo;
+                        </blockquote>
+
+                        {/* Client Profile */}
+                        <div className="flex items-center gap-4 pt-6 border-t border-white/[0.08]">
+                          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-violet-500/40 shrink-0">
+                            <Image
+                              src={current.avatar}
+                              alt={current.name}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+
+                          <div className="flex flex-col">
+                            <h4 className="font-heading text-base sm:text-lg font-bold text-white">
+                              {current.name}
+                            </h4>
+                            <p className="text-xs text-[#8B6CFF] font-medium">
+                              {current.role}
+                            </p>
+                            <p className="text-[11px] sm:text-xs text-zinc-400 font-mono mt-0.5">
+                              {current.company}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Navigation Controls & Micro Proof Highlights */}
+                  <div className="pt-8 mt-6 border-t border-white/[0.06]">
+                    <div className="flex items-center justify-between px-1">
+                      {/* Slide Indicator Dots */}
+                      <div className="flex items-center gap-2">
+                        {testimonials.map((_, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => {
+                              try {
+                                sounds.playClick();
+                              } catch {}
+                              setCurrentIndex(idx);
+                            }}
+                            className={`h-2 rounded-full transition-all duration-300 ${
+                              currentIndex === idx
+                                ? "w-8 bg-violet-500 shadow-[0_0_10px_#8B6CFF]"
+                                : "w-2 bg-white/20 hover:bg-white/40"
+                            }`}
+                            aria-label={`Go to testimonial ${idx + 1}`}
+                          />
                         ))}
                       </div>
 
-                      <span className="text-[11px] sm:text-xs font-mono px-3 py-1 rounded-full bg-violet-500/10 text-[#8B6CFF] border border-violet-500/20">
-                        Project: {current.projectType}
-                      </span>
-                    </div>
-
-                    {/* Testimonial Quote */}
-                    <blockquote className="font-heading text-lg sm:text-xl md:text-2xl text-white font-medium leading-relaxed mb-8 sm:mb-10">
-                      &ldquo;{current.content}&rdquo;
-                    </blockquote>
-
-                    {/* Client Profile */}
-                    <div className="flex items-center gap-4 pt-6 border-t border-white/[0.08]">
-                      <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-violet-500/40 shrink-0">
-                        <Image
-                          src={current.avatar}
-                          alt={current.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-
-                      <div className="flex flex-col">
-                        <h4 className="font-heading text-base sm:text-lg font-bold text-white">
-                          {current.name}
-                        </h4>
-                        <p className="text-xs text-[#8B6CFF] font-medium">
-                          {current.role}
-                        </p>
-                        <p className="text-[11px] sm:text-xs text-zinc-400 font-mono mt-0.5">
-                          {current.company}
-                        </p>
+                      {/* Previous / Next Arrow Controls */}
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={prev}
+                          className="p-2.5 sm:p-3 rounded-full bg-white/[0.04] border border-white/10 hover:border-violet-500 hover:bg-white/10 text-white transition-all cursor-pointer hover:scale-105 active:scale-95"
+                          aria-label="Previous Testimonial"
+                        >
+                          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={next}
+                          className="p-2.5 sm:p-3 rounded-full bg-white/[0.04] border border-white/10 hover:border-violet-500 hover:bg-white/10 text-white transition-all cursor-pointer hover:scale-105 active:scale-95"
+                          aria-label="Next Testimonial"
+                        >
+                          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </button>
                       </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-col justify-between h-full space-y-8">
+                  <div className="space-y-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono uppercase tracking-wider">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Zero Fake Reviews Policy</span>
+                    </div>
 
-              {/* Navigation Controls & Micro Proof Highlights */}
-              <div className="pt-8 mt-6 border-t border-white/[0.06]">
-                <div className="flex items-center justify-between px-1">
-                  {/* Slide Indicator Dots */}
-                  <div className="flex items-center gap-2">
-                    {testimonials.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          try {
-                            sounds.playClick();
-                          } catch {}
-                          setCurrentIndex(idx);
-                        }}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          currentIndex === idx
-                            ? "w-8 bg-violet-500 shadow-[0_0_10px_#8B6CFF]"
-                            : "w-2 bg-white/20 hover:bg-white/40"
-                        }`}
-                        aria-label={`Go to testimonial ${idx + 1}`}
-                      />
-                    ))}
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                      100% Authentic Video &amp; Partner Feedback Only.
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#A4A6BA] leading-relaxed">
+                      We never put stock-photo or fabricated reviews on our site. Watch our real client recording on the left, explore our live production apps (<strong className="text-white">ChaloJi</strong>, <strong className="text-white">MITS Sadhana</strong>, <strong className="text-white">Cafewala</strong>), or submit your own experience below if we’ve built for you.
+                    </p>
                   </div>
 
-                  {/* Previous / Next Arrow Controls */}
-                  <div className="flex items-center gap-2.5">
+                  <div className="space-y-5">
                     <button
                       type="button"
-                      onClick={prev}
-                      className="p-2.5 sm:p-3 rounded-full bg-white/[0.04] border border-white/10 hover:border-violet-500 hover:bg-white/10 text-white transition-all cursor-pointer hover:scale-105 active:scale-95"
-                      aria-label="Previous Testimonial"
+                      onClick={() => {
+                        sounds.playClick();
+                        setIsReviewModalOpen(true);
+                      }}
+                      className="violet-glow-btn btn-shimmer px-6 py-4 rounded-2xl font-heading text-xs uppercase tracking-wider font-bold text-white inline-flex items-center gap-2.5 cursor-pointer"
                     >
-                      <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <Plus className="w-4 h-4 text-[#00F0FF]" />
+                      <span>Submit Verified Client Review</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={next}
-                      className="p-2.5 sm:p-3 rounded-full bg-white/[0.04] border border-white/10 hover:border-violet-500 hover:bg-white/10 text-white transition-all cursor-pointer hover:scale-105 active:scale-95"
-                      aria-label="Next Testimonial"
-                    >
-                      <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </button>
-                  </div>
-                </div>
 
-                {/* 3 Quick Proof Highlights */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-6 pt-5 border-t border-white/[0.06] text-center">
-                  <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                    <div className="font-heading font-bold text-white text-xs sm:text-sm">100%</div>
-                    <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Code Handover</div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                    <div className="font-heading font-bold text-emerald-400 text-xs sm:text-sm">&lt;450ms</div>
-                    <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Page Load Speed</div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                    <div className="font-heading font-bold text-[#8B6CFF] text-xs sm:text-sm">5.0 ★</div>
-                    <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Client Rating</div>
+                    {/* 3 Verified Proof Highlights */}
+                    <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-5 border-t border-white/[0.06] text-center">
+                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                        <div className="font-heading font-bold text-white text-xs sm:text-sm">100%</div>
+                        <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Code Handover</div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                        <div className="font-heading font-bold text-emerald-400 text-xs sm:text-sm">&lt;450ms</div>
+                        <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Page Load Speed</div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                        <div className="font-heading font-bold text-[#8B6CFF] text-xs sm:text-sm">Live Apps</div>
+                        <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 mt-0.5">Play Store Ready</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

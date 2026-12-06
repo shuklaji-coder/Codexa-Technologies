@@ -259,48 +259,7 @@ export const pricingPlans: PricingPlan[] = [
   },
 ];
 
-export const testimonialsData: TestimonialItem[] = [
-  {
-    id: "t-logixfleet",
-    name: "Rajesh Kannan",
-    role: "Co-Founder & CTO",
-    company: "LogixFleet Networks (Chennai)",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop",
-    rating: 5,
-    content: "Their Flutter and backend engineers built our cross-platform telemetry app in record time. Zero crashes in production, smooth 60fps animations, and outstanding post-launch dedication. Techlifa is our permanent technology partner now.",
-    projectType: "Mobile & IoT Platform",
-  },
-  {
-    id: "t-chaloji",
-    name: "Founding Team",
-    role: "Leadership & Operations",
-    company: "ChaloJi Mobility (chalojii.in)",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-    rating: 5,
-    content: "Techlifa Technologies architected and built ChaloJi's web platform and mobile ecosystem flawlessly. From instant cab bookings, zero-surge pricing logic, to seamless live tracking and driver onboarding, their engineering standard is exceptional.",
-    projectType: "Mobility & Ride-Booking Platform",
-  },
-  {
-    id: "t-mits",
-    name: "Platform Leadership",
-    role: "Founding Member",
-    company: "MITS Sadhana (mitssadhana.in)",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
-    rating: 5,
-    content: "Techlifa Technologies architected our entire spiritual ecosystem with remarkable skill. From verified Pandit booking workflows and sacred Samagri delivery to our 24/7 AI Spiritual Guide, the platform is lightning-fast, dependable, and deeply revered by our devotees.",
-    projectType: "Vedic Spiritual & AI Platform",
-  },
-  {
-    id: "t0",
-    name: "Founder & Product Lead",
-    role: "Leadership Team",
-    company: "Cafewala (India)",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
-    rating: 5,
-    content: "Techlifa Technologies architected Cafewala with exceptional precision and velocity. From the buttery-smooth QR ordering flows to real-time order sync and instant UPI checkouts, their engineering standard is undeniably top-tier. Customer engagement jumped 3.4x within weeks.",
-    projectType: "Full-Stack Cafe Ordering Platform",
-  },
-];
+export const testimonialsData: TestimonialItem[] = [];
 
 export const faqData: FaqItem[] = [
   {

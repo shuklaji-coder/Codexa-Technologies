@@ -214,7 +214,7 @@ export default function Footer() {
         <div className="pt-8 pb-6 border-t border-white/[0.08] overflow-hidden select-none">
           <motion.div
             style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
-            className="font-display text-[15vw] sm:text-[13vw] lg:text-[11rem] font-extrabold leading-[0.82] tracking-tighter text-center uppercase text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/12 to-transparent origin-bottom"
+            className="font-display text-[clamp(2.1rem,8.2vw,7.2rem)] font-extrabold leading-[0.88] tracking-tight text-center uppercase whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white/35 via-white/15 to-transparent origin-bottom"
           >
             TECHLIFA
           </motion.div>

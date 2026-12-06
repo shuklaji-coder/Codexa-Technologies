@@ -13,7 +13,6 @@ import AppShowcase from "@/components/AppShowcase";
 import Process from "@/components/Process";
 import TechStack from "@/components/TechStack";
 import FounderSpotlight from "@/components/FounderSpotlight";
-import AgencyComparison from "@/components/AgencyComparison";
 import CostCalculator from "@/components/CostCalculator";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
@@ -27,7 +26,6 @@ import ScrollProgressLaser from "@/components/animations/ScrollProgressLaser";
 import { ScrollChapterHUD } from "@/components/animations/ScrollChoreography";
 import SoundToggle from "@/components/SoundToggle";
 import MobileStickyBar from "@/components/MobileStickyBar";
-import LiveActivityToast from "@/components/animations/LiveActivityToast";
 
 export default function Home() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
@@ -89,9 +87,6 @@ export default function Home() {
       {/* 4. Why Choose Us Section (Animated Rolling Counters + 3D Tilt Cards) */}
       <WhyUs />
 
-      {/* 5. Agency Comparison Matrix (Typical Agency vs Techlifa) */}
-      <AgencyComparison />
-
       {/* 6. Portfolio / Work Section (Featured Client Builds Showcase) */}
       <Portfolio onSelectProject={handleSelectProject} />
 
@@ -143,9 +138,6 @@ export default function Home() {
 
       {/* Mobile Sticky Action Bar (WhatsApp + Instant Quote) */}
       <MobileStickyBar onOpenQuoteModal={handleOpenQuoteModal} />
-
-      {/* Live Shipped Milestones & Activity Notification Toast */}
-      <LiveActivityToast />
     </main>
   );
 }
