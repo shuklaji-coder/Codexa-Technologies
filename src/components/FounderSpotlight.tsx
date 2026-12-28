@@ -3,421 +3,191 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  Code2,
   Terminal,
-  Cpu,
   Zap,
   ShieldCheck,
-  CheckCircle2,
   Github,
   Linkedin,
-  Twitter,
   MessageSquare,
-  Sparkles,
-  ArrowRight,
-  Clock,
-  Flame,
-  Award,
-  Layers,
-  Check,
+  ArrowUpRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import BorderBeam from "./animations/BorderBeam";
-import TextScramble from "./animations/TextScramble";
-import MagneticButton from "./animations/MagneticButton";
 import SpotlightCard from "./animations/SpotlightCard";
 import { sounds } from "@/utils/soundEffects";
+
+const ARCHITECT_ADVANTAGES = [
+  {
+    icon: Terminal,
+    title: "Direct Engineer Access",
+    desc: "Zero account managers or junior handoffs. You collaborate directly with the lead architect writing your codebase.",
+  },
+  {
+    icon: Zap,
+    title: "10x Sprint Velocity",
+    desc: "No agency bureaucracy. Architectural decisions, revisions, and staging deployments ship in hours, not weeks.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "100% IP & GitHub Ownership",
+    desc: "Clean, modular, documented repositories handed over from Day 1. Complete ownership with zero vendor lock-in.",
+  },
+];
 
 export default function FounderSpotlight() {
   const [imageLoaded, setImageLoaded] = useState(true);
 
-  const advantages = [
-    {
-      icon: Terminal,
-      title: "Direct Engineer Access",
-      desc: "Zero sales reps or junior interns. You talk directly with the lead engineer writing your code on WhatsApp and Slack.",
-    },
-    {
-      icon: Zap,
-      title: "10x Sprint Velocity",
-      desc: "No bureaucratic agency red tape. Decisions, revisions, and deployments happen in hours, not weeks.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "100% Code Ownership",
-      desc: "Clean, documented, scalable GitHub repository handed over to you on Day 1. Zero vendor lock-in.",
-    },
-  ];
-
   const whatsappMessage = encodeURIComponent(
-    "Hi, I saw your Techlifa profile and want to speak directly with the founder regarding a new project build."
+    "Hi Rohan, I saw your Techlifa profile and want to speak directly regarding a new project build."
   );
 
   return (
-    <section id="founder" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
-      {/* Background Glow Orbs */}
-      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#7C5CFF]/12 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[450px] h-[450px] bg-[#00F0FF]/10 rounded-full blur-[150px] pointer-events-none" />
-
+    <section id="founder" className="relative py-20 sm:py-28 border-t border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Editorial Left-Right Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#A28BFF] mb-3.5">
-              <span className="w-6 h-[1px] bg-[#A28BFF]" />
-              <span>07 // STUDIO LEADERSHIP</span>
-            </div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]"
-            >
-              Founder &{" "}
-              <span className="text-silver-violet">Lead Architect.</span>
-            </motion.h2>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
-            Direct craftsmanship with zero middlemen. Every flagship experience at Techlifa is personally architected and engineered to international studio standards.
-          </p>
-        </div>
-
-        {/* Main Founder Card with Dynamic Mouse Spotlight */}
         <SpotlightCard
-          spotlightColor="rgba(139, 108, 255, 0.16)"
-          spotlightSize={450}
-          className="rounded-3xl bg-[#090914] border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-xl"
+          spotlightColor="rgba(226, 199, 146, 0.1)"
+          spotlightSize={480}
+          className="rounded-3xl"
         >
-          <BorderBeam size={320} duration={12} colorFrom="#8B6CFF" colorTo="#6C4CF5" />
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="glass-card rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden"
+          >
+            <div className="absolute top-0 inset-x-12 h-[1px] bg-gradient-to-r from-transparent via-[#E2C792]/50 to-transparent" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Avatar & Quick Info */}
-            <div className="lg:col-span-5 flex flex-col items-center text-center">
-              {/* Profile Avatar Frame with Left-to-Right Entrance Animation */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left 5 Cols: Editorial Portrait */}
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{
-                  duration: 0.7,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ scale: 1.04 }}
-                className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 mb-6 group cursor-pointer"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left"
               >
-                {/* Rotating Neon Border Aura */}
-                <div className="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-[#6C4CF5] via-[#8B6CFF] to-transparent opacity-75 blur-md animate-pulse" />
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 opacity-60" />
-
-                {/* Avatar Container */}
-                <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/20 bg-[#0c0c1a] flex items-center justify-center shadow-2xl">
+                <motion.div
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  className="relative w-44 h-44 sm:w-52 sm:h-52 mb-6 rounded-3xl overflow-hidden border border-[#E2C792]/35 bg-[#030307] shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                >
                   {imageLoaded ? (
                     <Image
                       src="/founder.png"
-                      alt="Techlifa Technologies Founder"
-                      width={280}
-                      height={280}
+                      alt="Rohan Shukla — Founder & Lead Architect at Techlifa Technologies"
+                      width={260}
+                      height={260}
                       className="w-full h-full object-cover object-center"
                       onError={() => setImageLoaded(false)}
                       priority
                     />
                   ) : (
-                    // Futuristic Cyber Dev Avatar Fallback if custom image is not yet uploaded
-                    <div className="w-full h-full bg-gradient-to-b from-[#18182e] to-[#0a0a14] flex flex-col items-center justify-center p-4">
-                      <div className="relative mb-2">
-                        <Terminal className="w-14 h-14 sm:w-16 sm:h-16 text-[#8B6CFF]" />
-                        <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#090914]" />
-                      </div>
-                      <span className="font-heading font-bold text-white text-base sm:text-lg">
-                        Lead Architect
-                      </span>
-                      <span className="text-[11px] font-mono text-[#8B6CFF] mt-0.5">
-                        Techlifa Technologies
-                      </span>
+                    <div className="w-full h-full flex flex-col items-center justify-center p-4">
+                      <Terminal className="w-12 h-12 text-[#A28BFF] mb-2" />
+                      <span className="font-heading font-bold text-[#F5F3EE]">Rohan Shukla</span>
                     </div>
                   )}
-                </div>
+                </motion.div>
 
-                {/* Status Pill Badge */}
-                <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#080811]/95 border border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] backdrop-blur-md flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-[10px] sm:text-xs font-mono font-medium text-emerald-300">
-                    Active • Building for Founders
-                  </span>
-                </div>
-              </motion.div>
+                <span className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#E2C792] mb-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
+                  <span>Founder &amp; Lead Architect</span>
+                </span>
 
-              {/* Title & Role with Staggered Left-to-Right Entrance */}
-              <motion.div
-                initial={{ opacity: 0, x: -60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.15,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="flex flex-col items-center"
-              >
-                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#F5F3EE] mb-2">
                   Rohan Shukla
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-[#8B6CFF] font-semibold mb-3">
-                  Founder & Lead Software Architect • Techlifa Technologies
+                </h2>
+
+                <p className="text-sm text-[#A4A6BA] leading-relaxed max-w-sm mb-5">
+                  Full-stack systems architect engineering Next.js platforms, Java/Node backends, and mobile ecosystems directly with founders.
                 </p>
 
-                {/* Core Stack Badges */}
-                <div className="flex flex-wrap items-center justify-center gap-1.5 mb-4">
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-[11px] font-mono">
-                    ⚡ MERN Stack
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] sm:text-[11px] font-mono">
-                    ☕ Java Full Stack
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-[#8B6CFF] text-[10px] sm:text-[11px] font-mono">
-                    🌐 Next.js & 3D
-                  </span>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
+                  {["Next.js & 3D", "MERN Stack", "Java Full Stack", "React Native"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md bg-[#030307] border border-white/[0.08] text-[10.5px] font-mono text-[#A4A6BA]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              </motion.div>
 
-              {/* Quick Tagline */}
-              <p className="text-xs sm:text-sm text-[#A1A1B5] leading-relaxed max-w-sm mb-6">
-                Directly handling system architecture, client engineering, and product velocity at Techlifa Technologies.
-              </p>
-
-              {/* Social Channels */}
-              <div className="flex items-center gap-2.5 mb-6">
-                <a
-                  href="https://github.com/shuklaji-coder"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet-500/60 hover:bg-violet-500/10 transition-all cursor-pointer"
-                  aria-label="GitHub Profile"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/rohan-shukla-0b8889321/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-[#0077B5]/15 border border-[#0077B5]/40 text-[#0077B5] hover:text-white hover:bg-[#0077B5] transition-all cursor-pointer shadow-[0_0_15px_rgba(0,119,181,0.2)]"
-                  aria-label="Rohan Shukla on LinkedIn"
-                  title="Rohan Shukla on LinkedIn"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-violet-500/60 hover:bg-violet-500/10 transition-all cursor-pointer"
-                  aria-label="Twitter/X Profile"
-                >
-                  <Twitter className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://wa.me/919580849709?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all cursor-pointer"
-                  aria-label="WhatsApp Direct"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                </a>
-              </div>
-
-              {/* Direct Founder Actions: WhatsApp + LinkedIn */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                <MagneticButton strength={0.28} className="w-full sm:w-auto">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
                   <a
                     href={`https://wa.me/919580849709?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onMouseEnter={() => sounds.playHover()}
                     onClick={() => sounds.playClick()}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] group cursor-pointer"
+                    className="violet-glow-btn btn-shimmer px-5 py-3 rounded-xl font-heading text-xs uppercase tracking-wider font-semibold text-white inline-flex items-center gap-2"
                   >
-                    <MessageSquare className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
+                    <MessageSquare className="w-4 h-4" />
                     <span>WhatsApp Rohan</span>
                   </a>
-                </MagneticButton>
 
-                <a
-                  href="https://www.linkedin.com/in/rohan-shukla-0b8889321/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0077B5]/15 hover:bg-[#0077B5]/25 border border-[#0077B5]/40 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(0,119,181,0.2)] group cursor-pointer"
-                >
-                  <Linkedin className="w-4 h-4 text-[#0077B5] group-hover:text-white transition-colors" />
-                  <span>LinkedIn Profile</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Founder's Manifesto & Technical Arsenal */}
-            <div className="lg:col-span-7 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-10">
-              {/* Personal Manifesto Quote */}
-              <div className="relative mb-8 pl-5 border-l-2 border-[#8B6CFF]">
-                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                  The Studio Manifesto
-                </span>
-                <p className="text-sm sm:text-base md:text-lg text-white font-medium leading-relaxed italic">
-                  &ldquo;I started Techlifa Technologies to do away with the typical agency nonsense — bloated WordPress templates, junior handoffs, and weeks of radio silence. When you trust us with your brand, you work directly with me. I personally write the code, optimize performance, and ensure your site converts.&rdquo;
-                </p>
-              </div>
-
-              {/* Key Highlights Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center">
-                  <div className="font-heading text-xl sm:text-2xl font-bold text-white mb-0.5">
-                    100%
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400">
-                    Solo Code Ownership
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center">
-                  <div className="font-heading text-xl sm:text-2xl font-bold text-[#8B6CFF] mb-0.5">
-                    &lt;15m
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400">
-                    WhatsApp Response
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center">
-                  <div className="font-heading text-xl sm:text-2xl font-bold text-white mb-0.5">
-                    50+
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400">
-                    Shipped Projects
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-center">
-                  <div className="font-heading text-xl sm:text-2xl font-bold text-emerald-400 mb-0.5">
-                    99.9%
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-mono text-zinc-400">
-                    Client Satisfaction
-                  </div>
-                </div>
-              </div>
-
-              {/* Technical Arsenal & Certified Stacks */}
-              <div className="mb-8">
-                <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Cpu className="w-3.5 h-3.5 text-[#8B6CFF]" />
-                    <span>Technical Arsenal & Certified Stacks</span>
-                  </span>
-                  <span className="text-[10px] font-mono text-[#8B6CFF] bg-violet-500/10 px-2.5 py-0.5 rounded-full border border-violet-500/20 hidden sm:inline-block">
-                    MERN • Java Enterprise • 3D Web
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* 1. MERN Stack Box */}
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-emerald-500/30 hover:border-emerald-500/50 transition-colors">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-xs font-heading font-bold text-white">MERN Stack</span>
-                      </div>
-                      <span className="text-[9px] font-mono text-emerald-400 uppercase tracking-wider">Web Apps</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["MongoDB", "Express.js", "React 19 / Redux", "Node.js", "REST & GraphQL"].map((s, idx) => (
-                        <span key={idx} className="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] sm:text-[11px] font-mono text-emerald-300">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 2. Java Full Stack Box */}
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-orange-500/30 hover:border-orange-500/50 transition-colors">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
-                        <span className="text-xs font-heading font-bold text-white">Java Full Stack</span>
-                      </div>
-                      <span className="text-[9px] font-mono text-orange-400 uppercase tracking-wider">Enterprise</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["Java 21", "Spring Boot", "Microservices", "Hibernate / JPA", "MySQL / Postgres"].map((s, idx) => (
-                        <span key={idx} className="px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-[10px] sm:text-[11px] font-mono text-orange-300">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 3. Next.js & 3D WebGL Box */}
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-violet-500/30 hover:border-violet-500/50 transition-colors">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#8B6CFF] animate-pulse" />
-                        <span className="text-xs font-heading font-bold text-white">Next.js & 3D WebGL</span>
-                      </div>
-                      <span className="text-[9px] font-mono text-[#8B6CFF] uppercase tracking-wider">High Speed</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["Next.js 14", "Three.js 3D", "TypeScript", "Tailwind CSS", "Framer Motion"].map((s, idx) => (
-                        <span key={idx} className="px-2 py-0.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-[10px] sm:text-[11px] font-mono text-violet-300">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* 4. Mobile & Cloud DevOps Box */}
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-cyan-500/30 hover:border-cyan-500/50 transition-colors">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                        <span className="text-xs font-heading font-bold text-white">Mobile & Cloud DevOps</span>
-                      </div>
-                      <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider">Infra</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {["Flutter (iOS/Android)", "Docker", "Redis Cache", "Razorpay / UPI", "AWS Cloud"].map((s, idx) => (
-                        <span key={idx} className="px-2 py-0.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[10px] sm:text-[11px] font-mono text-cyan-300">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3 Pillars of Working With Founder Directly */}
-              <div className="space-y-3">
-                {advantages.map((adv, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05]"
+                  <a
+                    href="https://www.linkedin.com/in/rohan-shukla-0b8889321/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] text-[#F5F3EE] transition-colors inline-flex items-center gap-1.5 text-xs font-mono"
+                    aria-label="Rohan Shukla on LinkedIn"
                   >
-                    <div className="p-2 rounded-lg bg-violet-500/10 text-[#8B6CFF] shrink-0 mt-0.5">
-                      <adv.icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-semibold text-white">
-                        {adv.title}
-                      </h4>
-                      <p className="text-[11px] sm:text-xs text-[#A1A1B5] leading-relaxed mt-0.5">
-                        {adv.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                    <Linkedin className="w-4 h-4 text-[#00F0FF]" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#6B6B82]" />
+                  </a>
+
+                  <a
+                    href="https://github.com/shuklaji-coder"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] text-[#A4A6BA] hover:text-[#F5F3EE] transition-colors"
+                    aria-label="GitHub Profile"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Right 7 Cols: Staggered Craftsmanship Principles */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="pb-4 border-b border-white/[0.08]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#A28BFF] block mb-2">
+                    05 // Why Founders Work With Us Directly
+                  </span>
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F5F3EE]">
+                    Senior engineering accountability—never outsourced.
+                  </h3>
+                </div>
+
+                <div className="space-y-3 pt-2">
+                  {ARCHITECT_ADVANTAGES.map((adv, idx) => (
+                    <motion.div
+                      key={adv.title}
+                      initial={{ opacity: 0, x: 18 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                      whileHover={{ x: 4 }}
+                      className="p-5 rounded-2xl bg-[#030307]/85 border border-white/[0.07] hover:border-[#7C5CFF]/40 transition-colors flex items-start gap-4"
+                    >
+                      <div className="p-2.5 rounded-xl bg-[#7C5CFF]/12 border border-[#7C5CFF]/25 text-[#A28BFF] shrink-0">
+                        <adv.icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-heading text-base font-bold text-[#F5F3EE] mb-1">
+                          {adv.title}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed">
+                          {adv.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </SpotlightCard>
       </div>
     </section>

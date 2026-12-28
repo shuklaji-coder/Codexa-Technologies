@@ -10,9 +10,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Techlifa Technologies | High-End Website & Mobile App Development Agency",
+  title: "Techlifa Technologies | Bespoke Web, Mobile & 3D Engineering Studio",
   description:
-    "We build unstoppable digital products. Premium website development, custom web apps, and native iOS & Android mobile applications engineered with speed, design, and code that scales.",
+    "Creative engineering studio building high-velocity Next.js flagships, native iOS & Android apps, and scalable SaaS platforms with precision design.",
   keywords: [
     "Techlifa Technologies",
     "Website Development India",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Techlifa Technologies | Premium Website & App Development Agency",
+    title: "Techlifa Technologies | Bespoke Web, Mobile & 3D Engineering Studio",
     description:
       "We Build Digital Products That Make Brands Unstoppable. Next.js, React, Flutter, and Full-Stack Engineering for Ambitious Companies.",
     url: "https://techlifatech.in",
@@ -58,7 +58,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Techlifa Technologies | High-End Digital Products",
-    description: "Premium websites and mobile apps engineered with speed, design, and code that scales.",
+    description:
+      "Premium websites and mobile apps engineered with speed, design, and code that scales.",
     images: ["/logo.png"],
   },
 };
@@ -80,9 +81,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body
-        className="antialiased bg-[#030307] text-[#A4A6BA] min-h-screen selection:bg-[#7C5CFF] selection:text-white"
-      >
+      <body className="antialiased bg-[#030307] text-[#A4A6BA] min-h-screen font-body selection:bg-[#7C5CFF] selection:text-white">
         {children}
       </body>
     </html>

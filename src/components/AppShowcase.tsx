@@ -2,131 +2,25 @@
 
 import { useState } from "react";
 import {
-  Smartphone,
-  Sparkles,
   ArrowRight,
   ExternalLink,
-  ShieldCheck,
-  Star,
-  Zap,
-  Download,
   CheckCircle2,
-  Share2,
+  Copy,
   Check,
-  Radio,
-  Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import SpotlightCard from "./animations/SpotlightCard";
+import { mobileAppsData } from "@/data/projectsData";
 import TiltCard from "./animations/TiltCard";
-import BorderBeam from "./animations/BorderBeam";
-import TextScramble from "./animations/TextScramble";
-import MagneticButton from "./animations/MagneticButton";
+import SpotlightCard from "./animations/SpotlightCard";
 import { sounds } from "@/utils/soundEffects";
 
 interface AppShowcaseProps {
   onOpenQuoteModal: () => void;
 }
 
-interface MobileAppItem {
-  id: string;
-  name: string;
-  roleTag: string;
-  headline: string;
-  category: string;
-  storeUrl: string;
-  packageId?: string;
-  rating: string;
-  downloads: string;
-  iconBg: string;
-  accentColor: string;
-  spotlightColor: string;
-  badgeText: string;
-  description: string;
-  features: string[];
-  techStack: string[];
-}
-
-const appsData: MobileAppItem[] = [
-  {
-    id: "chaloji-user",
-    name: "ChaloJi User App",
-    roleTag: "Passenger & Rider App",
-    headline: "Zero-Surge Cab Booking & Live GPS Travel",
-    category: "Travel & Daily Mobility",
-    storeUrl:
-      "https://play.google.com/store/apps/details?id=com.rohan3543.chaloji&pcampaignid=web_share",
-    packageId: "com.rohan3543.chaloji",
-    rating: "4.9 ★",
-    downloads: "1,420+ Rides",
-    iconBg: "from-emerald-500 to-teal-600",
-    accentColor: "emerald",
-    spotlightColor: "rgba(16, 185, 129, 0.22)",
-    badgeText: "Google Play Verified",
-    description:
-      "Engineered by Techlifa Technologies for instant, zero-surge city cabs, outstation rides, bike taxis, and wedding convoys across Uttar Pradesh.",
-    features: [
-      "Zero surge pricing algorithm with transparent flat fares",
-      "Real-time vehicle GPS tracking & live driver ETA",
-      "Instant UPI one-tap payment & digital receipt generator",
-      "Emergency SOS, verified drivers & 24/7 customer support",
-    ],
-    techStack: ["React Native", "Android SDK", "Google Maps API", "Socket.io", "Razorpay"],
-  },
-  {
-    id: "chaloji-driver",
-    name: "ChaloJi Driver App",
-    roleTag: "Driver Partner & Fleet App",
-    headline: "Real-Time Trip Radar & Instant Daily Payouts",
-    category: "Logistics & Driver Partner",
-    storeUrl:
-      "https://play.google.com/store/apps/details?id=com.chaloji.driver&pcampaignid=web_share",
-    packageId: "com.chaloji.driver",
-    rating: "Partner App",
-    downloads: "Active Fleet",
-    iconBg: "from-cyan-500 to-blue-600",
-    accentColor: "cyan",
-    spotlightColor: "rgba(6, 182, 212, 0.22)",
-    badgeText: "Partner Ecosystem",
-    description:
-      "Complete driver management operating system powering incoming trip requests, smart shortest-path routing, and direct automated bank settlements.",
-    features: [
-      "Sub-2-second automated nearest ride assignment",
-      "Turn-by-turn voice navigation straight to customer pickup",
-      "Automated daily UPI payout cycle directly to driver account",
-      "Digital KYC, license verification & vehicle documentation",
-    ],
-    techStack: ["Android Native", "Background Geolocation", "WebSockets", "Node.js", "UPI Autopay"],
-  },
-  {
-    id: "mits-sadhana",
-    name: "MITS Sadhana App",
-    roleTag: "Vedic Spiritual & AI Platform",
-    headline: "24/7 AI Spiritual Guide & Puja Services",
-    category: "Spiritual Tech & AI Lifestyle",
-    storeUrl: "https://play.google.com/store/search?q=mits+sadhana&c=apps",
-    rating: "4.9 ★",
-    downloads: "10k+ Devotees",
-    iconBg: "from-amber-500 via-rose-500 to-purple-600",
-    accentColor: "amber",
-    spotlightColor: "rgba(245, 158, 11, 0.22)",
-    badgeText: "Live on Play Store",
-    description:
-      "Sacred Vedic ecosystem built to connect devotees with certified Purohits, 24/7 intelligent scriptural guidance, and pure puja samagri at the doorstep.",
-    features: [
-      "24/7 AI Spiritual Guide answering scripture & life queries",
-      "Certified Pandit bookings for Havans, Griha Pravesh & Pujas",
-      "Doorstep pure Samagri kits with live dispatch tracking",
-      "Daily personalized Sadhana routines, muhurats & shlokas",
-    ],
-    techStack: ["React 19", "AI Spiritual Model", "Node.js", "MongoDB", "Razorpay / UPI"],
-  },
-];
-
-// Authentic Official Google Play Store Vector Icon
-function GooglePlayLogo({ className = "w-5 h-5" }: { className?: string }) {
+function GooglePlayLogo({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none">
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M3.609 1.814L13.793 12 3.61 22.186A1.854 1.854 0 0 1 3 20.875V3.125c0-.528.223-.998.609-1.311z"
         fill="#00E5FF"
@@ -155,234 +49,166 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
       navigator.clipboard.writeText(text);
       setCopiedId(id);
       sounds.playClick();
-      setTimeout(() => setCopiedId(null), 2500);
+      setTimeout(() => setCopiedId(null), 2200);
     }
   };
 
   return (
-    <section id="apps" className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.08]">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#7C5CFF]/12 rounded-full blur-[160px] pointer-events-none" />
-
+    <section id="apps" className="relative py-24 sm:py-32 border-t border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Editorial Left-Right Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 pb-8 border-b border-white/[0.08]">
+        {/* Animated Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 pb-8 border-b border-white/[0.08]"
+        >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-emerald-400 mb-3.5">
-              <span className="w-6 h-[1px] bg-emerald-400" />
-              <span>03 // NATIVE MOBILE ECOSYSTEM</span>
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[#00F0FF] mb-3.5">
+              <span className="w-5 h-[1px] bg-[#00F0FF]" />
+              <span>02 // Mobile Ecosystem</span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white uppercase leading-[1.02]">
-              Play Store{" "}
-              <span className="text-silver-violet">Flagship Apps.</span>
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-[#F5F3EE] leading-[1.05]">
+              Live on the{" "}
+              <span className="text-champagne-gradient">Google Play Store.</span>
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#A4A6BA] leading-relaxed max-w-md">
-            End-to-end Android & iOS applications published to the Google Play Store—featuring live GPS telemetry, automated UPI payouts, and real-time sockets.
+          <p className="text-sm text-[#A4A6BA] leading-relaxed max-w-md">
+            Production Android &amp; iOS applications engineered with real-time GPS telemetry, WebSockets, and instant UPI payouts.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 3 Mobile App Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          {appsData.map((app, index) => {
-            return (
-              <motion.div
-                key={app.id}
-                initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.5, delay: index * 0.14, ease: [0.16, 1, 0.3, 1] }}
-                className="h-full flex"
-              >
-                <TiltCard maxTilt={6} glare={true} className="w-full h-full flex">
-                  <SpotlightCard
-                    spotlightColor={app.spotlightColor}
-                    spotlightSize={400}
-                    className="w-full rounded-2xl sm:rounded-3xl bg-[#080814]/90 border border-white/10 hover:border-[#00F0FF]/45 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)] group"
-                  >
+        {/* 3 Tilt + Spotlight Mobile App Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {mobileAppsData.map((app, index) => (
+            <motion.div
+              key={app.id}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full flex"
+            >
+              <TiltCard maxTilt={4} glare={true} className="w-full h-full flex">
+                <SpotlightCard
+                  spotlightColor="rgba(124, 92, 255, 0.16)"
+                  spotlightSize={360}
+                  className="glass-card w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden"
+                >
                   <div>
-                    {/* Top Status & Badge Row */}
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold bg-white/[0.04] text-zinc-300 border border-white/[0.08]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                        <span>{app.badgeText}</span>
+                    <div className="flex items-center justify-between gap-2 mb-6">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#030307] text-[#A4A6BA] border border-white/[0.08]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
+                        {app.badgeText}
                       </span>
 
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
-                        {app.rating}
+                      <span className="font-mono text-xs font-semibold text-[#E2C792]">
+                        {app.rating} • {app.downloads}
                       </span>
                     </div>
 
-                    {/* App Identity Banner */}
-                    <div className="flex items-start gap-4 mb-5">
-                      <div
-                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${app.iconBg} p-0.5 shadow-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}
-                      >
-                        <div className="w-full h-full rounded-[14px] bg-[#090A14] flex items-center justify-center">
-                          <Smartphone className="w-7 h-7 text-white" />
-                        </div>
-                      </div>
-
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
-                          {app.roleTag}
-                        </span>
-                        <h3 className="font-heading text-xl font-bold text-white group-hover:text-silver-violet transition-colors truncate">
-                          {app.name}
-                        </h3>
-                        <span className="text-xs text-zinc-400 block truncate">
-                          {app.category}
-                        </span>
-                      </div>
+                    <div className="mb-4">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#A28BFF] block mb-1">
+                        {app.roleTag}
+                      </span>
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F3EE]">
+                        {app.name}
+                      </h3>
+                      <p className="text-xs font-mono text-[#6B6B82] mt-1">{app.headline}</p>
                     </div>
 
-                    {/* Headline & Description */}
-                    <h4 className="font-heading text-sm font-semibold text-zinc-200 mb-2 leading-snug">
-                      {app.headline}
-                    </h4>
-
-                    <p className="text-xs text-[#A1A1B5] leading-relaxed mb-5">
+                    <p className="text-sm text-[#A4A6BA] leading-relaxed mb-5">
                       {app.description}
                     </p>
 
-                    {/* Key Architecture Features */}
-                    <div className="space-y-2 mb-6 pt-3 border-t border-white/[0.06]">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-2">
-                        Production Features
-                      </div>
-                      {app.features.map((feature, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className="text-[11px] leading-tight">{feature}</span>
+                    <div className="space-y-2 mb-6">
+                      {app.features.map((feat) => (
+                        <div key={feat} className="flex items-start gap-2 text-xs text-[#F5F3EE]/90">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#7C5CFF] shrink-0 mt-0.5" />
+                          <span className="leading-snug">{feat}</span>
                         </div>
                       ))}
                     </div>
-
-                    {/* Tech Badges */}
-                    <div className="mb-6">
-                      <div className="flex flex-wrap gap-1.5">
-                        {app.techStack.map((tech, i) => (
-                          <span
-                            key={i}
-                            className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-zinc-400 border border-white/[0.06]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
-                  {/* Actions & Official Store CTA */}
-                  <div className="pt-4 border-t border-white/[0.08] space-y-2.5">
-                    <MagneticButton strength={0.15} className="w-full">
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 mb-5 pt-4 border-t border-white/[0.07]">
+                      {app.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded-md bg-[#030307] border border-white/[0.07] text-[10px] font-mono text-[#A4A6BA]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
                       <a
                         href={app.storeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sounds.playClick()}
-                        className="w-full py-3 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-emerald-500/50 flex items-center justify-between text-white transition-all group/btn shadow-[0_0_20px_rgba(0,0,0,0.4)] cursor-pointer"
+                        className="flex-1 py-3 px-4 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] hover:border-[#7C5CFF]/50 text-[#F5F3EE] text-xs font-heading font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
                       >
-                        <div className="flex items-center gap-3">
-                          <GooglePlayLogo className="w-5 h-5 shrink-0" />
-                          <div className="text-left">
-                            <span className="text-[9px] font-mono text-zinc-400 uppercase tracking-wider block leading-none">
-                              GET IT ON
-                            </span>
-                            <span className="text-xs font-heading font-bold text-white tracking-wide">
-                              Google Play
-                            </span>
-                          </div>
-                        </div>
-
-                        <ExternalLink className="w-4 h-4 text-emerald-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        <GooglePlayLogo className="w-4 h-4 shrink-0" />
+                        <span>Google Play</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-[#6B6B82]" />
                       </a>
-                    </MagneticButton>
 
-                    {/* Package ID / Copy badge */}
-                    {app.packageId && (
-                      <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 px-1">
-                        <span className="truncate max-w-[200px]">ID: {app.packageId}</span>
+                      {app.packageId && (
                         <button
-                          onClick={() => handleCopy(app.id, app.storeUrl)}
-                          className="text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
-                          title="Copy Play Store Link"
+                          type="button"
+                          onClick={() => handleCopy(app.id, app.packageId!)}
+                          className="p-3 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] text-[#A4A6BA] hover:text-[#F5F3EE] transition-colors cursor-pointer"
+                          title={`Copy Package ID: ${app.packageId}`}
+                          aria-label={`Copy package ID for ${app.name}`}
                         >
                           {copiedId === app.id ? (
-                            <>
-                              <Check className="w-3 h-3 text-emerald-400" />
-                              <span className="text-emerald-400">Copied Link!</span>
-                            </>
+                            <Check className="w-4 h-4 text-[#00F0FF]" />
                           ) : (
-                            <>
-                              <Share2 className="w-3 h-3" />
-                              <span>Share Link</span>
-                            </>
+                            <Copy className="w-4 h-4" />
                           )}
                         </button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
-                  </SpotlightCard>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
+                </SpotlightCard>
+              </TiltCard>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Bottom Banner: Custom Mobile App Engineering Callout */}
+        {/* Bottom CTA Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-14 sm:mt-16 rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-violet-950/40 via-[#0A0A18] to-emerald-950/40 border border-violet-500/30 backdrop-blur-2xl relative overflow-hidden shadow-[0_0_50px_rgba(108,76,245,0.2)]"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 p-6 sm:p-8 rounded-3xl studio-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
         >
-          <BorderBeam size={220} duration={8} colorFrom="#10B981" colorTo="#8B6CFF" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
-            <div className="lg:col-span-8 space-y-2">
-              <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-emerald-400">
-                <Radio className="w-3 h-3 text-emerald-400 animate-pulse" />
-                <span>Full-Cycle Android & iOS Publishing</span>
-              </div>
-              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-white">
-                Have a Mobile Application Idea?
-              </h3>
-              <p className="text-xs sm:text-sm text-[#A1A1B5] leading-relaxed max-w-2xl">
-                We design UI/UX, engineer rock-solid native & cross-platform code, integrate backend APIs, configure Play Store/App Store developer consoles, and handle full publishing approval on your behalf.
-              </p>
+          <div>
+            <div className="font-heading text-lg sm:text-xl font-bold text-[#F5F3EE]">
+              Planning an Android or iOS app launch?
             </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 sm:gap-3">
-              <MagneticButton strength={0.15} className="w-full">
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    onOpenQuoteModal();
-                  }}
-                  className="w-full violet-glow-btn btn-shimmer py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider font-semibold text-white flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(108,76,245,0.4)]"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Build Your Mobile App</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </MagneticButton>
-
-              <a
-                href="https://wa.me/919580849709?text=Hello%20Techlifa%20Technologies,%20I%20saw%20your%20published%20apps%20(ChaloJi%20&%20MITS%20Sadhana)%20on%20Play%20Store%20and%20want%20to%20build%20a%20custom%20mobile%20app."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sounds.playClick()}
-                className="w-full py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-emerald-500/40 text-[11px] sm:text-xs font-heading font-semibold uppercase tracking-wider text-zinc-300 hover:text-white transition-all text-center block"
-              >
-                Discuss App on WhatsApp →
-              </a>
-            </div>
+            <p className="text-xs sm:text-sm text-[#A4A6BA] mt-1">
+              Get Play Store &amp; App Store submission, real-time APIs, and full source ownership.
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playClick();
+              onOpenQuoteModal();
+            }}
+            className="violet-glow-btn btn-shimmer px-6 py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider font-semibold text-white inline-flex items-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>Send Enquiry</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </motion.div>
       </div>
     </section>

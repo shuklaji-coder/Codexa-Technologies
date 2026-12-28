@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Logo from "./Logo";
-import { ArrowUp, Github, Linkedin, Twitter, Instagram, ShieldCheck, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Twitter, Instagram, Mail, ShieldCheck } from "lucide-react";
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement | null>(null);
@@ -12,9 +12,8 @@ export default function Footer() {
     offset: ["start end", "end end"],
   });
 
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [65, 0]);
-  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
-  const wordmarkOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [45, 0]);
+  const wordmarkOpacity = useTransform(scrollYProgress, [0, 1], [0.15, 0.85]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -23,52 +22,47 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative text-white pt-20 pb-10 border-t border-white/[0.08] overflow-hidden bg-[#020205]/90 backdrop-blur-xl"
+      className="relative text-[#F5F3EE] pt-20 pb-10 border-t border-white/[0.08] overflow-hidden bg-[#030307]"
     >
-      {/* Subtle Bottom Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[240px] bg-[#7C5CFF]/15 rounded-full blur-[150px] pointer-events-none" />
+      {/* Subtle Bottom Radial Glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[680px] h-[220px] bg-[#7C5CFF]/10 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
-          {/* Brand Info (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-start space-y-6">
-            <Logo size="lg" glow={true} />
+          {/* Brand Summary (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col items-start space-y-5">
+            <Logo size="md" glow={false} />
 
-            <p className="text-sm text-[#A1A1B5] leading-relaxed max-w-sm">
-              Techlifa Technologies is an elite web and mobile app development agency based in India. We design and engineer digital flagships for ambitious businesses worldwide.
+            <p className="text-sm text-[#A4A6BA] leading-relaxed max-w-sm">
+              Bespoke web, mobile, and 3D creative engineering studio based in India. Direct senior-architect craftsmanship from prototype to production.
             </p>
 
-            {/* Live Operational Status */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>All Systems Operational • Taking New Projects</span>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#090912] border border-white/[0.08] text-xs font-mono text-[#E2C792]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+              <span>Taking New Projects • Q4 2026</span>
             </div>
 
-            {/* Direct Phone / WhatsApp Pill */}
-            <a
-              href="https://wa.me/919580849709?text=Hello%20Techlifa%20Technologies,%20I%20would%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.03] hover:bg-emerald-950/40 border border-white/10 hover:border-emerald-500/40 text-zinc-300 hover:text-emerald-300 text-xs font-mono transition-all"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>WhatsApp / Call: +91 95808 49709</span>
-            </a>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
+              <a
+                href="https://wa.me/919580849709?text=Hello%20Techlifa%20Technologies,%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#090912] hover:bg-[#10101D] border border-white/[0.08] hover:border-[#7C5CFF]/40 text-[#F5F3EE] text-xs font-mono transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                <span>+91 95808 49709</span>
+              </a>
 
-            {/* Direct Email Pill */}
-            <a
-              href="mailto:techlifatechnologiesint@gmail.com"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.03] hover:bg-violet-950/40 border border-white/10 hover:border-violet-500/40 text-zinc-300 hover:text-white text-xs font-mono transition-all"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#8B6CFF]" />
-              <span>techlifatechnologiesint@gmail.com</span>
-            </a>
+              <a
+                href="mailto:techlifatechnologiesint@gmail.com"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#090912] hover:bg-[#10101D] border border-white/[0.08] hover:border-[#7C5CFF]/40 text-[#A4A6BA] hover:text-[#F5F3EE] text-xs font-mono transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#A28BFF]" />
+                <span>techlifatechnologiesint@gmail.com</span>
+              </a>
+            </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex items-center gap-2 pt-1">
               {[
                 { name: "GitHub", icon: Github, href: "https://github.com/shuklaji-coder" },
                 { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/rohan-shukla-0b8889321/" },
@@ -80,7 +74,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-zinc-400 hover:text-white hover:border-violet-500 hover:bg-violet-500/10 transition-all"
+                  className="p-2.5 rounded-xl bg-[#090912] border border-white/[0.07] text-[#A4A6BA] hover:text-[#F5F3EE] hover:border-[#7C5CFF]/50 transition-colors"
                   aria-label={s.name}
                 >
                   <s.icon className="w-4 h-4" />
@@ -89,153 +83,102 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links: Services (3 cols) */}
+          {/* Column 2: Selected Work & Apps (3 cols) */}
           <div className="lg:col-span-3">
-            <h4 className="font-heading text-xs font-semibold uppercase tracking-wider text-white mb-5">
-              Services
+            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B6B82] mb-5">
+              Shipped Products
             </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#A1A1B5]">
+            <ul className="space-y-3 text-sm text-[#A4A6BA]">
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Website Development
+                <a href="#work" className="hover:text-[#F5F3EE] transition-colors">
+                  ChaloJi Mobility Platform
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  E-Commerce Platforms
+                <a href="#work" className="hover:text-[#F5F3EE] transition-colors">
+                  MITS Sadhana Ecosystem
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Custom Web Applications
+                <a href="#work" className="hover:text-[#F5F3EE] transition-colors">
+                  Cafewala Quick Commerce
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  iOS & Android Mobile Apps
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  UI/UX & Product Design
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Performance & Maintenance
+                <a href="#apps" className="hover:text-[#F5F3EE] transition-colors">
+                  Google Play Store Apps
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Quick Links: Navigation (2 cols) */}
+          {/* Column 3: Studio Navigation (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-semibold uppercase tracking-wider text-white mb-5">
-              Explore
+            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B6B82] mb-5">
+              Studio
             </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#A1A1B5]">
+            <ul className="space-y-3 text-sm text-[#A4A6BA]">
               <li>
-                <a href="#why-us" className="hover:text-white transition-colors">
-                  Why Choose Us
+                <a href="#services" className="hover:text-[#F5F3EE] transition-colors">
+                  Capabilities
                 </a>
               </li>
               <li>
-                <a href="#work" className="hover:text-white transition-colors">
-                  Featured Work
+                <a href="#process" className="hover:text-[#F5F3EE] transition-colors">
+                  Process &amp; Founder
                 </a>
               </li>
               <li>
-                <a href="#apps" className="hover:text-white transition-colors">
-                  Client Mobile Apps
+                <a href="#pricing" className="hover:text-[#F5F3EE] transition-colors">
+                  Pricing &amp; Estimator
                 </a>
               </li>
               <li>
-                <a href="#process" className="hover:text-white transition-colors">
-                  Our Process
+                <a href="#testimonials" className="hover:text-[#F5F3EE] transition-colors">
+                  Reviews &amp; FAQ
                 </a>
               </li>
               <li>
-                <a href="#tech-stack" className="hover:text-white transition-colors">
-                  Tech Stack
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors">
-                  Pricing Plans
-                </a>
-              </li>
-              <li>
-                <a href="#testimonials" className="hover:text-white transition-colors">
-                  Testimonials
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  FAQ
+                <a href="#contact" className="hover:text-[#F5F3EE] transition-colors">
+                  Start a Project
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Quick Links: Trust & Legal (2 cols) */}
-          <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-semibold uppercase tracking-wider text-white mb-5">
-              Trust & Legal
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#A1A1B5]">
-              <li className="flex items-center gap-1.5 text-zinc-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8B6CFF]" />
-                <span>100% Code Handover</span>
-              </li>
-              <li className="flex items-center gap-1.5 text-zinc-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8B6CFF]" />
-                <span>NDA Protected</span>
-              </li>
-              <li className="flex items-center gap-1.5 text-zinc-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8B6CFF]" />
-                <span>Milestone Billing</span>
-              </li>
-              <li className="pt-2 text-[11px] text-zinc-500 font-mono">
-                GST Registered Agency
-              </li>
-              <li className="pt-1">
-                <a
-                  href="tel:+919580849709"
-                  className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-                >
-                  Direct: +91 95808 49709
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Monumental Scroll-Revealed Creative Agency Wordmark */}
-        <div className="pt-8 pb-6 border-t border-white/[0.08] overflow-hidden select-none">
-          <motion.div
-            style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
-            className="font-display text-[clamp(2.1rem,8.2vw,7.2rem)] font-extrabold leading-[0.88] tracking-tight text-center uppercase whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white/35 via-white/15 to-transparent origin-bottom"
-          >
-            TECHLIFA
-          </motion.div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
-          <div>
-            © 2026 Techlifa Technologies • Mumbai & Pan-India Remote.
-          </div>
-
-          <div className="flex items-center gap-6">
+          {/* Column 4: Back to Top & Guarantee (2 cols) */}
+          <div className="lg:col-span-2 flex flex-col justify-between items-start lg:items-end">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#090912] hover:bg-[#10101D] border border-white/[0.08] hover:border-[#7C5CFF]/40 text-xs font-mono text-[#F5F3EE] transition-colors cursor-pointer"
             >
-              <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-[#00F0FF]" />
+              <span>Back to Top</span>
+              <ArrowUp className="w-3.5 h-3.5 text-[#A28BFF]" />
             </button>
+
+            <div className="mt-8 lg:mt-0 flex items-center gap-2 text-xs font-mono text-[#6B6B82]">
+              <ShieldCheck className="w-4 h-4 text-[#E2C792]" />
+              <span>100% IP &amp; GitHub Handover</span>
+            </div>
           </div>
         </div>
+
+        {/* Bottom Copyright Row */}
+        <div className="pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#6B6B82]">
+          <span>© {new Date().getFullYear()} Techlifa Technologies. All rights reserved.</span>
+          <span>Engineered in Mumbai • Global Delivery</span>
+        </div>
+
+        {/* Oversized Subtle Architectural Wordmark */}
+        <motion.div
+          style={{ y: wordmarkY, opacity: wordmarkOpacity }}
+          className="mt-10 select-none pointer-events-none text-center overflow-hidden"
+          aria-hidden="true"
+        >
+          <span className="font-display font-extrabold uppercase tracking-[-0.04em] text-[15vw] lg:text-[11rem] leading-[0.82] text-white/[0.035] block">
+            TECHLIFA
+          </span>
+        </motion.div>
       </div>
     </footer>
   );
