@@ -19,6 +19,7 @@ import QuoteModal from "@/components/QuoteModal";
 import SoundToggle from "@/components/SoundToggle";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import ScrollProgressLaser from "@/components/animations/ScrollProgressLaser";
+import AmbientAura from "@/components/animations/AmbientAura";
 
 export default function Home() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
@@ -51,6 +52,9 @@ export default function Home() {
     <main className="relative min-h-screen bg-[#030307] text-[#F5F3EE] selection:bg-[#7C5CFF] selection:text-white w-full max-w-[100vw] overflow-x-clip pb-16 md:pb-0">
       {/* Subtle Analog Film Grain */}
       <div className="studio-grain" aria-hidden="true" />
+
+      {/* Interactive Pointer-Following Ambient Aura */}
+      <AmbientAura />
 
       {/* Top Scroll Progress Laser */}
       <ScrollProgressLaser />

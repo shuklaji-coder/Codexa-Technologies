@@ -99,21 +99,30 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                   className="glass-card w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-6">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#030307] text-[#A4A6BA] border border-white/[0.08]">
+                    {/* Subtle Device Notch / Signal Bar */}
+                    <div className="flex items-center justify-between px-3 py-2 mb-5 rounded-2xl bg-[#030307] border border-white/[0.07]">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#A4A6BA]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
                         {app.badgeText}
                       </span>
 
+                      <div className="flex items-center gap-1">
+                        <span className="w-1 h-2 rounded-full bg-[#7C5CFF]/60" />
+                        <span className="w-1 h-2.5 rounded-full bg-[#7C5CFF]/80" />
+                        <span className="w-1 h-3 rounded-full bg-[#00F0FF]" />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#A28BFF]">
+                        {app.roleTag}
+                      </span>
                       <span className="font-mono text-xs font-semibold text-[#E2C792]">
                         {app.rating} • {app.downloads}
                       </span>
                     </div>
 
                     <div className="mb-4">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#A28BFF] block mb-1">
-                        {app.roleTag}
-                      </span>
                       <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F3EE]">
                         {app.name}
                       </h3>

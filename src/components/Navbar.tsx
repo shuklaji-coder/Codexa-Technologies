@@ -12,12 +12,12 @@ interface NavbarProps {
 }
 
 const QUICK_LINKS = [
-  { name: "Work", href: "#work" },
-  { name: "Apps", href: "#apps" },
-  { name: "Capabilities", href: "#services" },
-  { name: "Process", href: "#process" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Contact", href: "#contact" },
+  { id: "work", name: "Work", href: "#work" },
+  { id: "apps", name: "Apps", href: "#apps" },
+  { id: "services", name: "Capabilities", href: "#services" },
+  { id: "process", name: "Process", href: "#process" },
+  { id: "pricing", name: "Pricing", href: "#pricing" },
+  { id: "contact", name: "Contact", href: "#contact" },
 ];
 
 const FULL_INDEX_LINKS = [
@@ -27,17 +27,32 @@ const FULL_INDEX_LINKS = [
   { num: "04", name: "Process & Architect", sub: "Delivery Protocol & Rohan Shukla", href: "#process" },
   { num: "05", name: "Investment Plans", sub: "Fixed Milestone Packages", href: "#pricing" },
   { num: "06", name: "Client Proof & FAQ", sub: "Video Endorsements & Technical Answers", href: "#testimonials" },
-  { num: "07", name: "Initiate Project", sub: "Mumbai Studio • Direct Engineer Access", href: "#contact" },
+  { num: "07", name: "Send Enquiry", sub: "Mumbai Studio • Direct WhatsApp Access", href: "#contact" },
 ];
 
 export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const [istTime, setIstTime] = useState("12:00");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      const scrollPos = window.scrollY + 180;
+      let current = "";
+      for (const link of QUICK_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = link.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     const updateClock = () => {
       try {
@@ -69,40 +84,55 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled ? "py-3" : "py-4 sm:py-5"
+          scrolled ? "py-2.5" : "py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className={`flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-2xl transition-all duration-300 ${
+            className={`flex items-center justify-between px-4 sm:px-5 py-2 rounded-2xl transition-all duration-300 ${
               scrolled
-                ? "bg-[#07070F]/88 backdrop-blur-2xl border border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
-                : "bg-[#090912]/55 backdrop-blur-md border border-white/[0.06]"
+                ? "bg-[#07070F]/90 backdrop-blur-2xl border border-white/[0.11] shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                : "bg-[#090912]/65 backdrop-blur-md border border-white/[0.07]"
             }`}
           >
             {/* Brand + Live Mumbai IST Badge */}
             <div className="flex items-center gap-4">
               <Logo size="sm" glow={false} />
               <div className="hidden xl:flex items-center gap-2 pl-4 border-l border-white/[0.08] text-[10px] font-mono tracking-wider text-[#6B6B82]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
                 <span>MUM • {istTime} IST</span>
               </div>
             </div>
 
-            {/* Architectural Nav Links */}
-            <nav className="hidden lg:flex items-center gap-0.5">
-              {QUICK_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onMouseEnter={() => sounds.playHover()}
-                  className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#A4A6BA] hover:text-[#F5F3EE] px-3.5 py-2 rounded-xl transition-colors hover:bg-white/[0.04]"
-                >
-                  {link.name}
-                </a>
-              ))}
+            {/* Dynamic Island Nav Pill */}
+            <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-[#030307]/70 border border-white/[0.06]">
+              {QUICK_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onMouseEnter={() => sounds.playHover()}
+                    className={`relative text-[11px] font-mono uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-lg transition-colors ${
+                      isActive ? "text-[#F5F3EE]" : "text-[#A4A6BA] hover:text-[#F5F3EE]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActivePill"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-lg bg-[#7C5CFF]/22 border border-[#7C5CFF]/45"
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </a>
+                );
+              })}
             </nav>
 
             {/* Right Controls */}
@@ -142,7 +172,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Fullscreen Studio Index Overlay */}
       <AnimatePresence>
@@ -166,10 +196,13 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             </div>
 
             <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 my-8">
-              {FULL_INDEX_LINKS.map((item) => (
-                <a
+              {FULL_INDEX_LINKS.map((item, i) => (
+                <motion.a
                   key={item.num}
                   href={item.href}
+                  initial={{ opacity: 0, x: -18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 + i * 0.04 }}
                   onClick={() => {
                     sounds.playClick();
                     setMenuOpen(false);
@@ -190,14 +223,14 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
                     </div>
                   </div>
                   <ArrowUpRight className="w-5 h-5 text-[#6B6B82] group-hover:text-[#00F0FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                </a>
+                </motion.a>
               ))}
             </div>
 
             <div className="max-w-7xl w-full mx-auto pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#A4A6BA]">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#E2C792]" />
-                <span>Mumbai & Pan-India Remote • Global Delivery</span>
+                <span>Mumbai &amp; Pan-India Remote • Global Delivery</span>
               </div>
               <div className="flex flex-wrap items-center gap-5">
                 <a
