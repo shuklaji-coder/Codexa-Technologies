@@ -91,12 +91,12 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-[#A4A6BA]">
               <li>
                 <a href="#work" className="hover:text-[#F5F3EE] transition-colors">
-                  ChaloJi Mobility Platform
+                  MITS Sadhana Ecosystem
                 </a>
               </li>
               <li>
                 <a href="#work" className="hover:text-[#F5F3EE] transition-colors">
-                  MITS Sadhana Ecosystem
+                  Flora Interiors Hub
                 </a>
               </li>
               <li>

@@ -1,5 +1,5 @@
 export interface ProjectData {
-  id: "chaloji" | "mits-sadhana" | "cafewala";
+  id: "mits-sadhana" | "flora-interiors-hub" | "cafewala";
   name: string;
   shortName: string;
   category: string;
@@ -39,86 +39,6 @@ export interface MobileAppItem {
 }
 
 export const projectsData: ProjectData[] = [
-  {
-    id: "chaloji",
-    name: "ChaloJi Mobility",
-    shortName: "ChaloJi",
-    category: "Mobility & Dual Apps",
-    pillBadge: "Live Web & 2 Apps",
-    tagline: "Zero-Surge Cab Booking & Live GPS Mobility Ecosystem",
-    subHeader:
-      "An urban mobility and cab booking ecosystem with real-time GPS tracking, dual Android apps for riders and driver partners, zero surge pricing, and instant dispatch.",
-    videoSrc: "/chaloji-demo.mp4",
-    browserUrl: "https://chalojii.in",
-    liveUrl: "https://chalojii.in/",
-    statusBadge: "LIVE IN PRODUCTION",
-    clientBadge: "ChaloJi Mobility",
-    headline: "Next-Gen Cab Booking & Smart Mobility Ecosystem",
-    description:
-      "Techlifa Technologies engineered ChaloJi from the ground up—powering an end-to-end multi-tier mobility platform with dual Android apps (Rider + Driver Partner), real-time GPS tracking, zero surge pricing algorithms, and outstation & fleet bookings.",
-    capabilities: [
-      "Dual Mobile Apps (Rider App & Driver Partner App)",
-      "Real-time GPS Tracking & Instant Dispatch Engine",
-      "Zero-Surge Transparent Pricing Engine",
-      "Outstation, Airport & Fleet Booking",
-    ],
-    techStack: [
-      "Next.js 14",
-      "React Native",
-      "Android SDK",
-      "Node.js",
-      "MongoDB",
-      "Socket.io",
-      "Google Maps API",
-      "Razorpay / UPI",
-    ],
-    architectureDetails: [
-      {
-        title: "Dual Native Android Ecosystem",
-        desc: "Engineered separate Rider and Driver Partner applications with background geolocation and low-latency socket pings.",
-      },
-      {
-        title: "Dynamic Fair-Price Algorithm",
-        desc: "Custom zero-surge calculation engine ensuring fair earnings for drivers and transparent flat rates for passengers.",
-      },
-      {
-        title: "Real-Time Telemetry & Dispatch",
-        desc: "Sub-2-second automated nearest-driver assignment with live vehicle position rendering on interactive maps.",
-      },
-    ],
-    impactStats: [
-      {
-        stat: "1,420+",
-        label: "5-Star Reviews",
-        desc: "Consistently rated 4.9/5 by daily commuters and outstation riders.",
-      },
-      {
-        stat: "0% Surge",
-        label: "Fair Pricing",
-        desc: "Eliminated arbitrary surge charges, winning strong consumer trust.",
-      },
-      {
-        stat: "100%",
-        label: "UPI Payouts",
-        desc: "Instant automated daily settlement cycle directly to driver accounts.",
-      },
-    ],
-    appLinks: [
-      {
-        label: "ChaloJi User App",
-        url: "https://play.google.com/store/apps/details?id=com.rohan3543.chaloji",
-        badge: "Play Store • Rider",
-      },
-      {
-        label: "ChaloJi Driver App",
-        url: "https://play.google.com/store/apps/details?id=com.chaloji.driver",
-        badge: "Play Store • Driver",
-      },
-    ],
-    ctaTitle: "ChaloJi - Smart Cab & Mobility Platform",
-    whatsappMessage:
-      "Hello Techlifa Technologies, I saw your live work on ChaloJi (https://chalojii.in) and want to build a ride-booking or mobility platform.",
-  },
   {
     id: "mits-sadhana",
     name: "MITS Sadhana",
@@ -186,6 +106,73 @@ export const projectsData: ProjectData[] = [
     ctaTitle: "MITS Sadhana - Vedic Spiritual Tech Platform",
     whatsappMessage:
       "Hello Techlifa Technologies, I saw your live work on MITS Sadhana (https://mitssadhana.in) and want to build a high-performance web platform.",
+  },
+  {
+    id: "flora-interiors-hub",
+    name: "Flora Interiors Hub",
+    shortName: "Flora Interiors",
+    category: "Luxury Architecture & Showroom",
+    pillBadge: "Live Production",
+    tagline: "Luxury Interior Design & Architectural Material Showroom",
+    subHeader:
+      "A bespoke digital flagship for Flora Interiors Hub—showcasing architectural marble slabs, herringbone oak flooring, fluted walnut panels, modular kitchens, and turnkey consultations.",
+    videoSrc: "/flora-interiors-hub.mp4",
+    browserUrl: "https://florainteriorshub.com",
+    liveUrl: "https://florainteriorshub.com/",
+    statusBadge: "LIVE IN PRODUCTION",
+    clientBadge: "Flora Interiors Hub",
+    headline: "Luxury Architectural Showroom & Turnkey Interior Platform",
+    description:
+      "Techlifa Technologies designed and built a refined editorial showcase for Flora Interiors Hub—presenting curated architectural materials, modular kitchens, bespoke lighting, and high-converting showroom consultation flows.",
+    capabilities: [
+      "Editorial Material & Finishes Catalog",
+      "Modular Kitchen & Bespoke Furniture Showcase",
+      "Instant Showroom Consultation & WhatsApp Lead Flow",
+      "Sub-Second High-Res Image & Motion Optimization",
+    ],
+    techStack: [
+      "Next.js 14",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "SEO Schema",
+      "Vercel Edge",
+    ],
+    architectureDetails: [
+      {
+        title: "High-Craft Visual Material Gallery",
+        desc: "Fluid editorial presentation for architectural marble, fluted panels, and designer lighting without layout shift.",
+      },
+      {
+        title: "Consultation & Showroom Booking",
+        desc: "Frictionless inquiry pipeline connecting homeowners and architects directly to showroom specialists.",
+      },
+      {
+        title: "Performance-First Media Pipeline",
+        desc: "Aggressive asset optimization delivering rich visual lookbooks under 1 second on mobile 4G/5G.",
+      },
+    ],
+    impactStats: [
+      {
+        stat: "99 / 100",
+        label: "Lighthouse Speed",
+        desc: "Blazing-fast visual lookbook experience across desktop and mobile.",
+      },
+      {
+        stat: "3.2x",
+        label: "Consultation Leads",
+        desc: "Streamlined showroom inquiry flow boosted qualified design bookings.",
+      },
+      {
+        stat: "100%",
+        label: "Mobile Responsive",
+        desc: "Pixel-accurate typography and gallery grids on every screen size.",
+      },
+    ],
+    ctaTitle: "Flora Interiors Hub - Luxury Interior Platform",
+    whatsappMessage:
+      "Hello Techlifa Technologies, I saw your work on Flora Interiors Hub (https://florainteriorshub.com) and want to build a luxury brand website.",
   },
   {
     id: "cafewala",
@@ -256,50 +243,6 @@ export const projectsData: ProjectData[] = [
 ];
 
 export const mobileAppsData: MobileAppItem[] = [
-  {
-    id: "chaloji-user",
-    name: "ChaloJi User App",
-    roleTag: "Passenger & Rider App",
-    headline: "Zero-Surge Cab Booking & Live GPS",
-    category: "Travel & Daily Mobility",
-    storeUrl:
-      "https://play.google.com/store/apps/details?id=com.rohan3543.chaloji&pcampaignid=web_share",
-    packageId: "com.rohan3543.chaloji",
-    rating: "4.9 ★",
-    downloads: "1,420+ Rides",
-    badgeText: "Play Store Verified",
-    description:
-      "Engineered for instant, zero-surge city cabs, outstation rides, bike taxis, and fleet bookings with live ETA tracking.",
-    features: [
-      "Zero surge pricing algorithm with flat transparent fares",
-      "Real-time vehicle GPS tracking & live driver ETA",
-      "Instant UPI one-tap checkout & digital receipts",
-      "Verified drivers, SOS safety & 24/7 support",
-    ],
-    techStack: ["React Native", "Android SDK", "Maps API", "Socket.io", "Razorpay"],
-  },
-  {
-    id: "chaloji-driver",
-    name: "ChaloJi Driver App",
-    roleTag: "Driver Partner & Fleet App",
-    headline: "Real-Time Trip Radar & Daily Payouts",
-    category: "Logistics & Fleet Partner",
-    storeUrl:
-      "https://play.google.com/store/apps/details?id=com.chaloji.driver&pcampaignid=web_share",
-    packageId: "com.chaloji.driver",
-    rating: "Partner App",
-    downloads: "Active Fleet",
-    badgeText: "Partner Ecosystem",
-    description:
-      "Complete driver operating system powering incoming trip dispatch, shortest-path routing, and automated bank settlements.",
-    features: [
-      "Sub-2-second automated nearest ride assignment",
-      "Turn-by-turn navigation straight to customer pickup",
-      "Automated daily UPI payouts directly to driver bank",
-      "Digital KYC, license & vehicle verification",
-    ],
-    techStack: ["Android Native", "Geolocation", "WebSockets", "Node.js", "UPI Autopay"],
-  },
   {
     id: "mits-sadhana",
     name: "MITS Sadhana App",

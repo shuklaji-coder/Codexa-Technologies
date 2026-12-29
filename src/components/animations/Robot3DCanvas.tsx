@@ -18,7 +18,7 @@ const PHRASES: RobotPhrase[] = [
     light: 0x00f5ff,
   },
   {
-    displayText: "🚀 Shipped: ChaloJi & MITS Sadhana",
+    displayText: "🚀 Shipped: MITS Sadhana & Cafewala",
     glow: 0x10b981,
     light: 0x10b981,
   },

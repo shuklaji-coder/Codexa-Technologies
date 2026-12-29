@@ -21,7 +21,7 @@ const QUICK_LINKS = [
 ];
 
 const FULL_INDEX_LINKS = [
-  { num: "01", name: "Selected Works", sub: "ChaloJi, MITS Sadhana & Cafewala", href: "#work" },
+  { num: "01", name: "Selected Works", sub: "MITS Sadhana, Flora Interiors Hub & Cafewala", href: "#work" },
   { num: "02", name: "Mobile Ecosystem", sub: "Live Android & iOS Production Suite", href: "#apps" },
   { num: "03", name: "Capabilities & Stack", sub: "Web Flagships, Apps, 3D & Full-Stack", href: "#services" },
   { num: "04", name: "Process & Architect", sub: "Delivery Protocol & Rohan Shukla", href: "#process" },

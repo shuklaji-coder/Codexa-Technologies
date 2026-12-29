@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   Copy,
   Check,
+  Smartphone,
+  ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { mobileAppsData } from "@/data/projectsData";
@@ -40,6 +42,13 @@ function GooglePlayLogo({ className = "w-4 h-4" }: { className?: string }) {
     </svg>
   );
 }
+
+const CUSTOM_MOBILE_SPECS = [
+  "Native iOS & Android builds via Flutter & React Native",
+  "60 FPS micro-interactions, offline sync & push alerts",
+  "Razorpay / UPI deep-linking & biometric auth",
+  "End-to-end Google Play & App Store deployment",
+];
 
 export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -77,12 +86,12 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
           </div>
 
           <p className="text-sm text-[#A4A6BA] leading-relaxed max-w-md">
-            Production Android &amp; iOS applications engineered with real-time GPS telemetry, WebSockets, and instant UPI payouts.
+            Production Android &amp; iOS applications engineered with real-time AI, cloud sync, and seamless UPI checkout.
           </p>
         </motion.div>
 
-        {/* 3 Tilt + Spotlight Mobile App Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Balanced 12-Col Bento: Live App Card (7 Cols) + Custom Mobile Engineering Card (5 Cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {mobileAppsData.map((app, index) => (
             <motion.div
               key={app.id}
@@ -90,17 +99,16 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="h-full flex"
+              className="lg:col-span-7 flex"
             >
-              <TiltCard maxTilt={4} glare={true} className="w-full h-full flex">
+              <TiltCard maxTilt={3.5} glare={true} className="w-full h-full flex">
                 <SpotlightCard
                   spotlightColor="rgba(124, 92, 255, 0.16)"
-                  spotlightSize={360}
-                  className="glass-card w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden"
+                  spotlightSize={400}
+                  className="glass-card w-full rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
                 >
                   <div>
-                    {/* Subtle Device Notch / Signal Bar */}
-                    <div className="flex items-center justify-between px-3 py-2 mb-5 rounded-2xl bg-[#030307] border border-white/[0.07]">
+                    <div className="flex items-center justify-between px-3.5 py-2 mb-6 rounded-2xl bg-[#030307] border border-white/[0.07]">
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#A4A6BA]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />
                         {app.badgeText}
@@ -113,7 +121,7 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-[#A28BFF]">
                         {app.roleTag}
                       </span>
@@ -123,17 +131,17 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                     </div>
 
                     <div className="mb-4">
-                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F5F3EE]">
+                      <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F5F3EE]">
                         {app.name}
                       </h3>
                       <p className="text-xs font-mono text-[#6B6B82] mt-1">{app.headline}</p>
                     </div>
 
-                    <p className="text-sm text-[#A4A6BA] leading-relaxed mb-5">
+                    <p className="text-sm text-[#A4A6BA] leading-relaxed mb-6">
                       {app.description}
                     </p>
 
-                    <div className="space-y-2 mb-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                       {app.features.map((feat) => (
                         <div key={feat} className="flex items-start gap-2 text-xs text-[#F5F3EE]/90">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#7C5CFF] shrink-0 mt-0.5" />
@@ -148,7 +156,7 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                       {app.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 rounded-md bg-[#030307] border border-white/[0.07] text-[10px] font-mono text-[#A4A6BA]"
+                          className="px-2.5 py-1 rounded-md bg-[#030307] border border-white/[0.07] text-[10.5px] font-mono text-[#A4A6BA]"
                         >
                           {tech}
                         </span>
@@ -161,10 +169,10 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sounds.playClick()}
-                        className="flex-1 py-3 px-4 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] hover:border-[#7C5CFF]/50 text-[#F5F3EE] text-xs font-heading font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+                        className="flex-1 py-3.5 px-5 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] hover:border-[#7C5CFF]/50 text-[#F5F3EE] text-xs font-heading font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
                       >
                         <GooglePlayLogo className="w-4 h-4 shrink-0" />
-                        <span>Google Play</span>
+                        <span>View on Google Play</span>
                         <ExternalLink className="w-3.5 h-3.5 text-[#6B6B82]" />
                       </a>
 
@@ -172,7 +180,7 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
                         <button
                           type="button"
                           onClick={() => handleCopy(app.id, app.packageId!)}
-                          className="p-3 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] text-[#A4A6BA] hover:text-[#F5F3EE] transition-colors cursor-pointer"
+                          className="p-3.5 rounded-xl bg-[#030307] hover:bg-[#10101D] border border-white/[0.1] text-[#A4A6BA] hover:text-[#F5F3EE] transition-colors cursor-pointer"
                           title={`Copy Package ID: ${app.packageId}`}
                           aria-label={`Copy package ID for ${app.name}`}
                         >
@@ -189,36 +197,66 @@ export default function AppShowcase({ onOpenQuoteModal }: AppShowcaseProps) {
               </TiltCard>
             </motion.div>
           ))}
-        </div>
 
-        {/* Bottom CTA Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
-          className="mt-10 p-6 sm:p-8 rounded-3xl studio-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
-        >
-          <div>
-            <div className="font-heading text-lg sm:text-xl font-bold text-[#F5F3EE]">
-              Planning an Android or iOS app launch?
-            </div>
-            <p className="text-xs sm:text-sm text-[#A4A6BA] mt-1">
-              Get Play Store &amp; App Store submission, real-time APIs, and full source ownership.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              sounds.playClick();
-              onOpenQuoteModal();
-            }}
-            className="violet-glow-btn btn-shimmer px-6 py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider font-semibold text-white inline-flex items-center gap-2 shrink-0 cursor-pointer"
+          {/* Right 5 Cols: Custom Mobile App Build Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex"
           >
-            <span>Send Enquiry</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </motion.div>
+            <SpotlightCard
+              spotlightColor="rgba(0, 240, 255, 0.14)"
+              spotlightSize={360}
+              className="studio-surface rounded-3xl p-6 sm:p-8 w-full flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-[#7C5CFF]/15 border border-[#7C5CFF]/35 flex items-center justify-center text-[#A28BFF] mb-6">
+                  <Smartphone className="w-5 h-5" />
+                </div>
+
+                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E2C792] block mb-2">
+                  Custom App Studio
+                </span>
+                <h3 className="font-heading text-2xl font-bold text-[#F5F3EE] mb-3">
+                  Planning an Android or iOS app launch?
+                </h3>
+                <p className="text-sm text-[#A4A6BA] leading-relaxed mb-6">
+                  From consumer marketplaces and AI companions to internal enterprise tools—shipped store-ready with 100% source code ownership.
+                </p>
+
+                <div className="space-y-3 mb-7">
+                  {CUSTOM_MOBILE_SPECS.map((spec) => (
+                    <div key={spec} className="flex items-start gap-2.5 text-xs text-[#D1D1DE]">
+                      <CheckCircle2 className="w-4 h-4 text-[#00F0FF] shrink-0 mt-0.5" />
+                      <span>{spec}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-3 pt-4 border-t border-white/[0.07]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    onOpenQuoteModal();
+                  }}
+                  className="violet-glow-btn btn-shimmer w-full py-3.5 px-6 rounded-xl font-heading text-xs uppercase tracking-wider font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Send Enquiry</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-[#6B6B82]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#E2C792]" />
+                  <span>Play Store &amp; App Store Submission Included</span>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

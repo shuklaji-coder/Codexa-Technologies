@@ -353,7 +353,7 @@ export default function Testimonials() {
                     </h3>
 
                     <p className="text-sm sm:text-base text-[#A4A6BA] leading-relaxed">
-                      We never publish fabricated testimonials or stock avatars. Watch our real client recording, inspect our live production apps (<strong className="text-[#F5F3EE]">ChaloJi</strong>, <strong className="text-[#F5F3EE]">MITS Sadhana</strong>, <strong className="text-[#F5F3EE]">Cafewala</strong>), or share your own build review below.
+                      We never publish fabricated testimonials or stock avatars. Watch our real client recording, inspect our live production builds (<strong className="text-[#F5F3EE]">MITS Sadhana</strong>, <strong className="text-[#F5F3EE]">Flora Interiors Hub</strong>, <strong className="text-[#F5F3EE]">Cafewala</strong>), or share your own build review below.
                     </p>
                   </div>
 

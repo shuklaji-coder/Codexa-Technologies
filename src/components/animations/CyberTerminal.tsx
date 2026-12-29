@@ -40,8 +40,8 @@ const TABS: TerminalTab[] = [
       { text: "✔ Compiling Android Native ARM64 & iOS binaries... [1.1s]", color: "text-emerald-400", delay: 350 },
       { text: "✔ Initializing Google Maps Live GPS Telemetry Sockets... [OK]", color: "text-emerald-400", delay: 650 },
       { text: "✔ Razorpay UPI Autopay & one-tap payment gateway... [ACTIVE]", color: "text-emerald-400", delay: 950 },
-      { text: "✔ Sub-450ms driver match dispatch algorithm verified", color: "text-[#00F5FF]", delay: 1250 },
-      { text: "📱 Published to Google Play Store (ChaloJi & MITS Sadhana)", color: "text-emerald-300 font-bold", delay: 1600 },
+      { text: "✔ Sub-450ms real-time cloud sync & API latency verified", color: "text-[#00F5FF]", delay: 1250 },
+      { text: "📱 Published to Google Play Store (MITS Sadhana)", color: "text-emerald-300 font-bold", delay: 1600 },
     ],
   },
   {

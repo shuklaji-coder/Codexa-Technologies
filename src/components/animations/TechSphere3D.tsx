@@ -18,13 +18,13 @@ const TECH_DETAILS: Record<string, TechDetail> = {
   "Next.js 14": {
     role: "App Router SSR, Edge Caching & SEO Flagships",
     metric: "Sub-450ms TTFB",
-    projects: ["ChaloJi Web", "Cafewala", "Techlifa Studio"],
+    projects: ["MITS Sadhana", "Cafewala", "Techlifa Studio"],
     accent: "#FFFFFF",
   },
   "React 19": {
     role: "60 FPS Interactive State & Concurrent UI Systems",
     metric: "Zero Layout Shift",
-    projects: ["MITS Sadhana", "ChaloJi", "Cafewala"],
+    projects: ["MITS Sadhana", "Cafewala"],
     accent: "#00F0FF",
   },
   "Three.js 3D": {
@@ -42,7 +42,7 @@ const TECH_DETAILS: Record<string, TechDetail> = {
   "Node.js": {
     role: "High-Throughput REST APIs, Sockets & Dispatch Engines",
     metric: "10k+ Req/Min",
-    projects: ["ChaloJi Dispatch", "MITS Sadhana API"],
+    projects: ["Cafewala KDS", "MITS Sadhana API"],
     accent: "#10B981",
   },
   TypeScript: {
@@ -60,7 +60,7 @@ const TECH_DETAILS: Record<string, TechDetail> = {
   MongoDB: {
     role: "Geo-Spatial Indexing & Flexible Document Stores",
     metric: "<12ms Queries",
-    projects: ["ChaloJi Live GPS", "MITS Sadhana"],
+    projects: ["Cafewala App", "MITS Sadhana"],
     accent: "#34D399",
   },
   "Java 21": {
@@ -78,13 +78,13 @@ const TECH_DETAILS: Record<string, TechDetail> = {
   "Express.js": {
     role: "Lightweight Middleware & Real-Time Webhook Gateways",
     metric: "Razorpay / UPI",
-    projects: ["MITS Sadhana", "ChaloJi Payouts"],
+    projects: ["MITS Sadhana", "Cafewala Payouts"],
     accent: "#E2E8F0",
   },
   "AWS Cloud": {
     role: "Auto-Scaling EC2, S3 CDN & Zero-Downtime Infrastructure",
     metric: "99.99% Uptime",
-    projects: ["ChaloJi Mobility", "SaaS Deployments"],
+    projects: ["MITS Sadhana", "SaaS Deployments"],
     accent: "#FBBF24",
   },
   PostgreSQL: {

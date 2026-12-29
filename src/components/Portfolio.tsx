@@ -26,7 +26,7 @@ interface PortfolioProps {
 }
 
 export default function Portfolio({ onSelectProject }: PortfolioProps) {
-  const [activeId, setActiveId] = useState<ProjectData["id"]>("chaloji");
+  const [activeId, setActiveId] = useState<ProjectData["id"]>("mits-sadhana");
   const [activeTab, setActiveTab] = useState<"overview" | "architecture" | "impact">("overview");
   const activeProject = projectsData.find((p) => p.id === activeId) || projectsData[0];
 

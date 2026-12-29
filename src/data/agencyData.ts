@@ -278,8 +278,8 @@ export const faqData: FaqItem[] = [
     category: "Billing",
   },
   {
-    question: "What if I need custom mobile apps or complex SaaS software like ChaloJi or MITS Sadhana?",
-    answer: "Our listed pricing covers high-performance websites and e-commerce setups. For custom Android & iOS mobile applications, ride-booking ecosystems, or full-stack platforms (similar to our ChaloJi, MITS Sadhana, and Cafewala builds), we conduct a quick 20-minute scope discovery and provide a tailored, transparent quote.",
+    question: "What if I need custom mobile apps or complex SaaS software like MITS Sadhana?",
+    answer: "Our listed pricing covers high-performance websites and e-commerce setups. For custom Android & iOS mobile applications or full-stack platforms (similar to our MITS Sadhana and Cafewala builds), we conduct a quick 20-minute scope discovery and provide a tailored, transparent quote.",
     category: "Services",
   },
   {
